@@ -1,0 +1,11 @@
+/work/
+/outputs/
+/scripts/apk-build/
+/.local-signing/
+*.apk
+*.jks
+*.keystore
+*.p12
+*signing-password*
+.env
+__pycache__/

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>扩散 · 材料化学工具箱</title>
+  <link rel="stylesheet" href="shared-theme.css">
+  <link rel="stylesheet" href="diffusion.css">
+  <script>if(window.self!==window.top||new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("is-embed");</script>
+  <script defer src="iron-carbon-equilibrium.js"></script>
+  <script defer src="diffusion-math.js"></script>
+  <script defer src="diffusion-plot.js"></script>
+  <script defer src="diffusion-model.js"></script>
+  <script defer src="diffusion.js"></script>
+  <script defer src="diffusion-library.js"></script>
+</head>
+<body>
+<main>
+  <header class="diff-page-heading">
+    <h1>扩散</h1>
+    <p>等温相图、浓度剖面与移动相界</p>
+  </header>
+  <nav class="diff-view" aria-label="扩散工具">
+    <button type="button" data-diff-view="iron" aria-controls="diff-iron" aria-pressed="true">铁碳渗碳</button>
+    <button type="button" data-diff-view="bank" aria-controls="diff-bank" aria-pressed="false">随机相图库</button>
+    <a href="index.html#fick" target="_top">Fick 定律与解析解 ↗</a>
+    <a href="index.html#fit" target="_top">由测点反求 D ↗</a>
+    <a href="index.html#data-diffusion" target="_top">实验碳浓度剖面 ↗</a>
+  </nav>
+  <section id="diff-iron" class="diff-card" aria-labelledby="diff-lab-title">
+    <div class="diff-heading">
+      <h2 id="diff-lab-title">铁碳相图与渗碳剖面</h2>
+      <div class="diff-presets" aria-label="示例">
+        <button type="button" data-example="moving" aria-pressed="true">γ / α 移动相界</button>
+        <button type="button" data-example="single" aria-pressed="false">γ 单相渗碳</button>
+      </div>
+    </div>
+    <p class="diff-note">点击左上相图选温度，再点击下方曲线或右侧剖面选深度。相图和曲线共用碳含量刻度。</p>
+    <form id="diff-controls" novalidate>
+      <div class="diff-fields">
+        <label>温度 <small>℃</small><input type="number" name="temperature" min="735" max="1100" step="1" required></label>
+        <label>保温 <small>h</small><input type="number" name="hours" min="0.01" max="200" step="any" required></label>
+        <label>表面 Cₛ <small>wt% C</small><input type="number" name="surface" min="0" max="2.11" step="any" required></label>
+        <label>初始 C₀ <small>wt% C</small><input type="number" name="core" min="0" max="2.11" step="any" required></label>
+        <label>目标 C* <small>wt% C</small><input type="number" name="target" min="0" max="2.11" step="any" required></label>
+      </div>
+      <input id="diff-temperature" aria-label="拖动选择截面温度" type="range" min="735" max="1100" step="1">
+    </form>
+    <p id="diff-error" class="diff-error" role="status" hidden></p>
+    <canvas id="diff-plot" role="img" aria-describedby="diff-readout"></canvas>
+    <div class="diff-depth">
+      <div class="diff-depth-head">
+        <label for="diff-depth">探针深度 <output id="diff-depth-value">—</output></label>
+        <button type="button" id="diff-zoom">显示全深度</button>
+      </div>
+      <input id="diff-depth" type="range" min="0" max="1" step="any">
+    </div>
+    <div id="diff-readout" aria-live="polite">
+      <dl class="diff-values">
+        <div><dt>等温截面</dt><dd id="diff-slice">—</dd></div>
+        <div><dt>当前探针</dt><dd id="diff-probe">—</dd></div>
+        <div><dt>模型与相界</dt><dd id="diff-boundary">—</dd></div>
+        <div><dt>目标浓度对应深度</dt><dd id="diff-target">—</dd></div>
+      </dl>
+      <p id="diff-diffusivity" class="diff-note"></p>
+    </div>
+    <details class="diff-detail">
+      <summary>模型条件与相界怎样读</summary>
+      <p>左上截取 727–1100 ℃、0–2.11 wt% C 的 Fe–Fe₃C 相图，沿用铁碳相图页的分段线性相界。选取 735–1100 ℃ 的恒温截面，读取 α、γ 两端的平衡碳含量和 A<sub>cm</sub> 边界。</p>
+      <p>试样按一维半无限体处理，表面成分始终固定，初始心部成分均匀。每相采用该温度下固定的 D，并近似取两相密度相同。计算范围包括 α 或 γ 单相，以及 γ 表层向 α 心部生长。输入落入两相区时，可在相图上读相区，求解器会暂停。</p>
+      <p>α + γ 区的两个端点给出同温度下两相的界面成分。移动相界的两侧各有一段扩散曲线。橙色虚线连接两侧极限，表示同一深度处的成分跃变。落在跃变之间的目标浓度没有实际局部取值。移动相界示例默认放大相界附近，切换到全深度可以看心部浓度的渐近尾段。</p>
+      <p>右侧显示保温当时的相分布。工程用的有效渗碳层深度需按相应硬度判据测量。这里的目标深度采用指定碳含量。</p>
+      <p>D = D₀ exp(−Q/RT)。本例取碳在 α-Fe 中 D₀ = 6.2 × 10⁻⁷ m²/s、Q = 80 kJ/mol，在 γ-Fe 中 D₀ = 2.3 × 10⁻⁵ m²/s、Q = 148 kJ/mol。<a href="https://faculty.sites.iastate.edu/tec/files/inline-files/L14%20-%20Diffusion%202.pdf" target="_blank" rel="noopener noreferrer">扩散系数表与渗碳算例</a></p>
+    </details>
+  </section>
+  <section id="diff-bank" class="diff-card" aria-labelledby="bank-heading" hidden>
+    <div class="diff-heading">
+      <h2 id="bank-heading">随机相图库</h2>
+      <strong id="bank-type" role="status"></strong>
+    </div>
+    <p class="diff-note">选温度截面，从表面沿成分轴读到心部。先判断相序和跳变位置，再展开剖面对照。题号可复现同一张图。</p>
+    <form id="bank-form" novalidate>
+      <div class="bank-fields">
+        <label>抽题范围<select name="kind">
+          <option value="all">全部题型</option><option value="0">三相两界面</option><option value="1">四相三界面</option>
+          <option value="2">窄中间层</option><option value="3">反向扩散</option>
+        </select></label>
+        <label>题号<input name="seed" type="number" min="1" max="999999" step="1" required></label>
+        <label>保温时间 / h<input name="hours" type="number" min="0.1" max="200" step="any" required></label>
+      </div>
+      <div class="bank-actions">
+        <button type="button" id="bank-random">随机换一题</button>
+        <button type="submit">打开题号</button>
+      </div>
+    </form>
+    <p id="bank-error" class="diff-error" role="status" hidden>保温时间须在 0.1–200 h 之间。图中保留上一次有效结果。</p>
+    <label class="diff-depth" for="bank-range">等温截面 <output id="bank-temp-value"></output>
+      <input id="bank-range" type="range" step="1">
+    </label>
+    <div class="bank-toolbar">
+      <p id="bank-condition" class="diff-note"></p>
+      <label><input type="checkbox" id="bank-reveal"> 显示剖面与判读</label>
+    </div>
+    <canvas id="bank-plot" role="img" aria-label="可点选温度的二元相图，答案展开后显示浓度曲线和相剖面"></canvas>
+    <div id="bank-answer" hidden>
+      <label class="diff-depth" for="bank-depth">深度探针 <output id="bank-probe" aria-live="polite"></output>
+        <input id="bank-depth" type="range" min="0" step="any">
+      </label>
+      <p class="bank-sequence">表面到心部 <strong id="bank-sequence"></strong></p>
+      <div class="bank-scroll"><table class="bank-table">
+        <thead><tr><th scope="col">相界</th><th scope="col">深度</th><th scope="col">浅侧 / wt% B</th><th scope="col">深侧 / wt% B</th></tr></thead>
+        <tbody id="bank-interfaces"></tbody>
+      </table></div>
+    </div>
+    <details class="diff-detail">
+      <summary>这些题图是怎样构造的</summary>
+      <p>题图为虚拟二元 A–B 体系的全固态截段。图中相区随温度改变，各相内使用同一个示例 D。先指定移动相界的相似坐标与成分跃变，再由物料守恒反推每一段误差函数曲线。右侧显示的是保温时的相序。</p>
+      <p>两相区在相图上连接两个平衡成分。在剖面图里，它对应同一深度处的一次跃变。反向题中，表面 B 含量较低，B 通量指向表面。改变保温时间时，各界面深度按 √t 伸缩。</p>
+    </details>
+  </section>
+</main>
+</body>
+</html>

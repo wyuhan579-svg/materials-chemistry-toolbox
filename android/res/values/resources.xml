@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">材料化学工具箱</string>
+    <string name="connection_error">暂时无法打开工具箱</string>
+    <string name="connection_hint">离线页面加载失败，请重新加载。</string>
+    <string name="retry">重新加载</string>
+    <string name="unavailable_webview">请启用或更新 Android System WebView 后重试。</string>
+    <string name="unavailable_browser">找不到可打开此链接的应用。</string>
+    <string name="export_done">图片已保存</string>
+    <string name="export_error">无法保存这张图片，请重试。</string>
+    <string name="csv_export_done">CSV 已保存</string>
+    <string name="csv_export_error">无法保存 CSV，请重试。</string>
+    <string name="csv_import_error">无法读取 CSV，请确认文件是 UTF-8 文本且小于 256 KB。</string>
+    <string name="document_pending">请先完成当前文件操作。</string>
+
+    <color name="surface">#F5F7F6</color>
+    <color name="text_primary">#162629</color>
+    <color name="text_secondary">#3D5156</color>
+    <color name="accent">#0F665C</color>
+
+    <style name="ToolboxThemeBase" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/surface</item>
+        <item name="android:statusBarColor">@color/surface</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+
+    <style name="ToolboxTheme" parent="ToolboxThemeBase" />
+</resources>

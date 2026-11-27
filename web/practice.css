@@ -1,0 +1,52 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ui-bg);color:var(--ui-ink);font-family:var(--ui-font-sans);line-height:1.55}
+main{max-width:1160px;margin:auto;padding:14px 14px 25px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:1.75rem}
+h2{font-size:1.1rem}
+h3{font-size:.96rem}
+a{color:var(--ui-accent);text-underline-offset:.17em}
+:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+input,select,button{font:inherit;color:inherit}
+button,.practice-nav a{display:inline-flex;align-items:center;min-height:40px;padding:6px 11px;border-radius:7px;border:1px solid var(--ui-line-strong);background:var(--ui-surface);cursor:pointer}
+button.primary{background:var(--ui-accent);color:white;border-color:var(--ui-accent)}
+.practice-nav{margin:6px 0 10px}
+.practice-nav a{font-size:.87rem}
+.is-embed .practice-page{display:none}
+.practice-card{min-width:0;padding:12px 14px;background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:9px}
+.practice-card+.practice-card{margin-top:10px}
+.practice-note{color:var(--ui-ink-2);font-size:.87rem;margin:4px 0 7px}
+.practice-controls,.practice-actions{display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 10px;margin:8px 0}
+.practice-controls>label{min-width:0;display:grid;gap:3px;flex:1 1 138px;font-size:.86rem;color:var(--ui-ink-2)}
+.practice-controls input[type=number],.practice-controls input[type=text],.practice-controls select{width:100%;min-width:0;height:40px;padding:5px 8px;border:1px solid var(--ui-line-strong);border-radius:7px;background:white}
+input[type=range]{display:block;width:100%;min-height:30px;margin:0;accent-color:var(--ui-accent)}
+input[type=checkbox]{accent-color:var(--ui-accent)}
+.practice-chart{display:block;width:100%;height:275px;border:1px solid var(--ui-line);border-radius:7px;background:white}
+.practice-pick{cursor:crosshair}
+.practice-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.practice-grid+.practice-grid,.practice-card+.practice-grid{margin-top:10px}
+.practice-grid>.practice-card{margin-top:0}
+.practice-status{margin:7px 0;padding:7px 9px;background:var(--ui-accent-soft);border-radius:7px;color:var(--ui-accent-deep);font-size:.89rem;overflow-wrap:anywhere}
+.practice-status:empty{display:none}
+.practice-details{margin-top:8px;color:var(--ui-ink-2);font-size:.9rem;border:1px solid var(--ui-line);border-radius:7px;padding:6px 8px}
+.practice-details summary{cursor:pointer;font-weight:700;color:var(--ui-accent-deep)}
+.practice-details p{margin-top:5px}
+.practice-table-wrap{overflow-x:auto}
+.practice-table{width:100%;border-collapse:collapse;text-align:left;font-size:.86rem;font-variant-numeric:tabular-nums}
+.practice-table th,.practice-table td{padding:5px 8px;border-bottom:1px solid var(--ui-line);white-space:nowrap}
+.practice-table th{background:var(--ui-surface-alt)}
+.practice-image{display:block;width:100%;max-height:340px;object-fit:contain;background:#202523;border-radius:7px}
+figcaption{font-size:.84rem;margin-top:6px;color:var(--ui-ink-2)}
+.practice-license{font-size:.77rem;color:var(--ui-muted)}
+.binary-section{height:230px}
+#binary-phase,#binary-cooling{touch-action:pan-y}
+#evans-plot{height:320px;touch-action:none;cursor:ns-resize}
+@media(max-width:690px){
+  main{padding:6px 8px 16px}
+  .practice-grid{grid-template-columns:minmax(0,1fr)}
+  .practice-card{padding:9px}
+  .practice-chart{height:243px}
+  .practice-controls>label{flex-basis:125px}
+  .practice-table th,.practice-table td{padding-inline:5px}
+}

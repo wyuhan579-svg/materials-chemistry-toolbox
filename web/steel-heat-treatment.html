@@ -1,0 +1,4791 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f6">
+  <title>钢的热处理与目标组织 — 材料化学工具箱</title>
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #f4f2ed;
+  --card: #fffefa;
+  --surface: #f7f8f4;
+  --ink: #172c2d;
+  --muted: #516562;
+  --subtle: #6b7d79;
+  --line: #d9dfd7;
+  --line-soft: #e6ebe4;
+  --mint: #e8f0ea;
+  --mint-deep: #d6e6dc;
+  --green: #176358;
+  --deep: #153934;
+  --amber: #a8521b;
+  --amber-bg: #faf0e6;
+  --amber-line: #e4c5ab;
+  --focus: #0a7b6c;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-serif: Georgia, "Noto Serif SC", "Songti SC", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--paper);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+[id] {
+  scroll-margin-top: 20px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: var(--deep);
+  color: #fffefa;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+.layout, .top-inner {
+  width: min(1184px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* Header */
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: rgba(244, 242, 237, 0.92);
+}
+
+.top-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 58px;
+}
+
+.top-inner nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.brand-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--deep);
+  color: #fffefa;
+  font: 700 15px/1 var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+.top-inner nav a {
+  padding-block: 10px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.top-inner nav a:hover {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.top-inner nav a[aria-current="page"] {
+  color: var(--deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* Intro */
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-block: 26px 18px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--green);
+  font: 700 15px/1.2 var(--font-serif);
+  letter-spacing: 0.04em;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(26px, 3.8vw, 40px);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+
+h2 {
+  font-size: 19px;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.subtitle,
+.section-heading p {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+.conditions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--green);
+  padding: 5px 10px;
+  background: var(--mint);
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.conditions span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #238373;
+  flex: none;
+}
+
+/* Card base */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+/* Composition controls */
+.controls {
+  padding: 15px 18px;
+  margin-bottom: 14px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: 22px;
+}
+
+.composition {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: max-content minmax(0, 1fr) 80px;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.composition label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.unit {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.composition output {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#carbon {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  min-width: 0;
+  width: 100%;
+  padding: 6px 8px;
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#carbon:focus {
+  background: var(--card);
+  border-color: var(--green);
+}
+
+#carbon-range {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  accent-color: var(--green);
+  width: 100%;
+  height: 22px;
+  cursor: pointer;
+}
+
+.range-ends {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--subtle);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.presets {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.presets button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 44px;
+  padding: 6px 4px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.presets button small {
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.presets button[aria-pressed="true"] {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: #fffefa;
+}
+
+.presets button[aria-pressed="true"] small {
+  color: #cbe0d8;
+}
+
+.presets button:hover:not([aria-pressed="true"]) {
+  background: var(--mint);
+  border-color: #aac3b8;
+}
+
+/* Charts grid */
+.charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.92fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.chart-card {
+  min-width: 0;
+  padding: 15px 16px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 3px;
+}
+
+.chart-head h2 {
+  margin-bottom: 0;
+  font-size: 17px;
+}
+
+.chart-badge {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chart-hint {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: 316px;
+  border-radius: 6px;
+  touch-action: pan-y;
+}
+
+#phase-chart {
+  cursor: crosshair;
+}
+
+/* Evolution / Microstructure stages */
+.evolution {
+  margin-top: 26px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.foot-label {
+  white-space: nowrap;
+  color: var(--subtle);
+  font-size: 11.5px;
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+  gap: 10px;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 6px;
+  min-width: 0;
+  padding: 9px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.stage[aria-pressed="true"] {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+  background: #fbfdfb;
+}
+
+.stage:hover:not([aria-pressed="true"]) {
+  border-color: #7ea69a;
+}
+
+.stage-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-index {
+  color: var(--subtle);
+  font-weight: 600;
+}
+
+.stage-temp-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stage-temp {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.stage[aria-pressed="true"] .stage-temp {
+  color: var(--amber);
+}
+
+.stage-hold-tag {
+  font-size: 10px;
+  line-height: 1.2;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--amber-bg);
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.stage-canvas {
+  width: min(100%, 108px);
+  aspect-ratio: 1 / 1;
+  height: auto;
+  margin-inline: auto;
+  display: block;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.stage-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.stage-desc {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.48;
+}
+
+.stage-tags {
+  font-size: 11px;
+  color: var(--subtle);
+  line-height: 1.35;
+  margin-top: auto;
+}
+
+/* Selected stage detail panel */
+.stage-detail {
+  margin: 12px 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.stage-detail-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.stage-detail-canvas {
+  width: 152px;
+  height: 152px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  display: block;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.stage-detail-caption {
+  font-size: 11px;
+  color: var(--subtle);
+  text-align: center;
+}
+
+.stage-detail-body {
+  min-width: 0;
+}
+
+.stage-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.stage-detail-head h3 {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--deep);
+}
+
+.stage-detail-temp {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-bg);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-detail-hold {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--green);
+  background: var(--mint);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.stage-detail-desc {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.stage-transition {
+  margin: 0 0 10px;
+  padding: 8px 11px;
+  background: var(--surface);
+  border-left: 3px solid var(--green);
+  border-radius: 0 7px 7px 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.stage-transition-label {
+  display: inline-block;
+  margin-right: 6px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+/* Lever-rule / mass-balance tables */
+.balance-block {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+}
+
+.balance-title {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--deep);
+}
+
+.balance-note {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.balance-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.balance-table tr {
+  border-top: 1px solid var(--line-soft);
+}
+
+.balance-table tr:first-child {
+  border-top: none;
+}
+
+.balance-table th,
+.balance-table td {
+  padding: 5px 6px;
+  vertical-align: baseline;
+  text-align: left;
+}
+
+.balance-table th {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  padding-left: 0;
+  width: 1%;
+}
+
+.balance-expr {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+.balance-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--deep);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+  padding-right: 0;
+  width: 1%;
+}
+
+.room-balances {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.room-balances .balance-block {
+  margin-top: 0;
+}
+
+.constituent-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.constituent-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid rgba(23, 44, 45, 0.28);
+  flex: none;
+  display: inline-block;
+}
+
+/* Room temperature mass fractions */
+.room-result {
+  padding: 14px 18px;
+}
+
+.room-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.room-head h3 {
+  margin: 0;
+  font-size: 14.5px;
+}
+
+.room-alloy {
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.fraction-bar {
+  display: flex;
+  height: 12px;
+  overflow: hidden;
+  background: var(--mint);
+  border-radius: 6px;
+  border: 1px solid rgba(23, 44, 45, 0.12);
+}
+
+.fraction-seg {
+  height: 100%;
+  min-width: 3px;
+  border-right: 1px solid rgba(255, 254, 250, 0.75);
+}
+
+.fraction-seg:last-child {
+  border-right: none;
+}
+
+.fraction-legend {
+  display: flex;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 12.5px;
+}
+
+.fraction-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.fraction-pct {
+  color: var(--muted);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.room-note {
+  color: var(--subtle);
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.method {
+  margin: 12px 0 28px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sources {
+  border-top: 1px solid var(--line);
+  padding-block: 16px 22px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.sources .layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+}
+
+.sources a {
+  text-underline-offset: 3px;
+}
+
+.sources a:hover {
+  color: var(--green);
+}
+
+.empty-error {
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--amber-bg);
+  color: var(--amber);
+  font-size: 13px;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 960px) {
+  .controls {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .charts {
+    grid-template-columns: 1fr;
+  }
+
+  .chart {
+    height: 290px;
+  }
+}
+
+@media (max-width: 660px) {
+  .layout, .top-inner {
+    width: calc(100% - 24px);
+  }
+
+  .top-inner {
+    min-height: 52px;
+    gap: 12px;
+  }
+
+  .top-inner nav {
+    gap: 14px;
+  }
+
+  .brand {
+    font-size: 13.5px;
+    gap: 7px;
+  }
+
+  .brand-icon {
+    width: 26px;
+    height: 26px;
+    font-size: 13.5px;
+  }
+
+  .top-inner nav a {
+    font-size: 12px;
+  }
+
+  .intro {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-block: 20px 14px;
+    gap: 8px;
+  }
+
+  .controls,
+  .chart-card,
+  .room-result {
+    padding-inline: 12px;
+  }
+
+  .range-ends span:nth-child(2),
+  .range-ends span:nth-child(3),
+  .range-ends span:nth-child(4) {
+    display: none;
+  }
+
+  .presets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .chart {
+    height: 256px;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .foot-label {
+    white-space: normal;
+  }
+
+  .stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .stage {
+    padding: 7px;
+  }
+
+  .stage-canvas {
+    width: min(100%, 92px);
+  }
+
+  .stage-detail {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .stage-detail-canvas {
+    width: 136px;
+    height: 136px;
+  }
+
+  .balance-table,
+  .balance-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .balance-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 8px;
+    padding: 6px 0;
+  }
+
+  .balance-table th,
+  .balance-table td {
+    padding: 0;
+    width: auto;
+  }
+
+  .balance-table th {
+    grid-column: 1;
+    grid-row: 1;
+    white-space: normal;
+  }
+
+  .balance-val {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .balance-expr {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f4f2ed;
+  --card: #fffefa;
+  --surface: #f7f8f4;
+  --ink: #172c2d;
+  --muted: #516562;
+  --subtle: #6b7d79;
+  --line: #d9dfd7;
+  --line-soft: #e6ebe4;
+  --mint: #e8f0ea;
+  --green: #176358;
+  --deep: #153934;
+  --amber: #a8521b;
+  --amber-bg: #faf0e6;
+  --amber-line: #e4c5ab;
+  --focus: #0a7b6c;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-serif: Georgia, "Noto Serif SC", "Songti SC", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--paper);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: var(--deep);
+  color: #fffefa;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+.layout, .top-inner {
+  width: min(1184px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* Header */
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: rgba(244, 242, 237, 0.92);
+}
+
+.top-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 58px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.brand-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--deep);
+  color: #fffefa;
+  font: 700 15px/1 var(--font-serif);
+}
+
+.top-inner nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.top-inner nav a {
+  padding-block: 10px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.top-inner nav a:hover {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.top-inner nav a[aria-current="page"] {
+  color: var(--deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* Intro */
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-block: 26px 18px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--green);
+  font: 700 14px/1.2 var(--font-serif);
+  letter-spacing: 0.03em;
+}
+
+h1, h2, h3, h4, p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(25px, 3.6vw, 38px);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+
+h2 {
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.subtitle,
+.section-heading p {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+.conditions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--amber);
+  padding: 5px 11px;
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-line);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.conditions span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  flex: none;
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+/* Grade selector */
+.selector-card {
+  padding: 15px 18px;
+  margin-bottom: 14px;
+}
+
+.selector-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+}
+
+.selector-head h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.grade-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 8px;
+}
+
+.grade-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  padding: 9px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.grade-btn strong {
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.grade-btn small {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.grade-btn:hover:not([aria-pressed="true"]),
+.route-tab:hover:not([aria-pressed="true"]) {
+  background: var(--mint);
+  border-color: #aac3b8;
+}
+
+.grade-btn[aria-pressed="true"] {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: #fffefa;
+}
+
+.grade-btn[aria-pressed="true"] strong {
+  color: #fffefa;
+}
+
+.grade-btn[aria-pressed="true"] small {
+  color: #cbe0d8;
+}
+
+/* Grade overview */
+.overview-card {
+  padding: 16px 18px;
+  margin-bottom: 22px;
+  border-left: 4px solid var(--green);
+}
+
+.overview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.overview-head h2 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--deep);
+}
+
+.family-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+  background: var(--mint);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+}
+
+.overview-item {
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--surface);
+  border-radius: 8px;
+  border: 1px solid var(--line-soft);
+}
+
+.overview-item h3 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.overview-item p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* Route selector & detail */
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.foot-label {
+  white-space: nowrap;
+  color: var(--subtle);
+  font-size: 11.5px;
+}
+
+.route-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.route-tab {
+  min-height: 40px;
+  padding: 8px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.route-tab[aria-pressed="true"] {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: #fffefa;
+}
+
+.route-detail {
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.15fr);
+  gap: 18px 22px;
+  align-items: start;
+}
+
+.route-header {
+  grid-column: 1 / -1;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.route-header h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  color: var(--deep);
+}
+
+.route-summary {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.route-left,
+.route-right {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.block-head h4 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.block-head span {
+  font-size: 11px;
+  color: var(--subtle);
+}
+
+.thermal-canvas {
+  display: block;
+  width: 100%;
+  height: 196px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+}
+
+.thermal-caption {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  color: var(--subtle);
+  line-height: 1.5;
+}
+
+.outcome-box {
+  padding: 12px 14px;
+  background: var(--mint);
+  border-radius: 8px;
+  color: var(--deep);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.outcome-box h4 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.outcome-box p {
+  margin: 0;
+}
+
+.checks-box {
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+}
+
+.checks-box h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.checks-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.checks-list li + li {
+  margin-top: 3px;
+}
+
+/* Process steps */
+.steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.step-item {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+}
+
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--mint);
+  color: var(--deep);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-body {
+  min-width: 0;
+}
+
+.step-name {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.step-params {
+  margin: 0 0 5px;
+  padding: 4px 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--deep);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.step-change {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.route-note {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--amber-bg);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 7px 7px 0;
+  font-size: 12.5px;
+  color: #6b3410;
+  line-height: 1.6;
+}
+
+.route-note strong {
+  color: var(--amber);
+}
+
+.route-source {
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: baseline;
+}
+
+.route-source strong {
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.route-source a {
+  color: var(--green);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.route-source a:hover {
+  color: var(--deep);
+}
+
+.method {
+  margin: 14px 0 28px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sources {
+  border-top: 1px solid var(--line);
+  padding-block: 16px 22px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sources .layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: baseline;
+}
+
+.sources a {
+  text-underline-offset: 3px;
+}
+
+.sources a:hover {
+  color: var(--green);
+}
+
+.empty-error {
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--amber-bg);
+  color: var(--amber);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .route-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 660px) {
+  .layout, .top-inner {
+    width: calc(100% - 24px);
+  }
+
+  .top-inner {
+    min-height: 52px;
+    gap: 12px;
+  }
+
+  .top-inner nav {
+    gap: 14px;
+  }
+
+  .brand {
+    font-size: 13.5px;
+    gap: 7px;
+  }
+
+  .brand-icon {
+    width: 26px;
+    height: 26px;
+    font-size: 13.5px;
+  }
+
+  .top-inner nav a {
+    font-size: 12px;
+  }
+
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-block: 20px 14px;
+    gap: 8px;
+  }
+
+  .selector-card,
+  .overview-card,
+  .route-detail {
+    padding-inline: 12px;
+  }
+
+  .grade-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .foot-label {
+    white-space: normal;
+  }
+
+  .thermal-canvas {
+    height: 172px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Heat Study — lightweight target-driven layout (works on top of heat.css) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hs-main {
+  display: grid;
+  gap: 20px;
+}
+
+.hs-intro {
+  margin-block: 18px 0;
+}
+
+.hs-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: none;
+}
+
+.hs-action-btn {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid #aac3b8;
+  border-radius: 8px;
+  background: var(--card, #fffefa);
+  color: var(--deep, #153934);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: 0 1px 2px rgba(21, 57, 52, 0.06);
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.hs-action-btn:hover {
+  background: var(--mint, #e8f0ea);
+  border-color: var(--green, #176358);
+}
+
+.hs-action-btn:active {
+  background: var(--deep, #153934);
+  border-color: var(--deep, #153934);
+  color: #fffefa;
+}
+
+/* 1. Target selector */
+.hs-selector {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--card, #fffefa);
+  border: 1px solid var(--line, #d9dfd7);
+  border-radius: 10px;
+}
+
+.hs-group {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.hs-group-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted, #516562);
+}
+
+.hs-group-details {
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft, #e6ebe4);
+}
+
+.hs-group-details > summary {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted, #516562);
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hs-group-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.hs-group-details > summary::before {
+  content: "+";
+  font-size: 14px;
+  color: var(--green, #176358);
+}
+
+.hs-group-details[open] > summary::before {
+  content: "−";
+}
+
+.hs-group-details > .hs-btn-row {
+  margin-top: 8px;
+}
+
+.hs-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hs-chip {
+  min-height: 34px;
+  padding: 5px 11px;
+  border: 1px solid var(--line, #d9dfd7);
+  border-radius: 7px;
+  background: var(--surface, #f7f8f4);
+  color: var(--ink, #172c2d);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.hs-chip:hover:not([aria-pressed="true"]) {
+  background: var(--mint, #e8f0ea);
+  border-color: #aac3b8;
+}
+
+.hs-chip[aria-pressed="true"] {
+  background: var(--deep, #153934);
+  border-color: var(--deep, #153934);
+  color: #fffefa;
+  font-weight: 600;
+}
+
+/* In-page navigation */
+.hs-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: -8px;
+}
+
+.hs-toc a {
+  padding: 4px 11px;
+  border: 1px solid var(--line, #d9dfd7);
+  border-radius: 999px;
+  background: var(--card, #fffefa);
+  color: var(--muted, #516562);
+  font-size: 12.5px;
+  text-decoration: none;
+}
+
+.hs-toc a:hover,
+.hs-toc a:focus-visible {
+  color: var(--deep, #153934);
+  border-color: var(--green, #176358);
+  background: var(--mint, #e8f0ea);
+}
+
+/* Sections — light hairlines instead of heavy nested cards */
+.hs-section {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line, #d9dfd7);
+  scroll-margin-top: 16px;
+  transition: background-color 0.35s ease;
+}
+
+.hs-section.is-located {
+  background: rgba(232, 240, 234, 0.65);
+  border-radius: 8px;
+  padding: 14px 10px 10px;
+  margin-inline: -10px;
+}
+
+.hs-route-title:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.hs-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.hs-sec-head h2 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--deep, #153934);
+}
+
+.hs-target-pill {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--mint, #e8f0ea);
+  color: var(--green, #176358);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hs-route-title {
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+
+/* 2. Process steps */
+.hs-target-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 7px 11px;
+  border: 1px solid var(--line, #d9dfd7);
+  border-radius: 8px;
+  background: var(--surface, #f7f8f4);
+  font-size: 12.5px;
+  color: var(--ink, #172c2d);
+}
+
+.hs-summary-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--mint, #e8f0ea);
+  color: var(--green, #176358);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.hs-summary-metric {
+  color: var(--muted, #516562);
+}
+
+.hs-summary-metric strong {
+  color: var(--ink, #172c2d);
+  font-weight: 600;
+}
+
+.hs-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px 18px;
+}
+
+.hs-step {
+  position: relative;
+  padding: 10px 12px;
+  border: 1px solid var(--line, #d9dfd7);
+  border-left: 3px solid var(--green, #176358);
+  border-radius: 8px;
+  background: var(--card, #fffefa);
+}
+
+.hs-step:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green, #176358);
+  pointer-events: none;
+}
+
+.hs-step-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hs-step-num {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--mint, #e8f0ea);
+  color: var(--green, #176358);
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.hs-step-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink, #172c2d);
+}
+
+.hs-step-cond {
+  display: block;
+  margin-top: 4px;
+  padding-left: 27px;
+  font-size: 12px;
+  color: var(--muted, #516562);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* Collapsible disclosures */
+.hs-disclosure {
+  border: 1px solid var(--line, #d9dfd7);
+  border-radius: 8px;
+  background: var(--card, #fffefa);
+}
+
+.hs-disclosure > summary {
+  padding: 9px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--deep, #153934);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hs-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.hs-disclosure > summary::after {
+  content: "+";
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--green, #176358);
+  flex: none;
+}
+
+.hs-disclosure[open] > summary::after {
+  content: "−";
+}
+
+.hs-disclosure-body {
+  padding: 2px 12px 12px;
+  border-top: 1px solid var(--line-soft, #e6ebe4);
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.hs-detail-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  color: var(--ink, #172c2d);
+}
+
+/* 3. Charts */
+.hs-chart-wrap {
+  width: 100%;
+  border: 1px solid var(--line, #d9dfd7);
+  border-radius: 8px;
+  background: var(--card, #fffefa);
+  overflow: hidden;
+}
+
+.hs-canvas {
+  display: block;
+  width: 100%;
+}
+
+.hs-canvas--process {
+  height: 230px;
+}
+
+.hs-canvas--tf {
+  height: 280px;
+}
+
+.hs-note,
+.hs-source {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted, #516562);
+  line-height: 1.55;
+}
+
+.hs-tf-na {
+  padding: 6px 10px;
+  border-left: 2.5px solid var(--amber, #a8521b);
+  background: var(--amber-bg, #faf0e6);
+  color: var(--ink, #172c2d);
+  border-radius: 0 6px 6px 0;
+}
+
+.hs-source a {
+  color: var(--green, #176358);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.hs-tf-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.hs-tf-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted, #516562);
+}
+
+.hs-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 12px;
+  color: var(--ink, #172c2d);
+}
+
+.hs-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hs-swatch {
+  display: inline-block;
+  width: 18px;
+  border-top: 2px solid currentColor;
+}
+
+.hs-swatch--dashed { border-top-style: dashed; }
+.hs-swatch--dotted { border-top-style: dotted; }
+.hs-swatch--band {
+  height: 10px;
+  border: 1px dashed rgba(168, 82, 27, 0.55);
+  background: rgba(168, 82, 27, 0.16);
+}
+
+.hs-tf-meta {
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--muted, #516562);
+}
+
+/* 4. Case & legacy grade browser */
+.hs-kv {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+}
+
+.hs-kv div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 4px 10px;
+}
+
+.hs-kv dt {
+  font-weight: 700;
+  color: var(--muted, #516562);
+}
+
+.hs-kv dd {
+  margin: 0;
+  color: var(--ink, #172c2d);
+  overflow-wrap: anywhere;
+}
+
+.hs-legacy-body {
+  padding-top: 10px;
+  gap: 12px;
+}
+
+.hs-legacy-body .overview-card {
+  margin-bottom: 0;
+}
+
+/* 5. Comparison tables & notes */
+.hs-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 6px;
+}
+
+.hs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  min-width: 480px;
+}
+
+.hs-table th,
+.hs-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line-soft, #e6ebe4);
+  text-align: left;
+  vertical-align: top;
+}
+
+.hs-table th {
+  background: var(--surface, #f7f8f4);
+  font-weight: 700;
+  color: var(--deep, #153934);
+  white-space: nowrap;
+}
+
+.hs-table tbody tr[data-id] {
+  cursor: pointer;
+}
+
+.hs-table tbody tr.is-active {
+  background: var(--mint, #e8f0ea);
+}
+
+.hs-notes {
+  margin: 2px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: var(--muted, #516562);
+  display: grid;
+  gap: 4px;
+}
+
+/* Native modal floating panels */
+html.hs-dialog-open {
+  overflow: hidden;
+}
+
+.hs-dialog {
+  padding: 0;
+  border: 1px solid var(--line, #d9dfd7);
+  border-radius: 14px;
+  background: var(--card, #fffefa);
+  color: var(--ink, #172c2d);
+  box-shadow: 0 18px 48px rgba(21, 57, 52, 0.16), 0 2px 8px rgba(21, 57, 52, 0.08);
+  width: min(920px, calc(100vw - 28px));
+  max-width: calc(100vw - 28px);
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  overflow: hidden;
+}
+
+.hs-dialog--grades {
+  width: min(980px, calc(100vw - 28px));
+}
+
+.hs-dialog--tables {
+  width: min(880px, calc(100vw - 28px));
+}
+
+.hs-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.hs-dialog::backdrop {
+  background: rgba(244, 242, 237, 0.72);
+  backdrop-filter: blur(2px);
+}
+
+.hs-dialog-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line, #d9dfd7);
+  background: var(--surface, #f7f8f4);
+}
+
+.hs-dialog-head-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hs-count-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--mint, #e8f0ea);
+  color: var(--green, #176358);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hs-dialog-head h2 {
+  margin: 0;
+  font-size: 16.5px;
+  color: var(--deep, #153934);
+}
+
+.hs-dialog-close {
+  flex: none;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--line, #d9dfd7);
+  border-radius: 7px;
+  background: var(--card, #fffefa);
+  color: var(--ink, #172c2d);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.hs-dialog-close:hover {
+  background: var(--mint, #e8f0ea);
+  border-color: var(--green, #176358);
+}
+
+.hs-dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hs-dialog-body > *,
+.hs-dialog-body .hs-disclosure,
+.hs-dialog-body .hs-disclosure-body {
+  min-width: 0;
+}
+
+.hs-dialog-body > * {
+  flex-shrink: 0;
+}
+
+.hs-dialog--grades .grade-list {
+  flex-shrink: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.hs-dialog--grades .route-tabs {
+  margin-bottom: 0;
+}
+
+/* Grade search inside dialog */
+.grade-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.grade-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 38px;
+  padding: 7px 11px;
+  border: 1px solid var(--line, #d9dfd7);
+  border-radius: 8px;
+  background: var(--surface, #f7f8f4);
+  color: var(--ink, #172c2d);
+  font: inherit;
+  font-size: 13.5px;
+}
+
+.grade-search-input:focus {
+  background: var(--card, #fffefa);
+  border-color: var(--green, #176358);
+}
+
+.grade-search-clear {
+  flex: none;
+  min-height: 36px;
+  padding: 5px 11px;
+  border: 1px solid var(--line, #d9dfd7);
+  border-radius: 8px;
+  background: var(--surface, #f7f8f4);
+  color: var(--muted, #516562);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.grade-search-clear:hover {
+  background: var(--mint, #e8f0ea);
+  color: var(--deep, #153934);
+  border-color: #aac3b8;
+}
+
+.grade-search-status {
+  margin: -4px 0 0;
+  font-size: 12.5px;
+  color: var(--muted, #516562);
+}
+
+@media (max-width: 660px) {
+  .hs-main { gap: 16px; }
+  .hs-group { grid-template-columns: 1fr; gap: 5px; }
+  .hs-steps { grid-template-columns: 1fr; gap: 14px; }
+  .hs-step:not(:last-child)::after {
+    content: "↓";
+    right: auto;
+    left: 16px;
+    top: auto;
+    bottom: -15px;
+    transform: none;
+  }
+  .hs-kv div { grid-template-columns: 1fr; gap: 1px; }
+  .hs-canvas--process { height: 205px; }
+  .hs-canvas--tf { height: 240px; }
+  .hs-chip { font-size: 12.5px; padding: 5px 9px; }
+  .hs-dialog {
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+    border-radius: 12px;
+  }
+  .hs-dialog-head { padding: 11px 12px; }
+  .hs-dialog-body { padding: 12px; gap: 10px; }
+  .hs-dialog--grades .grade-list {
+    flex-shrink: 0;
+    max-height: 190px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .hs-dialog--grades .grade-btn { padding: 7px 9px; }
+}
+html.is-embed .sources.is-page-switch { display: none; }
+</style>
+  <link rel="stylesheet" href="shared-theme.css">
+  <script>if(window.self!==window.top||/[?&]embed=1(?:&|$)/.test(location.search))document.documentElement.classList.add('is-embed');</script>
+</head>
+<body>
+  <a class="skip-link" href="#heat-main">跳至主要内容</a>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="iron-carbon-thermal-lab.html" aria-label="返回铁碳相图与冷却组织">
+        <span class="brand-icon" aria-hidden="true">Fe</span>
+        <span>材料化学工具箱</span>
+      </a>
+      <nav aria-label="页面导航">
+        <a href="iron-carbon-thermal-lab.html">铁碳相图</a>
+        <a href="steel-heat-treatment.html" aria-current="page">钢的热处理</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="heat-main" class="layout hs-main">
+    <div class="intro hs-intro">
+      <div>
+        <h1>钢的热处理与目标组织</h1>
+        <p class="subtitle">选定目标组织，同步查看工艺流程、温度—时间曲线、转变区间与代表案例。</p>
+      </div>
+      <div class="hs-top-actions" role="group" aria-label="悬浮工具面板">
+        <button type="button" id="hs-open-grades" class="hs-action-btn" aria-haspopup="dialog" aria-controls="hs-grades-dialog">钢号库</button>
+        <button type="button" id="hs-open-tables" class="hs-action-btn" aria-haspopup="dialog" aria-controls="hs-tables">对比表</button>
+      </div>
+    </div>
+
+    <section id="hs-selector" class="hs-selector" aria-labelledby="hs-selector-heading">
+      <h2 id="hs-selector-heading" class="sr-only">选择目标组织</h2>
+      <div class="hs-group">
+        <span class="hs-group-label" id="hs-label-diffusion">扩散转变组织</span>
+        <div id="hs-group-diffusion" class="hs-btn-row" role="group" aria-labelledby="hs-label-diffusion"></div>
+      </div>
+      <div class="hs-group">
+        <span class="hs-group-label" id="hs-label-quench">淬火和回火组织</span>
+        <div id="hs-group-quench" class="hs-btn-row" role="group" aria-labelledby="hs-label-quench"></div>
+      </div>
+      <details id="hs-anneal-group-details" class="hs-group-details">
+        <summary>退火</summary>
+        <div id="hs-group-anneal" class="hs-btn-row" role="group" aria-label="退火"></div>
+      </details>
+    </section>
+
+    <nav class="hs-toc" aria-label="页内导航">
+      <a href="#hs-process">工艺流程</a>
+      <a href="#hs-curves">曲线与区间</a>
+      <a href="#hs-case">代表案例</a>
+    </nav>
+
+    <section id="hs-process" class="hs-section" aria-labelledby="hs-process-heading">
+      <div class="hs-sec-head">
+        <div>
+          <span id="hs-target-name" class="hs-target-pill"></span>
+          <h2 id="hs-process-heading" class="hs-route-title" tabindex="-1">工艺流程</h2>
+        </div>
+      </div>
+      <div id="hs-target-summary" class="hs-target-summary" aria-live="polite"></div>
+      <ol id="hs-steps" class="hs-steps" aria-live="polite"></ol>
+      <details id="hs-step-details" class="hs-disclosure">
+        <summary>步骤说明</summary>
+        <div id="hs-step-details-body" class="hs-disclosure-body"></div>
+      </details>
+    </section>
+
+    <section id="hs-curves" class="hs-section" aria-labelledby="hs-curves-heading">
+      <div class="hs-sec-head">
+        <h2 id="hs-curves-heading">转变区间与温度—时间</h2>
+        <span class="foot-label">温度 ℃ · 横轴示意时间</span>
+      </div>
+      <div class="hs-chart-wrap">
+        <canvas id="hs-process-canvas" class="hs-canvas hs-canvas--process" role="img" aria-label="完整工艺温度—时间示意图"></canvas>
+      </div>
+      <p id="hs-process-note" class="hs-note"></p>
+      <p id="hs-tf-na-note" class="hs-note hs-tf-na" hidden></p>
+
+      <details id="hs-transform-details" class="hs-disclosure">
+        <summary>等温 C 曲线（TTT）与连续冷却曲线（CCT）</summary>
+        <div class="hs-disclosure-body hs-tf-body">
+          <div class="hs-tf-bar">
+            <div id="hs-tf-mode" class="hs-btn-row" role="group" aria-label="转变曲线类型">
+              <button type="button" class="hs-chip" data-mode="ttt" aria-pressed="true">等温 TTT</button>
+              <button type="button" class="hs-chip" data-mode="cct" aria-pressed="false">连续冷却 CCT</button>
+            </div>
+            <span id="hs-tf-title" class="hs-tf-title"></span>
+          </div>
+          <div class="hs-chart-wrap">
+            <canvas id="hs-tf-canvas" class="hs-canvas hs-canvas--tf" role="img" aria-label="TTT 与 CCT 转变曲线示意图"></canvas>
+          </div>
+          <div id="hs-tf-legend" class="hs-legend" aria-label="曲线图例"></div>
+          <p id="hs-tf-note" class="hs-note"></p>
+          <div id="hs-tf-path-meta" class="hs-tf-meta"></div>
+        </div>
+      </details>
+    </section>
+
+    <section id="hs-case" class="hs-section" aria-labelledby="hs-case-heading">
+      <div class="hs-sec-head">
+        <h2 id="hs-case-heading">代表案例与性能评价</h2>
+        <span id="hs-case-head" class="foot-label"></span>
+      </div>
+      <dl id="hs-case-summary" class="hs-kv" aria-live="polite"></dl>
+      <p id="hs-case-source" class="hs-source"></p>
+      <details id="hs-case-more" class="hs-disclosure">
+        <summary>展开性能与组织细节</summary>
+        <div id="hs-case-more-body" class="hs-disclosure-body"></div>
+      </details>
+    </section>
+
+    <p class="method">图中横轴为相对示意时间，实际温度、保温时间与冷却介质需结合牌号成分、零件截面与相变动力学确定。</p>
+  </main>
+
+  <dialog id="hs-grades-dialog" class="hs-dialog hs-dialog--grades" aria-labelledby="hs-grades-heading">
+    <div class="hs-dialog-head">
+      <div class="hs-dialog-head-title">
+        <h2 id="hs-grades-heading">钢号库</h2>
+        <span id="grade-count-badge" class="hs-count-badge"></span>
+      </div>
+      <button type="button" class="hs-dialog-close" data-dialog-close aria-label="关闭钢号库">关闭</button>
+    </div>
+    <div class="hs-dialog-body hs-legacy-body">
+      <div class="grade-search-bar">
+        <label for="grade-search" class="sr-only">按牌号、类别或用途筛选钢号</label>
+        <input id="grade-search" class="grade-search-input" type="search" autocomplete="off" spellcheck="false"
+          placeholder="按牌号、类别或用途筛选（如 40Cr、轴承、齿轮）">
+        <button type="button" id="grade-search-clear" class="grade-search-clear" hidden aria-label="清空筛选">清空</button>
+      </div>
+      <p id="grade-search-status" class="grade-search-status" aria-live="polite" hidden></p>
+      <div id="grade-list" class="grade-list" role="group" aria-label="钢号列表"></div>
+      <section id="grade-overview" class="card overview-card" aria-live="polite"></section>
+      <div id="route-tabs" class="route-tabs" role="group" aria-label="工艺路线选择"></div>
+      <div id="route-detail" class="card route-detail" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <dialog id="hs-tables" class="hs-dialog hs-dialog--tables" aria-labelledby="hs-tables-heading">
+    <div class="hs-dialog-head">
+      <h2 id="hs-tables-heading">对比表</h2>
+      <button type="button" class="hs-dialog-close" data-dialog-close aria-label="关闭对比表">关闭</button>
+    </div>
+    <div class="hs-dialog-body hs-tables-body">
+      <details id="hs-comp-details" class="hs-disclosure">
+        <summary>45 钢同一研究的实测硬度表</summary>
+        <div id="hs-comp-body" class="hs-disclosure-body"></div>
+      </details>
+      <details id="hs-struct-details" class="hs-disclosure">
+        <summary>10 种组织与性能对比表</summary>
+        <div id="hs-struct-body" class="hs-disclosure-body"></div>
+      </details>
+      <details id="hs-anneal-details" class="hs-disclosure">
+        <summary>五种退火对比</summary>
+        <div id="hs-anneal-body" class="hs-disclosure-body"></div>
+      </details>
+      <div id="hs-notes" class="hs-notes-wrap"></div>
+    </div>
+  </dialog>
+
+  <footer class="sources is-page-switch">
+    <div class="layout">
+      <span>页面切换</span>
+      <a href="iron-carbon-thermal-lab.html">返回铁碳相图与冷却组织</a>
+    </div>
+  </footer>
+  <script>
+(() => {
+  'use strict';
+
+  const step = (name, parameters, change) => ({ name, parameters, change });
+  const source = (title, url) => ({ title, url });
+  const lab = source('厦门大学《金属材料与热处理实验二》', 'https://cmlab.xmu.edu.cn/virtual_attach_file.vsb?afc=hLzG3bMRQ7MzrVnBNVfU8rfLlLaM7CGiUN7PUNlZnRUZnR70gihFp2hmCIa0UYyDnShfMkybMRUYnz-bnRQfnRCaUzAknmnVLm7iM4-iMzfFLmlaM4v4U4WFLzAVMNQ2gjfNQmOeMR-aCzQTCmCxo2UsM188M4nNgI7ZLD7xoI7bCtnAQtLDLDnmgjfNQmOeCDiOCI-0qIbtpYyPLR-Zg4LiLR7Jqdfnx&e=.pdf&nid=3501&oid=2081559019&tid=1028');
+  const study45 = source('《北京航空航天大学学报》：45 钢多种热处理实验', 'https://html.rhhz.net/BJHKHTDXXBZRB/20181109.htm');
+  const study40Cr = source('《有色金属科学与工程》：45 钢与 40Cr 棒材的淬火、回火对照试验', 'https://html.rhhz.net/YSJSYKXGC/html/202104007.htm');
+  const gcrHardening = source('《材料研究学报》：GCr15 轴承钢硬化与低温回火实验', 'https://www.cjmr.org/article/2025/1005-3093/1005-3093-2025-39-7-521.shtml');
+  const airCurve = [[0, 0.03], [0.23, 0.9], [0.48, 0.9], [0.66, 0.30], [1, 0.03]];
+  const furnaceCurve = [[0, 0.03], [0.19, 0.9], [0.40, 0.9], [0.62, 0.57], [0.83, 0.37], [1, 0.03]];
+  const quenchedTempered = peak => [[0, 0.03], [0.16, 0.9], [0.35, 0.9], [0.42, 0.03], [0.57, peak], [0.80, peak], [1, 0.03]];
+  const phData = source('ARMCO 17-4 PH 技术资料，表 1 固溶与时效制度', 'https://www.aksteel.nl/files/downloads/clf_datasheet_armco_17-4_ph_pdb_euro_102022_89.pdf');
+  const solutionA = step('固溶与冷却', '厂家 Condition A：1038 ± 14 ℃ × 30 min，按产品条件冷至 32 ℃ 以下', '溶入析出强化元素，冷却后为后续时效建立马氏体基体。');
+
+  const catalog = [
+    {
+      id: '45', grade: '45 钢', family: '中碳优质碳素结构钢', uses: '普通轴、销轴、中等负荷传动件',
+      goal: '正火细化组织，完全退火偏重软化，调质兼顾强度与韧性。',
+      routes: [
+        {
+          id: 'quench-temper', name: '调质', summary: '淬火形成马氏体，高温回火调整强韧性。',
+          steps: [
+            step('奥氏体化', '教学小试样 860 ℃ × 30 min', '把铁素体和珠光体加热到奥氏体区，保温使组织趋于均匀。'),
+            step('淬火', '水冷，按教学小试样条件', '快速通过扩散相变区。冷到 Mₛ 以下时，奥氏体转为马氏体。'),
+            step('高温回火', '600 ℃ × 40 min，保温后按工艺冷却', '马氏体中的碳逐步析出，淬火应力降低，组织趋于稳定。'),
+          ],
+          outcome: '铁素体基体和弥散碳化物，传统教材常称为回火索氏体。截面较厚时，心部也可能因冷速不足而保留其他组织。',
+          checks: ['分别测表面与心部硬度，判断截面均匀性。', '检查轴类件的弯曲、尺寸变化和淬火裂纹。', '必要时截取代表位置做金相或力学试验。'],
+          note: '数值取自厦门大学实验小试样。水冷会显著影响变形与开裂，实际工件需按截面和形状选择冷却方案。', source: lab,
+          thermal: quenchedTempered(0.62),
+        },
+        {
+          id: 'normalize', name: '正火', summary: '奥氏体化后出炉空冷，细化锻轧后的晶粒和珠光体。',
+          steps: [
+            step('加热保温', '文献示例 850 ℃ × 0.5 h', '让原铁素体与珠光体溶入奥氏体，使粗大组织再结晶。'),
+            step('出炉空冷', '在空气中冷却至室温', '铁素体先析出，剩余奥氏体转为珠光体，典型组织比炉冷细。'),
+          ],
+          outcome: '细化的铁素体和珠光体，常作为后续切削或最终热处理前的组织准备。',
+          checks: ['对比不同位置的硬度和晶粒大小。', '检查铁素体分布、珠光体均匀性和表面脱碳。'],
+          note: '数值为特定试件的研究条件。空冷速度随截面、气流和装炉布置改变。', source: study45, thermal: airCurve,
+        },
+        {
+          id: 'anneal', name: '完全退火', summary: '奥氏体化后炉冷，获得较软、接近平衡的组织。',
+          steps: [
+            step('加热保温', '文献示例 850 ℃ × 0.5 h', '充分奥氏体化，为扩散型相变建立相对均匀的起始组织。'),
+            step('随炉缓冷', '缓慢通过相变温区，再冷至室温', '铁素体析出，随后发生共析转变，形成间距较大的珠光体层片。'),
+          ],
+          outcome: '铁素体和较粗珠光体，通常比正火态软。',
+          checks: ['用布氏硬度比较退火前后软化效果。', '检查珠光体片层相对粗细及组织均匀性。'],
+          note: '温度与保温时间来自文献试件。示意图用于比较炉冷与空冷的相对差异。', source: study45, thermal: furnaceCurve,
+        },
+      ],
+    },
+    {
+      id: '40cr', grade: '40Cr', family: '铬合金结构钢', uses: '传动轴、连杆、中等截面的受力零件',
+      goal: '利用较高淬透性改善截面组织均匀性，再用高温回火获得强韧性配合。',
+      routes: [{
+        id: 'quench-temper', name: '调质', summary: '奥氏体化 → 淬火 → 高温回火。',
+        steps: [
+          step('奥氏体化', '对照研究采用 900 ℃ × 60 min', '使原组织充分奥氏体化。实际工件保温需兼顾截面均温和晶粒长大。'),
+          step('淬火', '该研究的截面对照使用质量浓度 10% 的 NaCl 溶液', '获得以马氏体为主的淬火组织。冷速不足的心部可能出现其他相变产物。'),
+          step('高温回火', '对照研究使用 600 ℃ × 20 min', '使马氏体分解与碳化物弥散析出，减小截面硬度差与残余应力。'),
+        ],
+        outcome: '回火后的铁素体基体与弥散碳化物，硬度和韧性随回火制度变化。',
+        checks: ['从表层到心部取硬度点，核对工件图样要求。', '检查回火后组织是否均匀，必要时测拉伸及冲击性能。', '对轴肩、键槽和截面突变处检查裂纹与变形。'],
+        note: '该文用 Φ50 × 100 mm 棒材开展冷却和截面测量，数字仅代表文献条件。淬火介质应根据工件截面、形状与冷却能力选定。', source: study40Cr,
+        thermal: quenchedTempered(0.62),
+      }, {
+        id: 'pin', name: '销轴油淬与中温回火', summary: '链条销轴整体热处理案例，为后续表面感应硬化准备承载心部。',
+        steps: [
+          step('奥氏体化', '研究案例 850 ± 10 ℃，保温 90–100 min', '整体加热，建立可淬硬的奥氏体组织。'),
+          step('油淬', '案例使用快速淬火油', '心部冷速和基体淬硬程度受到销轴尺寸与介质状态影响。'),
+          step('中温回火', '420 ± 10 ℃ × 120 min，空冷', '通过中温回火减小应力并保留一定硬度，为后续表面处理准备基体。'),
+        ],
+        outcome: '中温回火后的基体组织。若还需耐磨硬化层，可另行评估表面感应淬火与低温回火。',
+        checks: ['核对销轴基体硬度和表面裂纹。', '若随后感应硬化，追加表面硬度、有效硬化层深度和剪切强度检查。'],
+        note: '前述条件为 Φ25.3 mm 冷拉圆棒加工的链条销轴案例，适用范围与材料批次、设备和形状有关。',
+        source: source('《机械传动》：链条销轴用 40Cr 钢的工艺与性能', 'https://qikan.cmes.org/jxcd/EN/PDF/10.16578/j.issn.1004.2539.2021.10.027'),
+        thermal: quenchedTempered(0.46),
+      }],
+    },
+    {
+      id: '20crmnti', grade: '20CrMnTi', family: '低碳合金渗碳钢', uses: '变速箱齿轮、齿轮轴等要求表面耐磨且心部韧的零件',
+      goal: '用渗碳建立碳浓度梯度，淬火使表面获得硬化层，同时保留心部韧性。',
+      routes: [{
+        id: 'case-hardening', name: '渗碳 → 淬火 → 低温回火', summary: '先改变表层成分，再通过相变形成硬化层。',
+        steps: [
+          step('渗碳与扩散', '齿轮研究示例 930 ℃，淬火前炉内碳势 1.20%', '碳从表面扩散进入奥氏体。浓度和深度由温度、时间和碳势共同决定。'),
+          step('淬火', '文献为渗碳后直接淬火，介质和冷速按工件验证', '高碳表层淬硬为马氏体为主的组织，同时可能含残余奥氏体和碳化物。心部组织取决于局部冷速。'),
+          step('低温回火', '同一研究示例 180 ℃', '降低表层淬火应力，在尽量保留表面硬度的同时改善组织稳定性。'),
+        ],
+        outcome: '外硬内韧。表层硬度随深度降低，不能仅靠测一个表面硬度点判断渗层是否合格。',
+        checks: ['沿截面测显微硬度梯度，按指定硬度界限判定有效硬化层深度。', '检查齿面和心部硬度、残余奥氏体、表层碳化物和变形。', '齿轮还要复核齿形、齿向及磨削余量。'],
+        note: '温度和碳势来自特定齿轮弯曲疲劳研究。碳势为炉气控制指标，不能当成成品表面碳含量。',
+        source: source('《机械工程学报》：渗碳 20CrMnTi 钢齿轮试验', 'https://qikan.cmes.org/jxgcxb/EN/PDF/21978'),
+        thermal: [[0, 0.03], [0.15, 0.95], [0.52, 0.95], [0.62, 0.83], [0.69, 0.03], [0.76, 0.19], [0.91, 0.19], [1, 0.03]],
+      }],
+    },
+    {
+      id: 'gcr15', grade: 'GCr15', family: '高碳铬轴承钢', uses: '滚动轴承内外圈、滚动体',
+      goal: '兼顾高硬度、接触疲劳性能和尺寸稳定性，控制碳化物尺寸及分布。',
+      routes: [
+        {
+          id: 'harden', name: '淬火 → 低温回火', summary: '以球化状态为起点，淬火时保留适量细小碳化物。',
+          steps: [
+            step('准备球化组织', '选用已完成球化处理的材料，检查先前组织', '均匀细小的球状碳化物有利于后续控碳及稳定硬度。'),
+            step('奥氏体化、油淬', '研究例 840 ℃ × 10 min，油冷至室温', '部分碳化物进入奥氏体，未溶颗粒保留；淬火基体以马氏体为主。'),
+            step('低温回火', '同一研究 160 ℃ × 2 h，空冷', '缓和淬火应力，马氏体发生低温回火，颗粒碳化物保留。'),
+          ],
+          outcome: '回火马氏体和未溶碳化物，可能含残余奥氏体。颗粒过粗或不均匀会影响接触疲劳性能。',
+          checks: ['检测硬度、颗粒尺寸及碳化物分布。', '必要时用 X 射线衍射测残余奥氏体。', '按应用检查变形、尺寸稳定性及接触疲劳指标。'],
+          note: '数值出自 20 × 20 × 80 mm、经过作者指定球化处理的试样。轴承套圈的实际路线要按产品尺寸和要求验证。',
+          source: gcrHardening, thermal: quenchedTempered(0.19),
+        },
+        {
+          id: 'spheroidize', name: '等温球化退火', summary: '将层片或网络状碳化物转变为分散的球状颗粒，以便切削和后续淬火。',
+          steps: [
+            step('升至球化加热区', '在临界区附近按原始组织选温', '使部分碳化物溶解，保留后续球化所需的颗粒核心。'),
+            step('降温等温', '试验对不同等温时间进行了对照，参数随来料与生产条件调整', '碳化物在等温过程中独立形核与长大，层片逐渐变为颗粒。'),
+            step('缓冷', '按照球化路线缓冷出炉', '保留铁素体基体中的球状碳化物，避免重新形成过多层片状组织。'),
+          ],
+          outcome: '铁素体基体上分散的球状碳化物，通常较未球化状态易于切削。',
+          checks: ['用金相观察球化程度、颗粒尺寸和是否存在网状碳化物。', '测退火硬度，核对后续冷加工和淬火要求。'],
+          note: '等温时间是组织控制变量。文献试验条件取决于原材料状态，课程只说明流程。',
+          source: source('《材料热处理学报》：等温球化退火时间对 GCr15 的影响', 'https://doi.org/10.13289/j.issn.1009-6264.2024-0192'),
+          thermal: [[0, 0.03], [0.17, 0.82], [0.32, 0.82], [0.43, 0.69], [0.79, 0.69], [1, 0.03]],
+        },
+      ],
+    },
+    {
+      id: 't8', grade: 'T8', family: '碳素工具钢', uses: '小截面手工工具与耐磨刃口',
+      goal: '以高硬度与耐磨性为主，低温回火减小脆性和淬火应力。',
+      routes: [{
+        id: 'harden', name: '淬火 → 低温回火', summary: '近共析工具钢的教学淬回火对照。',
+        steps: [
+          step('奥氏体化', '教学小试样 780 ℃ × 30 min', '加热到临界温度以上，为获得马氏体准备奥氏体。实际工件需关注脱碳和晶粒粗化。'),
+          step('淬火', '教学小试样采用水冷', '避开珠光体转变区并冷到 Mₛ 以下，使组织发生马氏体转变。'),
+          step('低温回火', '选择教学对照中的 200 ℃ × 40 min', '使过饱和碳析出，释放部分淬火应力，尽量保留硬度。'),
+        ],
+        outcome: '典型组织为低温回火马氏体，可能有少量残余奥氏体或碳化物。',
+        checks: ['测洛氏硬度并比较同条件下不同回火温度的试样。', '检查刃口脱碳、裂纹和变形。'],
+        note: '示例对应厦门大学小圆柱试样。复杂形状及截面突变的实际水淬条件需要重新论证。',
+        source: lab, thermal: quenchedTempered(0.25),
+      }],
+    },
+    {
+      id: '65mn', grade: '65Mn', family: '锰系弹簧钢', uses: '弹簧片、弹性挡圈与受反复变形的弹性件',
+      goal: '在保持强度和弹性极限的同时改善韧性，重点关注表面脱碳与疲劳裂纹。',
+      routes: [{
+        id: 'spring', name: '油淬 → 中温回火', summary: '弹簧件教学路线，通过回火调节强度和韧性。',
+        steps: [
+          step('奥氏体化', '文献中原始 65Mn 棒材 830 ℃ × 60 min', '将基体转变为奥氏体。保温时间随装炉量、材料状态和截面调整。'),
+          step('油淬', '同一棒材研究使用油淬', '马氏体形成，高强度和高内应力同时出现，需要后续回火。'),
+          step('中温回火', '弹簧钢教学分类 350–500 ℃，具体温度按弹性和硬度要求确定', '促使碳化物析出及回复，缓和应力，调整弹性、强度和韧性的平衡。'),
+        ],
+        outcome: '典型为中温回火组织，传统教材常称回火屈氏体。服役疲劳还受脱碳、表面缺口和残余应力影响。',
+        checks: ['测硬度、永久变形及载荷–位移特征。', '检查表层脱碳、边缘裂纹，按工况开展疲劳试验。'],
+        note: '前两步来自特定 65Mn 棒材实验，中温回火范围是课程对弹簧钢的通用分类。它们用于解释步骤，未作为同一论文的验证路线。',
+        source: source('65Mn 棒材淬回火原始研究与工艺前处理', 'https://www.sciencedirect.com/science/article/pii/S0921509319303508'),
+        thermal: quenchedTempered(0.48),
+      }],
+    },
+    {
+      id: 'q345r', grade: 'Q345R', family: '压力容器用低合金钢', uses: '钢板焊接接头、压力容器筒体',
+      goal: '降低焊接残余应力，同时核对接头强度与韧性。',
+      routes: [{
+        id: 'stress-relief', name: '焊后去应力处理', summary: '在临界温度以下加热、保温和控制冷却。',
+        steps: [
+          step('加热保温', '文献对照点为 620 ℃，工件保温按有效厚度和工艺评定确定', '升温促进应力松弛，焊缝和热影响区的强化程度可能改变。'),
+          step('控制冷却', '限制截面温差后降至室温', '缓冷有助于减小再生热应力。'),
+        ],
+        outcome: '所引试验中焊接残余应力显著下降，抗拉强度有所降低，热影响区硬度下降比母材更明显。',
+        checks: ['核对保温温度记录和均温情况。', '复核焊缝、热影响区和母材硬度，结合拉伸与冲击结果判断。'],
+        note: '温度对应论文中的模拟焊后热处理试验。实际压力容器工艺由设计和工艺评定确定。',
+        source: source('Q345R 钢板焊接接头热处理试验', 'https://qikan.cmes.org/lhjywlfc/CN/10.11973/lhjy-wl202203003'),
+        thermal: furnaceCurve,
+      }],
+    },
+    {
+      id: '42crmo', grade: '42CrMo', family: '铬钼合金调质钢', uses: '较大截面轴、轧辊、受力锻件',
+      goal: '利用合金钢淬透性获得硬化基体，再通过回火调整强韧性。',
+      routes: [{
+        id: 'quench-temper', name: '油淬与高温回火', summary: '用有出处的一组调质母材参数理解淬硬与回火软化。',
+        steps: [
+          step('加热', '研究母材 850 ℃ × 1 h', '使基体奥氏体化，基体碳和合金元素重新分配。'),
+          step('淬火', '单介质油冷', '在足够冷速区域形成以马氏体为主的组织。'),
+          step('回火', '600 ℃ × 1 h', '位错回复、碳化物析出，降低淬火应力并改善强韧配合。'),
+        ],
+        outcome: '研究母材获得传统教材所称回火索氏体。大截面件还需核对硬度及组织的径向均匀性。',
+        checks: ['沿截面测硬度，检查组织梯度。', '按服役条件检验拉伸、冲击和尺寸。'],
+        note: '条件来自所引论文中的调质母材制备。',
+        source: source('《西华大学学报》：42CrMo 调质母材的制备与金相', 'https://aj.xhu.edu.cn/xhdxxbzkb/en/article/pdf/preview/8c04a90b-d7d0-4511-beda-75680522129d.pdf'),
+        thermal: quenchedTempered(0.62),
+      }],
+    },
+    {
+      id: '60si2mn', grade: '60Si2Mn', family: '硅锰弹簧钢', uses: '簧片、螺旋弹簧及弹性零件',
+      goal: '用淬回火获得强度和弹性，并控制脱碳、成形缺陷与疲劳。',
+      routes: [{
+        id: 'spring', name: '油淬与中温回火', summary: '用弹簧钢试样检验制度对照淬火和回火的作用。',
+        steps: [
+          step('加热', 'GB/T 1222—2016 表列试样淬火温度 870 ℃', '奥氏体化以建立淬硬起点，工件应控制表面脱碳。'),
+          step('淬火', '油冷', '冷速足够处获得马氏体，弹簧表面缺陷可能在处理后成为疲劳起点。'),
+          step('回火', '同表试样回火温度 440 ℃', '通过回火调整硬度、弹性限和韧性。'),
+        ],
+        outcome: '典型为中温回火组织。疲劳性能还取决于表面脱碳、夹杂和轧制缺陷。',
+        checks: ['检查脱碳层和表面裂纹。', '按用途测弹性变形、硬度和疲劳。'],
+        note: '数值对应 2016 版材料标准的力学性能试样制度。成品热处理应按工件验证。',
+        source: source('GB/T 1222—2016《弹簧钢》试样热处理表', 'https://www.mechdoc.cn/res/standard/metalmaterial/GBT%201222-2016%20%E5%BC%B9%E7%B0%A7%E9%92%A2'),
+        thermal: quenchedTempered(0.46),
+      }],
+    },
+    {
+      id: 't10a', grade: 'T10A', family: '高级优质碳素工具钢', uses: '小截面切削工具、量具和冷作工具',
+      goal: '耐磨的马氏体基体与保留碳化物，兼顾小截面工具的裂纹和变形控制。',
+      routes: [{
+        id: 'harden-temper', name: '淬火与低温回火', summary: '控制奥氏体化温度和冷速并及时回火。',
+        steps: [
+          step('加热', '教学工艺表的 T10A 淬火加热区间为 760–790 ℃', '使基体奥氏体化，保留部分碳化物并控制晶粒长大。'),
+          step('淬火', '按教学表和有效截面选介质，水冷是表列选项之一', '越过扩散转变区，形成高碳马氏体，可伴有残余奥氏体。'),
+          step('低温回火', '按目标硬度确定温度和保温时间', '缓和内应力，维持刃口硬度与耐磨性。'),
+        ],
+        outcome: '典型组织为低温回火马氏体与未溶碳化物，可能保留残余奥氏体。',
+        checks: ['测刃口和基体硬度。', '检验裂纹、脱碳层与尺寸变化。'],
+        note: '温区来自教学工艺表，具体工具因截面、形状及淬火介质而异。',
+        source: source('广东理工学院《汽车材料与热处理》实验', 'https://znzzxy.gdlgxy.edu.cn/__local/C/F6/D7/03AA42C4077F9EEB5DFDAB8EB7C_E62ADFC7_6C689.pdf'),
+        thermal: quenchedTempered(0.24),
+      }],
+    },
+    {
+      id: 'cr12mov', grade: 'Cr12MoV', family: '高铬冷作模具钢', uses: '冷冲模、落料模和耐磨成形工具',
+      goal: '保留高硬度和耐磨碳化物，结合断裂与尺寸要求选路线。',
+      routes: [{
+        id: 'cold-work', name: '淬火与低温回火', summary: '选取常规淬回火，关注残余奥氏体与碳化物偏析。',
+        steps: [
+          step('加热', '对照试验中的 Cr12MoV 淬火加热区间为 980–1020 ℃', '部分碳化物溶入奥氏体，未溶碳化物提供耐磨性。'),
+          step('淬火', '按工件尺寸选冷却方案', '常见基体为马氏体，同时可能保留奥氏体和未溶碳化物。'),
+          step('低温回火', '根据硬度及尺寸稳定性要求选择制度', '减少淬火应力，维持冷作模具所需硬度。'),
+        ],
+        outcome: '所引对比中低温回火后保持高硬度。共晶碳化物形态和分布影响冲击韧性。',
+        checks: ['检查硬度和碳化物不均匀性。', '对精密模具复核变形并按需检测残余奥氏体。'],
+        note: '加热范围来自三种 Cr12 型模具钢的实验比较。',
+        source: source('《物理测试》：Cr12 型冷作模具钢热处理对比', 'https://www.chinamet.cn/gyby/wlcs/CN/10.13228/j.boyuan.issn1001-0777.20170037'),
+        thermal: quenchedTempered(0.20),
+      }],
+    },
+    {
+      id: 'h13', grade: 'H13', family: '铬钼钒热作模具钢', uses: '压铸模、热锻模及挤压模',
+      goal: '获得适合热循环的硬度、韧性和抗热疲劳能力。',
+      routes: [{
+        id: 'double-temper', name: '分段预热、气冷与两次回火', summary: '以 H13 ESR 厂家试验和热处理指南为例。',
+        steps: [
+          step('预热与奥氏体化', '分段均温，厂家物性试验采用 1025 ℃ 奥氏体化', '预热降低热梯度，随后溶入所需合金元素。'),
+          step('淬火', '厂家试验使用空气冷却，工艺指南也列出循环气冷', '控制冷速与变形，使模具有效截面硬化。'),
+          step('二次回火', '所引物性试验为 610 ℃，两次各 2 h', '首次回火析出合金碳化物，冷至室温后再次回火，提高组织稳定性。'),
+        ],
+        outcome: '回火马氏体与弥散合金碳化物。大模具实际性能受淬火速度和截面影响。',
+        checks: ['核对两次回火记录和表芯硬度。', '检查变形、淬火裂纹和冲击韧性。'],
+        note: '上述参数属于供应商特定 H13 ESR 产品的物性试样，其他 H13 及大模具按各自资料选择。',
+        source: source('Uddeholm Orvar Supreme 技术数据表', 'https://www.uddeholm.com/app/uploads/sites/230/2024/05/Tech-Uddeholm-Orvar-Supreme-EN-1.pdf'),
+        thermal: [[0, .03], [.13, .5], [.28, .9], [.38, .9], [.45, .03], [.55, .56], [.62, .56], [.67, .03], [.76, .56], [.87, .56], [1, .03]],
+      }],
+    },
+    {
+      id: 'w6mo5cr4v2', grade: 'W6Mo5Cr4V2（M2 类）', family: '钨钼系高速钢', uses: '钻头、铣刀、丝锥和其他切削工具',
+      goal: '利用淬硬与二次硬化获得热硬性、耐磨性和刃口稳定性。',
+      routes: [{
+        id: 'multiple-temper', name: '分级预热、淬火与多次回火', summary: '以 M2 类 S600 长材的供应商工艺为例。',
+        steps: [
+          step('分级预热', '资料例约 500、850、1050 ℃，分级均温', '降低截面温差，给高温奥氏体化做准备。'),
+          step('奥氏体化与淬火', '厂家给出 1100–1210 ℃ 范围，列出气冷或油冷等选项', '溶入部分合金元素。实际选温和保温取决于工具用途，避免过热。'),
+          step('多次回火', '资料例 550–570 ℃，每次至少 2 h，建议三次', '析出弥散合金碳化物，并处理冷却后新形成的马氏体。'),
+        ],
+        outcome: '回火马氏体与合金碳化物。二次硬化有助于保持切削温度下的硬度。',
+        checks: ['检测刃口硬度、脱碳与残余奥氏体。', '检查过热迹象、变形及刃部完整性。'],
+        note: '参数来自 BÖHLER S600 的 M2 类商品长材，不能直接替代其他供应商材料的工艺卡。',
+        source: source('BÖHLER S600 热处理数据表', 'https://www.voestalpine.com/highperformancemetals/deutschland/app/uploads/sites/249/productdb/api/s600_de_de.pdf'),
+        thermal: [[0, .03], [.1, .4], [.2, .68], [.30, .9], [.39, .03], [.48, .46], [.56, .46], [.6, .03], [.67, .46], [.74, .46], [.78, .03], [.85, .46], [.92, .46], [1, .03]],
+      }],
+    },
+    {
+      id: '304', grade: '304', family: '奥氏体不锈钢', uses: '成形板件、容器、食品设备及管路',
+      goal: '固溶处理用于消除部分冷加工效应和降低碳化物造成的敏化倾向。',
+      routes: [{
+        id: 'solution-anneal', name: '固溶退火', summary: '在固溶区溶解晶界铬碳化物后快速通过易析出温区。',
+        steps: [
+          step('固溶', 'ATI 资料给出的固溶退火范围约 1010–1120 ℃', '促进铬碳化物溶解，并使冷作组织回复或再结晶。'),
+          step('快速冷却', '以足够冷速通过敏化温度区，介质按产品厚度选取', '减少晶界铬碳化物重新析出，保留奥氏体基体。'),
+        ],
+        outcome: '以奥氏体为主，通常恢复成形性与抗晶间腐蚀能力。',
+        checks: ['核对固溶温度与冷却记录。', '按用途做晶间腐蚀检验，检查表面氧化皮与尺寸。'],
+        note: '供应商资料覆盖 304 等奥氏体不锈钢板带，实际制度随产品形式变化。',
+        source: source('ATI 304/304L 奥氏体不锈钢技术资料', 'https://www.atimaterials.com/Products/Documents/datasheets/stainless-specialty-steel/austenitic/ati_302_304_304l_305_tds_en1_v1.pdf'),
+        thermal: [[0, .03], [.22, .9], [.52, .9], [.65, .12], [1, .03]],
+      }],
+    },
+    {
+      id: '410', grade: '410', family: '马氏体不锈钢', uses: '阀门零件、轴、紧固件和有耐蚀要求的硬化零件',
+      goal: '通过淬回火调整硬度、强度和使用环境所需的耐蚀性。',
+      routes: [{
+        id: 'quench-temper', name: '油淬与回火', summary: '以 ATI 410 板样数据观察回火温度对硬度的影响。',
+        steps: [
+          step('加热', 'ATI 410 板样采用约 982 ℃ 奥氏体化', '均温后建立可淬硬的奥氏体。'),
+          step('淬火', '厂家技术资料列出油冷，薄截面也可按其条件空冷', '冷却到 Mₛ 以下，形成马氏体组织。'),
+          step('回火', '板样数据含 538 ℃ 回火的对照点', '释放部分应力并降低硬度，实际回火温区根据强度、韧性和耐蚀目标选择。'),
+        ],
+        outcome: '回火马氏体。厂家板样在 538 ℃ 回火的表列硬度为 35 HRC。',
+        checks: ['测硬度并复核目标工况下的耐蚀性。', '检查淬火裂纹和加工后的几何尺寸。'],
+        note: '硬度对应厂家具体的 410 板样条件。',
+        source: source('ATI 410 马氏体不锈钢技术数据表', 'https://www.atimaterials.com/Products/Documents/datasheets/stainless-specialty-steel/martensitic/ati_410_420_425_mod_440a_440c_tds_en3_v2.pdf'),
+        thermal: quenchedTempered(0.55),
+      }],
+    },
+    {
+      id: '17-4ph', grade: '17-4PH（630）', family: '马氏体沉淀硬化不锈钢', uses: '耐蚀轴、阀件和高强度紧固件',
+      goal: '用时效析出强化，在高强度和韧性之间选择合适的状态。',
+      routes: [
+        {
+          id: 'h900', name: '固溶后 H900 时效', summary: '以固溶态为起点进行较低温度时效，强调强度和硬度。',
+          steps: [solutionA, step('时效', '482 ℃ × 1 h，空冷', '富铜相析出并阻碍位错滑移，提高强度。')],
+          outcome: 'H900 时效强化状态。对韧性有更高要求时可与 H1150 进行比较。',
+          checks: ['核对来料状态和时效温度记录。', '按产品规范测硬度或拉伸并复核尺寸变化。'],
+          note: '时间和温度来自 ARMCO 产品资料表 1。', source: phData, thermal: quenchedTempered(0.43),
+        },
+        {
+          id: 'h1150', name: '固溶后 H1150 时效', summary: '提高时效温度以调整强度与韧性的配合。',
+          steps: [solutionA, step('时效', '621 ℃ × 4 h，空冷', '较高温度促进析出相演化及基体回复。')],
+          outcome: '相对 H900 通常具有更好的韧性，强度和硬度有所降低。',
+          checks: ['确认目标状态及产品形式。', '按工况核对冲击性能、强度及尺寸变化。'],
+          note: '此处为 H1150 单次时效。表中 H1150-D、H1150-M 各有独立制度。', source: phData, thermal: quenchedTempered(0.55),
+        },
+      ],
+    },
+  ];
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = catalog;
+  if (typeof window !== 'undefined') window.SteelHeatCatalog = catalog;
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const source = (title, url) => ({ title, url });
+  const tttCct = source('剑桥大学：非等温转变与 CCT 读图', 'https://www.phase-trans.msm.cam.ac.uk/mphil/MP6-10.pdf');
+  const study45 = source('《北京航空航天大学学报》：45 钢热处理与硬度，表 1', 'https://bhxb.buaa.edu.cn/bhzk/article/doi/10.13700/j.bh.1001-5965.2018.0086');
+  const study40Cr = source('《工程科学学报》：实测 40Cr 静态 CCT，图 3', 'https://cje.ustb.edu.cn/cn/article/pdf/preview/10.13374/j.issn2095-9389.2015.09.006.pdf');
+  const hardenability = {
+    title: '45 钢与 40Cr 棒材淬透性对比实验',
+    url: 'https://html.rhhz.net/YSJSYKXGC/html/202104007.htm',
+    note: '另一项 Φ50 mm 棒材对照实验中，45 钢和 40Cr 在约 50% 马氏体位置对应的淬硬深度分别为 4.8 mm 和 18 mm。对该实验的淬火条件，40Cr 的硬化能进入更深的截面。',
+  };
+  const pin = source('《机械传动》：40Cr 链条销轴工艺实例', 'https://qikan.cmes.org/jxcd/EN/PDF/10.16578/j.issn.1004.2539.2021.10.027');
+  const bearing = source('《材料研究学报》：GCr15 淬回火与碳化物实验', 'https://www.cjmr.org/article/2025/1005-3093/1005-3093-2025-39-7-521.shtml');
+  const pearlite = source('Park 与 Bernstein：珠光体片层组织的变形与断裂', 'https://doi.org/10.1016/0001-6160(78)90156-6');
+  const bainite = source('Bhadeshia 与 Edmonds：贝氏体中碳化物的位置和形貌', 'https://www.phase-trans.msm.cam.ac.uk/abstracts/silicon_Bhadeshia_MTA_1979.pdf');
+  const lath = source('Morito 等：合金钢板条马氏体的组织和晶体学', 'https://www.sciencedirect.com/science/article/pii/S1359645406005076');
+  const plate = source('剑桥大学：马氏体组织与回火', 'https://www.phase-trans.msm.cam.ac.uk/2004/Tempered.Martensite/tempered.martensite.html');
+  const tempering = plate;
+
+  const fp = '#287461';
+  const b = '#81503d';
+  const line = (label, color, kind, points) => ({ label, color, kind, points });
+  const tttCurves = [
+    line('铁素体／珠光体开始', fp, 'start', [[53, 773], [39, 741], [25, 690], [20, 646], [25, 606], [43, 557]]),
+    line('铁素体／珠光体完成', fp, 'finish', [[75, 756], [60, 715], [48, 673], [44, 633], [52, 592], [67, 551]]),
+    line('贝氏体开始', b, 'start', [[65, 541], [49, 507], [39, 461], [41, 408], [51, 354]]),
+    line('贝氏体完成', b, 'finish', [[81, 528], [69, 484], [64, 438], [67, 395], [77, 352]]),
+  ];
+  const cctCurves = [
+    line('铁素体／珠光体开始', fp, 'start', [[61, 752], [48, 712], [36, 668], [33, 627], [38, 589], [52, 542]]),
+    line('铁素体／珠光体完成', fp, 'finish', [[80, 724], [66, 686], [57, 644], [55, 604], [63, 570], [78, 527]]),
+    line('贝氏体开始', b, 'start', [[76, 514], [61, 471], [53, 426], [57, 379], [68, 349]]),
+    line('贝氏体完成', b, 'finish', [[87, 498], [80, 458], [74, 411], [79, 366], [89, 345]]),
+  ];
+
+  function hold(id, name, temperature, result, reason) {
+    return { id, name, points: [[0, 800], [8, temperature], [89, temperature]], result, reason };
+  }
+
+  const tttPaths = [
+    hold('coarse', '高温等温', 675, '先共析铁素体与较粗珠光体', '迅速降至珠光体区较高温度并保持。过冷度小，层片间距较大。'),
+    hold('anneal-650', '650 ℃ 等温读图', 650, '铁素体与珠光体', '快速降温后，在铁素体／珠光体温区停留，使奥氏体有充分时间完成扩散分解。'),
+    hold('fine', '较低温等温', 605, '铁素体与细珠光体', '水平等温线穿过开始线和完成线。更大的过冷度使珠光体片层间距减小。'),
+    hold('very-fine', '珠光体低温侧', 570, '可形成更细的层片珠光体', '仍在铁素体／珠光体转变区，过冷度进一步增大。传统教材把其中的极细层片组织称为屈氏体。'),
+    hold('upper', '上贝氏体等温', 469, '以上贝氏体为代表', '快速跳过珠光体转变区，停在较高的贝氏体温区。碳从铁素体板条排出，碳化物多位于板条之间。'),
+    hold('lower', '下贝氏体等温', 375, '以下贝氏体为代表', '在 Mₛ 以上较低温处保温。扩散距离减小，部分碳化物在铁素体片内析出。'),
+    { id: 'quench', name: '直接淬冷', points: [[0, 800], [8, 500], [12, 344], [18, 25]], result: '以马氏体为主，可有残余奥氏体', reason: '快速避开扩散型转变的开始线。冷到 Mₛ 以下才开始形成马氏体，Mₛ 表示起点。' },
+  ];
+
+  const cctPaths = [
+    {
+      id: 'slow', name: '缓冷', points: [[0, 800], [33, 797], [55, 746], [72, 699], [86, 620], [94, 500], [97, 350], [100, 25]],
+      result: '以先共析铁素体和珠光体为主', reason: '连续降温路径先进入高温扩散转变区，奥氏体有较多时间分解。完成后即使路径经过低温范围，可转变的奥氏体也已基本耗尽。',
+    },
+    {
+      id: 'medium', name: '中速冷却', points: [[0, 800], [26, 760], [42, 670], [48, 570], [57, 488], [66, 425], [69, 346], [78, 25]],
+      result: '可见铁素体／珠光体、贝氏体及马氏体的混合', reason: '路径穿过高温转变开始线但可赶不上完成线。剩余奥氏体进入贝氏体区，最终降至 Mₛ 以下还可形成马氏体。',
+    },
+    {
+      id: 'fast', name: '快冷', points: [[0, 800], [10, 765], [18, 620], [22, 450], [26, 345], [38, 25]],
+      result: '以马氏体为主，可有残余奥氏体', reason: '曲线路径保持在铁素体、珠光体和贝氏体转变开始线的左侧，直到温度低于 Mₛ。',
+    },
+    {
+      id: 'air', name: '空冷读图示例', points: [[0, 800], [26, 770], [40, 702], [49, 659], [59, 620], [68, 565], [78, 410], [89, 25]],
+      result: '先共析铁素体与较细珠光体', reason: '比缓冷路径更晚接触扩散转变温区，在较低温度完成转变，珠光体片层通常更细。',
+    },
+  ];
+
+  function schematic(id, name, delay, measuredReference) {
+    const shift = curves => curves.map(curve => ({ ...curve, points: curve.points.map(([x, y]) => [x + delay, y]) }));
+    const continuousPaths = delay ? cctPaths.map(path => path.id === 'medium' ? {
+      ...path, result: '高温转变受到抑制，可形成贝氏体与马氏体',
+      reason: '在同一示意路径下，高温转变的开始线向右移动，给奥氏体的分解时间更少。路径进入贝氏体区，余下部分在 Mₛ 以下可转成马氏体。',
+    } : path) : cctPaths;
+    return {
+      id, name, source: measuredReference,
+      note: `${name}的教学示意。先完成奥氏体化，再从上端进入所示冷却路径。相对时间、温区边界与 Mₛ 均用于读图练习。`,
+      ttt: { description: '等温转变（TTT）：奥氏体迅速降到指定温度并保持。在水平路径上读出组织开始与完成的先后。',
+        ms: 345, curves: shift(tttCurves), paths: tttPaths },
+      cct: { description: '连续冷却转变（CCT）：沿持续下降的温度路径读图。相较等温条件，典型扩散转变常需要更长时间并发生在较低温区。',
+        ms: 345, curves: shift(cctCurves), paths: continuousPaths },
+    };
+  }
+
+  const diagrams = [
+    schematic('45', '45 钢', 0, tttCct),
+    schematic('40cr', '40Cr', 9, study40Cr),
+  ];
+
+  const quench = [
+    {
+      steel: '45 钢', context: '中碳钢 · 水淬试件', process: '850 ℃ 奥氏体化，保温 30 min 后水冷。',
+      before: '奥氏体化完成后以 γ 奥氏体为主。', after: '文献试件显示马氏体和残余奥氏体，硬度 522 HBW。',
+      performance: '硬度显著提高。较厚零件的心部冷得更慢，表里硬度可能不同。',
+      reason: '水淬可抑制扩散型分解，低于 Mₛ 后形成过饱和马氏体。晶格畸变、位错和内应力同时上升。', source: study45,
+    },
+    {
+      steel: '40Cr', context: '合金结构钢 · 销轴油淬案例', process: '850 ± 10 ℃，保温 90–100 min，快速淬火油冷却。',
+      before: '充分奥氏体化的中碳铬钢。', after: '满足冷速条件的截面以马氏体为主，随后进行中温回火。',
+      performance: '相较 45 钢，40Cr 在可比条件下更容易淬透，适合观察心部硬化能力。',
+      reason: '铬等合金元素改变奥氏体分解动力学，推迟扩散型转变。淬透性描述硬化能延伸多深，最终硬度还取决于含碳量和形成的组织。', source: pin,
+    },
+    {
+      steel: 'GCr15', context: '高碳铬轴承钢 · 球化后油淬', process: '球化状态小试样加热至 840 ℃，保温 10 min 后油冷。',
+      before: '铁素体＋球状碳化物；加热时部分碳化物溶入奥氏体。', after: '马氏体基体、未溶碳化物与可能保留的残余奥氏体。',
+      performance: '提高硬度和耐磨性，同时要控制尺寸变化和残余奥氏体。',
+      reason: '奥氏体中溶解的碳提高马氏体硬度并降低 Mₛ。未溶颗粒提供耐磨组元，颗粒过粗或分布不均会损害接触疲劳性能。', source: bearing,
+    },
+  ];
+  const temper = [
+    {
+      steel: 'GCr15', context: '低温回火 · 轴承耐磨', process: '在上述油淬之后，160 ℃ 保温 2 h，空冷。',
+      before: '马氏体、未溶碳化物与残余奥氏体。', after: '以低温回火马氏体与颗粒碳化物为主，可有残余奥氏体。',
+      performance: '尽量保留硬度和耐磨性，同时降低淬火应力、改善尺寸稳定性。',
+      reason: '碳发生偏聚和早期析出，过饱和度下降。马氏体骨架及大部分强化作用得以保留。', source: bearing,
+    },
+    {
+      steel: '40Cr', context: '中温回火 · 销轴承载基体', process: '油淬后 420 ± 10 ℃ 保温 120 min，再空冷。',
+      before: '经淬火的高应力组织。', after: '回火后的铁素体基体与细小碳化物，常见教材称回火屈氏体。',
+      performance: '比淬火态软，兼顾承载所需的硬度和一定韧性。该销轴案例还区分了后续感应硬化层。',
+      reason: '马氏体分解与位错回复进一步进行，细小碳化物仍能钉扎位错，同时残余应力下降。', source: pin,
+    },
+    {
+      steel: '45 钢', context: '高温回火 · 调质', process: '水淬后 600 ℃ 回火 30 min，空冷。',
+      before: '淬火对照 522 HBW，组织含马氏体。', after: '回火组织为铁素体基体和粒状碳化物，传统称回火索氏体；试件 192 HBW。',
+      performance: '硬度明显降低，一般换取更好的塑性和韧性。此研究的表格给出了硬度实测值。',
+      reason: '碳化物稳定并长大，基体发生更充分的回复，晶格畸变和位错强化减弱。', source: study45,
+    },
+  ];
+
+  const comparison = {
+    title: '45 钢同一研究中的硬度对照',
+    note: '表列同一项研究实测的布氏硬度 HBW。退火和正火用于对照，回火三组均保温 30 min 后空冷。表格的数值仅对应硬度。',
+    columns: ['热处理状态', '冷却或回火条件', '硬度 / HBW', '组织与性能原因'],
+    rows: [
+      ['退火', '炉冷', '129', '铁素体和较粗珠光体。层片较疏，位错滑移受到的界面阻碍较少。'],
+      ['正火', '空冷', '155', '铁素体和较细珠光体。珠光体层片更密，硬度较退火态高。'],
+      ['水淬', '水冷', '522', '以马氏体为主。碳过饱和、晶格畸变和高位错密度共同提高硬度。'],
+      ['低温回火', '200 ℃ × 30 min，空冷', '489', '保留马氏体形貌，早期析出与应力释放使硬度小幅下降。'],
+      ['中温回火', '400 ℃ × 30 min，空冷', '340', '细小碳化物析出，回复更充分，硬度进一步下降。'],
+      ['高温回火', '600 ℃ × 30 min，空冷', '192', '铁素体回复加深，碳化物长大，畸变和强化继续减弱。'],
+    ],
+    source: study45,
+  };
+
+  const structures = [
+    {
+      id: 'coarse-pearlite', name: '珠光体（较粗）', group: 'cooling', formation: '在珠光体区较高温度转变，常见于缓冷和炉冷。',
+      morphology: '铁素体与渗碳体形成交替层片，层片间距相对较大。', hardness: '同组成珠光体中偏低', toughness: '塑性通常较好，冲击韧性还受晶粒和层片团大小影响。',
+      application: '用于解释退火软化和切削加工性。', reason: '过冷度小，碳有较长的扩散距离；层片界面较少，铁素体中的位错较容易移动。', source: pearlite,
+    },
+    {
+      id: 'sorbite', name: '索氏体（细珠光体）', group: 'cooling', formation: '在比粗珠光体更低的温度形成，常见于正火等适当空冷。',
+      morphology: '铁素体与渗碳体仍呈交替层片，层片间距减小。', hardness: '通常高于粗珠光体', toughness: '细化珠光体团可改善强韧性配合，单靠层片间距无法给出冲击值。',
+      application: '正火钢或需要中等硬度的组织。', reason: '过冷度增加使片层细化，密集相界缩短位错有效滑移距离。', source: pearlite,
+    },
+    {
+      id: 'troostite', name: '屈氏体（极细珠光体）', group: 'cooling', formation: '按传统教材用语，指珠光体区低温侧形成的极细层片组织。',
+      morphology: '仍由铁素体和渗碳体层片组成，普通光学显微镜可能难以分辨单片。', hardness: '常高于较粗、较细珠光体', toughness: '随层片团大小、合金成分、相比例和缺陷变化。',
+      application: '考研中常用于比较过冷度、片间距和强度。', reason: '更小层片间距使界面阻碍滑移更明显。继续降低转变温度可能进入贝氏体区。', source: pearlite,
+    },
+    {
+      id: 'upper-bainite', name: '上贝氏体', group: 'cooling', formation: '贝氏体温区较高的一段，代表路径是在 Mₛ 以上等温。',
+      morphology: '羽毛状铁素体板条束。传统含碳化物钢中，碳化物多分布于条间。', hardness: '常低于同钢的下贝氏体', toughness: '粗大或连续的条间碳化物可能提供裂纹扩展通道。',
+      application: '温区和冷速适当时可在连续冷却件中出现。', reason: '较高温度使碳较易从铁素体排向板条间奥氏体，促成条间碳化物析出。', source: bainite,
+    },
+    {
+      id: 'lower-bainite', name: '下贝氏体', group: 'cooling', formation: '贝氏体温区较低的一段，通常位于 Mₛ 上方。',
+      morphology: '较细的铁素体片，片内常可见细小碳化物，也可能有少量片间碳化物。', hardness: '常高于同钢的上贝氏体', toughness: '同钢可比条件下往往有较好的强韧配合。',
+      application: '有些钢采用贝氏体等温淬火获得较好的韧性与尺寸稳定性。', reason: '较低温度限制碳扩散，促使片内析出，细化铁素体与碳化物，减少粗大条间碳化物。', source: bainite,
+    },
+    {
+      id: 'lath-martensite', name: '板条马氏体', group: 'cooling', formation: '低碳和中碳奥氏体快速冷过 Mₛ 时常见。',
+      morphology: '细长板条组成板条束和块，板条内以高密度位错为特征。', hardness: '高，随溶解碳含量增加', toughness: '较低碳含量和细小的有效组织单元有利于韧性。',
+      application: '45 钢、40Cr 等碳钢或合金结构钢的淬火基体。', reason: '快速无扩散转变保留过饱和碳，并产生较高位错密度；界面与细块结构可阻碍裂纹贯通。', source: lath,
+    },
+    {
+      id: 'plate-martensite', name: '片状马氏体', group: 'cooling', formation: '较高碳奥氏体降到 Mₛ 以下时较常见，可与板条马氏体共存。',
+      morphology: '三维多呈透镜状，在截面上可见针片，内部常见机械孪晶。', hardness: '富碳时通常很高', toughness: '粗大片及片间相撞可导致显微裂纹，韧性常受限制。',
+      application: '解释高碳钢获得耐磨性时的开裂与残余奥氏体问题。', reason: '高碳使晶格畸变增强并降低 Mₛ。片状长大产生的局部应变与碰撞增加裂纹萌生风险。', source: plate,
+    },
+    {
+      id: 'temper-low', name: '低温回火组织', group: 'temper', formation: '教材常用区间约 150–250 ℃，起始组织为淬火组织。',
+      morphology: '主要保留马氏体特征，出现碳偏聚或细小过渡碳化物，具体产物与成分和时间有关。', hardness: '通常保留淬火态大部分硬度', toughness: '残余应力降低，塑韧性有改善空间。',
+      application: '轴承、工具刃口、渗碳件等注重硬度与耐磨性的零件。', reason: '碳开始从过饱和基体析出，晶格畸变缓解；基体形貌和位错强化保留较多。', source: tempering,
+    },
+    {
+      id: 'temper-mid', name: '中温回火组织（回火屈氏体）', group: 'temper', formation: '教材常用区间约 350–500 ℃，从淬火组织继续回火。',
+      morphology: '回复后的铁素体基体上分布细小颗粒碳化物。', hardness: '同钢通常低于低温回火', toughness: '通常兼顾弹性极限和一定韧性，部分钢存在回火脆性区。',
+      application: '弹簧及需要一定硬度的受力件。', reason: '过饱和碳进一步析出；位错回复与内应力降低使强度下降，细碳化物仍提供强化。', source: tempering,
+    },
+    {
+      id: 'temper-high', name: '高温回火组织（回火索氏体）', group: 'temper', formation: '教材常用区间约 500–650 ℃，低于该钢 Ac₁；淬火加高温回火称调质。',
+      morphology: '铁素体基体与较成熟的弥散碳化物；回火时间、材料成分影响保留的原板条形貌。', hardness: '对普通碳钢一般低于低、中温回火', toughness: '通常改善塑韧性与截面稳定性。',
+      application: '调质轴、连杆等重视强度与冲击韧性配合的机械零件。', reason: '位错回复更充分，碳化物长大或趋于球化，晶格畸变消退；某些合金工具钢会出现二次硬化。', source: tempering,
+    },
+  ];
+
+  const notes = [
+    '索氏体和屈氏体在这里采用传统冷却组织用语，分别指细、极细的层片珠光体。回火索氏体和回火屈氏体由淬火马氏体回火形成，典型碳化物为颗粒状。判断名称时先看热历史，再看层片或颗粒形貌。',
+    '相对硬度、韧性以钢号、原始组织、相比例及试验条件相近为前提。冷速、有效截面、奥氏体晶粒、碳含量与合金元素都会改变结果。',
+    '淬透性说明给定冷却条件下硬化能深入多少；同一成分的淬火硬度主要取决于马氏体含量与其中溶解的碳。',
+  ];
+
+  const data = { diagrams, examples: { quench, temper }, comparison, structures, notes, hardenability };
+  if (typeof module !== 'undefined' && module.exports) module.exports = data;
+  if (typeof window !== 'undefined') window.SteelTransformations = data;
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const reference = typeof module !== 'undefined' && module.exports
+    ? require('./steel-transformations.js') : window.SteelTransformations;
+  const study45 = reference.comparison.source;
+  const studyBainite = reference.structures.find(item => item.id === 'lower-bainite').source;
+  const highCarbon = {
+    title: '高碳低合金钢片状马氏体的透射电镜研究',
+    url: 'https://www.sciencedirect.com/science/article/pii/S1005030213000224',
+  };
+
+  const step = (title, conditions, detail) => ({ title, conditions, detail });
+  const marker = (x, temperature, label) => ({ x, temperature, label });
+  const example = (steel, context, observation, performance, reason, source) =>
+    ({ steel, context, observation, performance, reason, source });
+
+  function process(points, markers, measured) {
+    const note = measured
+      ? '标注温度来自所引试样，线段长短示意工序先后。保温时长见步骤。'
+      : '温度与时间用于说明路径。实际等温温度和保温时长由对应钢批的转变图确定。';
+    return { points, markers, note };
+  }
+
+  function transform(mode, tttPathId, cctPathId, band, title, note) {
+    return { mode, tttPathId, cctPathId, band, title, note };
+  }
+
+  function quenchProcess(peak, tip = '淬火') {
+    return process([[0, 25], [26, peak], [52, peak], [62, 25], [100, 25]],
+      [marker(36, peak, '奥氏体化'), marker(62, 25, tip)], true);
+  }
+
+  function temperProcess(peak, temper) {
+    return process([[0, 25], [17, peak], [36, peak], [44, 25], [60, temper], [83, temper], [100, 25]],
+      [marker(23, peak, '奥氏体化'), marker(44, 25, '淬火'), marker(70, temper, '回火')], true);
+  }
+
+  function holdProcess(temperature) {
+    return process([[0, 25], [18, 850], [36, 850], [43, temperature], [84, temperature], [100, 25]],
+      [marker(23, 850, '奥氏体化'), marker(64, temperature, '等温')], false);
+  }
+
+  function holdSteps(label, temperature, detail) {
+    return [
+      step('加热', '进入奥氏体区，保温至截面均温', '温度与时间随钢号、截面和初始组织调整。'),
+      step('快冷', `快速降至约 ${temperature} ℃（读图示意）`, '尽量避开更高温区的扩散型转变，保留奥氏体至等温段。'),
+      step('等温', label, detail),
+      step('终冷', '等温后冷至室温', '若等温时仍有未转变奥氏体，终冷组织可能包含其他转变产物。'),
+    ];
+  }
+
+  const martensiteBand = [25, 345];
+  const martensiteTransform = note => transform('cct', 'quench', 'fast', martensiteBand, 'Mₛ 以下的淬火转变区', note);
+  const temperTransform = (grade) => martensiteTransform(
+    `色带说明前道快冷怎样得到马氏体。${grade}试样的再次升温和保温在工艺图中标出。具体相界和 Mₛ 以对应钢批的实测数据为准。`);
+
+  const targets = [
+    {
+      id: 'coarse-pearlite', group: 'anneal', shortName: '完全退火', diagramId: '45', routeTitle: '完全退火后的较粗珠光体',
+      steps: [
+        step('加热', '850 ℃ × 30 min（45 钢文献试样）', '使铁素体和珠光体溶入奥氏体，获得近似均匀的起始组织。'),
+        step('炉冷', '随炉缓慢通过高温转变区', '45 钢先析出铁素体，随后剩余奥氏体形成片层较疏的珠光体。'),
+      ],
+      process: process([[0, 25], [20, 850], [38, 850], [53, 725], [68, 640], [90, 350], [100, 25]],
+        [marker(26, 850, '加热保温')], true),
+      transform: transform('cct', 'coarse', 'slow', [650, 725], '珠光体高温侧',
+        '缓慢连续降温使组织主要在高温区形成。切到 TTT 可对照较高温度等温路径。最终组织也包含先共析铁素体。'),
+      example: example('45 钢', '完全退火标定试样', '铁素体与较粗珠光体。', '实测 129 HBW。可与同研究正火试样的 155 HBW 对照，退火更有利于软化。',
+        '珠光体在较高温度形成，铁素体与渗碳体片层间距较大，相界对滑移的阻碍较少。', study45),
+    },
+    {
+      id: 'sorbite', shortName: '索氏体', diagramId: '45', routeTitle: '正火细化珠光体',
+      steps: [
+        step('加热', '850 ℃ × 30 min（45 钢文献试样）', '奥氏体化后建立可重新转变的基体。'),
+        step('空冷', '出炉后在空气中冷却', '相对炉冷，转变温度下降，珠光体加密。实际冷速也受零件截面和气流影响。'),
+      ],
+      process: process([[0, 25], [22, 850], [42, 850], [56, 670], [76, 380], [100, 25]],
+        [marker(32, 850, '加热保温')], true),
+      transform: transform('cct', 'fine', 'air', [590, 660], '细层片珠光体温区',
+        '看色带与珠光体开始线的位置。连续空冷的组织由截面冷速决定，切到 TTT 可看中等温区等温的片层细化趋势。'),
+      example: example('45 钢', '正火标定试样', '细珠光体与先共析铁素体。索氏体按传统冷却组织名称理解。',
+        '实测 155 HBW，比同研究炉冷试样高 26 HBW。', '更细的珠光体片层对位错滑移有更强阻碍。工件强韧性还取决于晶粒和片层团尺寸。', study45),
+    },
+    {
+      id: 'troostite', shortName: '屈氏体', diagramId: '45', routeTitle: '在珠光体低温侧等温',
+      steps: holdSteps('在珠光体低温侧保持', 570, '在 TTT 图上让等温线穿过开始线和结束线，观察更大的过冷度与片层细化。'),
+      process: holdProcess(570),
+      transform: transform('ttt', 'very-fine', 'medium', [550, 600], '极细层片珠光体温区',
+        'TTT 的代表路径在该温区等温。切到 CCT 可看到中速连续冷却可能只完成部分珠光体转变，并留下奥氏体生成贝氏体或马氏体。'),
+      example: example('45 钢', '教材形貌对应与读图示例', '传统屈氏体指极细珠光体。片层间距很小，观察时可能需要更高放大倍数。',
+        '在成分和相分数可比时，通常比粗或细珠光体硬。', '更大的过冷度限制碳扩散距离，细密的铁素体／渗碳体界面强化滑移阻力。',
+        reference.structures.find(item => item.id === 'troostite').source),
+    },
+    {
+      id: 'upper-bainite', shortName: '上贝氏体', diagramId: '40cr', routeTitle: '在贝氏体高温侧等温',
+      steps: holdSteps('在 Mₛ 以上的贝氏体高温侧保温', 469, '贝氏体铁素体逐步形成，碳向板条间区域扩散。传统含碳化物钢中可出现板条间碳化物。'),
+      process: holdProcess(469),
+      transform: transform('ttt', 'upper', 'medium', [430, 520], '上贝氏体温区',
+        '等温选择贝氏体区较高温一侧。CCT 的中速路径可掠过相应范围，所得组织还取决于其他温区已有的转变量。'),
+      example: example('40Cr', '等温读图代表', '常见羽毛状贝氏体铁素体板条束。含碳化物型钢的碳化物偏于条间。',
+        '同钢可比条件下通常比下贝氏体软，粗大条间碳化物可能限制冲击韧性。',
+        '较高温度有利于碳排出铁素体，在条间析出。条间较连续的硬脆相可能成为裂纹路径。', studyBainite),
+    },
+    {
+      id: 'lower-bainite', shortName: '下贝氏体', diagramId: '40cr', routeTitle: '在 Mₛ 以上较低温度等温',
+      steps: holdSteps('在较低贝氏体温区保温', 375, '贝氏体铁素体细化。碳的扩散较慢，部分碳化物可直接在铁素体片内析出。'),
+      process: holdProcess(375),
+      transform: transform('ttt', 'lower', 'medium', [345, 415], '下贝氏体温区',
+        '等温点保持在 Mₛ 以上。连续冷却时停留不充分的路径可能让剩余奥氏体在 Mₛ 以下形成马氏体。'),
+      example: example('40Cr', '等温读图代表', '较细贝氏体铁素体片，片内可见弥散碳化物。',
+        '与同钢的上贝氏体相比，通常更硬，也常有较好的强韧配合。',
+        '细化铁素体片和弥散片内碳化物增加强化，减弱较连续条间碳化物对裂纹扩展的帮助。', studyBainite),
+    },
+    {
+      id: 'lath-martensite', shortName: '板条马氏体', diagramId: '45', routeTitle: '奥氏体化后快冷',
+      steps: [
+        step('加热', '850 ℃ × 30 min（45 钢文献试样）', '均匀化奥氏体，为快速冷却建立起始组织。'),
+        step('淬火', '水冷，进入 Mₛ 以下温区', '避开扩散转变的开始线。奥氏体经过无扩散转变形成马氏体，可能留有残余奥氏体。'),
+      ],
+      process: quenchProcess(850, '水淬'),
+      transform: martensiteTransform('快速连续冷却越过 Mₛ 后马氏体开始形成。对 45 钢，板条形貌是典型示意，实际组织和马氏体含量取决于局部冷速。'),
+      example: example('45 钢', '中碳钢水淬试样', '文献观察到马氏体与残余奥氏体。板条马氏体是中碳钢常见的形貌。',
+        '实测 522 HBW，较同研究的正火态明显提高。淬火状态的应力较高。',
+        '过饱和碳、晶格畸变和高位错密度强化马氏体。截面中心的冷速较慢时硬化程度会降低。', study45),
+    },
+    {
+      id: 'plate-martensite', shortName: '片状马氏体', diagramId: '45', routeTitle: '高碳奥氏体淬冷',
+      steps: [
+        step('加热', '实验钢 1100 ℃ × 10 min', '高碳低合金研究试样奥氏体化。工艺温度取自形貌研究，具体生产路线按钢材确定。'),
+        step('淬火', '研究试样采用盐水淬冷', '通过马氏体开始区形成片状马氏体；含碳量与转变温度也影响片条比例。'),
+      ],
+      process: quenchProcess(1100, '盐水淬火'),
+      transform: martensiteTransform('转变图沿用中碳钢模板说明快冷与 Mₛ 的关系。高碳试样的实际 Mₛ 及相界要用对应实测图，片状形貌也不能仅凭冷却线判断。'),
+      example: example('约 1.20 wt% C 高碳低合金钢', '片状马氏体显微组织研究',
+        '该研究观察到片状马氏体、内部孪晶和部分横向显微裂纹。',
+        '富碳马氏体通常硬度高，显微裂纹会限制抗裂能力。',
+        '富碳马氏体的晶格畸变和局部转变应变较大，马氏体片碰撞时容易出现应力集中。', highCarbon),
+    },
+    {
+      id: 'temper-low', shortName: '回火马氏体', diagramId: '40cr', routeTitle: '淬火后低温回火',
+      steps: [
+        step('加热', 'GCr15 球化后 840 ℃ × 10 min', '部分碳化物溶入奥氏体，仍保留未溶颗粒。'),
+        step('淬火', '油冷至室温', '获得马氏体基体，可伴有未溶碳化物和残余奥氏体。'),
+        step('回火', '160 ℃ × 2 h，空冷', '释放部分淬火应力并稳定组织，保留较高硬度和马氏体骨架。'),
+      ],
+      process: temperProcess(840, 160), transform: temperTransform('GCr15'),
+      example: example('GCr15', '轴承钢低温回火实验', '以回火马氏体与粒状碳化物为主，可能含残余奥氏体。',
+        '低温回火保留淬火态的大部分硬度和耐磨性，同时有利于尺寸稳定。',
+        '碳开始偏聚或析出，晶格畸变与内应力缓解。马氏体形貌及大部分强化仍保留。', reference.examples.temper[0].source),
+    },
+    {
+      id: 'temper-mid', shortName: '回火屈氏体', diagramId: '40cr', routeTitle: '淬火后中温回火',
+      steps: [
+        step('加热', '40Cr 销轴 850 ± 10 ℃ × 90–100 min', '整体奥氏体化。保温确保代表截面温度趋于均匀。'),
+        step('淬火', '快速淬火油', '建立可回火的硬化基体，高应力区域需要随后稳定。'),
+        step('回火', '420 ± 10 ℃ × 120 min，空冷', '碳进一步析出，铁素体基体回复。细小的弥散碳化物保留部分强化。'),
+      ],
+      process: temperProcess(850, 420), transform: temperTransform('40Cr'),
+      example: example('40Cr', '链条销轴中温回火案例', '中温回火基体含细小颗粒状碳化物。案例的后续感应硬化用于单独提高表面硬度。',
+        '较淬火态降低基体硬度和应力，保留承载需要的强度与一定韧性。',
+        '马氏体开始更充分分解。位错回复减少强化，细小碳化物仍能阻碍位错。', reference.examples.temper[1].source),
+    },
+    {
+      id: 'temper-high', shortName: '回火索氏体', diagramId: '45', routeTitle: '淬火后高温回火（调质）',
+      steps: [
+        step('加热', '45 钢标定试样 850 ℃ × 30 min', '加热至奥氏体区并保温。'),
+        step('淬火', '水冷，获得含马氏体的淬火组织', '快冷避开扩散型转变，低于 Mₛ 时马氏体开始形成。'),
+        step('回火', '600 ℃ × 30 min，空冷', '碳化物稳定并长大，基体回复更加充分，硬度和残余应力进一步下降。'),
+      ],
+      process: temperProcess(850, 600), transform: temperTransform('45 钢'),
+      example: example('45 钢', '600 ℃ 回火标定试样', '铁素体基体上弥散分布粒状碳化物。',
+        '同研究从水淬的 522 HBW 降到高温回火后的 192 HBW。此工艺通常用于调整强度与塑韧性的配合。',
+        '过饱和碳析出，碳化物颗粒长大，位错和晶格畸变减少，硬化作用随之减弱。', study45),
+    },
+  ];
+
+  targets.push(
+    {
+      id: 'isothermal-anneal', group: 'anneal', shortName: '等温退火', diagramId: '40cr', routeTitle: '等温退火获得均匀铁素体和珠光体',
+      steps: [
+        step('加热', '20CrMnTiH 实施例 930 ℃ × 30 min', '使齿轮钢组织奥氏体化，给随后的等温分解建立起点。'),
+        step('降温', '降至 650 ℃', '转入铁素体和珠光体可形成的等温区。'),
+        step('等温', '650 ℃ × 1 h', '在相对固定温度完成转变，减小同一试样不同位置的组织差别。'),
+        step('空冷', '等温完成后出炉空冷', '复核铁素体、珠光体分布和带状组织。'),
+      ],
+      process: process([[0, 25], [17, 930], [32, 930], [47, 650], [76, 650], [100, 25]],
+        [marker(25, 930, '奥氏体化'), marker(59, 650, '等温')], true),
+      transform: transform('ttt', 'anneal-650', 'air', [610, 680], '等温退火的扩散转变区',
+        '650 ℃ 的水平段对应工艺中的等温保温。转变图用合金结构钢模板说明读法。20CrMnTiH 的实测转变时间按对应材料查图。'),
+      structure: {
+        name: '铁素体与珠光体（等温退火）', hardness: '便于后续加工，具体硬度随钢号与等温温度变化。',
+        toughness: '性能取决于晶粒、组织均匀性与原始带状组织。', application: '齿轮坯、合金钢件的加工前准备。',
+      },
+      example: example('20CrMnTiH', '齿轮钢退火实施例', '试样得到铁素体和珠光体，晶粒较均匀且呈等轴形貌。',
+        '可用来评估退火后的均匀性和切削准备状态，具体硬度需检测。', '在较一致的温度下完成扩散型分解，可以减小连续缓冷时不同位置的转变条件差异。',
+        { title: 'CN110453053A 齿轮钢退火实施例', url: 'https://patents.google.com/patent/CN110453053A/zh' }),
+    },
+    {
+      id: 'spheroidize-anneal', group: 'anneal', shortName: '球化退火', diagramId: '40cr', routeTitle: '等温球化退火获得粒状碳化物',
+      steps: [
+        step('加热', '40Cr 文献试样 760 ℃ × 15 min', '临界区加热使一部分碳化物溶解，保留部分颗粒作为球化核心。'),
+        step('缓冷', '20 ℃/h 降至 680 ℃', '缓冷为碳向未溶颗粒扩散提供时间。'),
+        step('等温', '680 ℃ × 4 h', '促进离异共析，使铁素体和颗粒状碳化物形成，抑制连续层片重新生长。'),
+        step('冷却', '炉冷至 450 ℃，随后出炉空冷', '获得铁素体基体上分布的粒状碳化物。'),
+      ],
+      process: process([[0, 25], [19, 760], [33, 760], [52, 680], [75, 680], [90, 450], [100, 25]],
+        [marker(26, 760, '临界区保温'), marker(63, 680, '球化等温'), marker(90, 450, '出炉')], true),
+      transform: { applicable: false, note: '球化路线保留未溶碳化物并发生离异共析。工艺曲线显示临界区加热、缓冷和等温段，球化结果用金相与硬度评估。' },
+      structure: {
+        name: '铁素体与球状碳化物', hardness: '相对层片珠光体通常较低，有利于切削和冷成形。',
+        toughness: '片层连续性降低，成形能力通常改善。', application: '40Cr 冷锻前准备，或高碳工具钢、GCr15 淬火前预处理。',
+      },
+      example: example('40Cr', '等温球化退火试验', '铁素体基体中分布着较均匀的粒状渗碳体。',
+        '该条件下论文报告实验钢硬度为 153.3 HV。', '部分未溶颗粒在缓冷和等温时成为碳的聚集位置，削弱连续片层带来的变形阻力。',
+        { title: '《工程科学学报》：冷却速率和奥氏体化温度对 40Cr 钢球化退火的影响', url: 'https://cje.ustb.edu.cn/cn/article/pdf/preview/10.13374/j.issn2095-9389.2015.09.006.pdf' }),
+    },
+    {
+      id: 'stress-relief-anneal', group: 'anneal', shortName: '去应力退火', routeTitle: '亚临界加热降低残余应力',
+      steps: [
+        step('加热', 'Q345R 焊接接头案例 620 ℃', '在钢的临界点以下加热，控制温差与变形。'),
+        step('保温', '按工件有效厚度及焊后热处理规程确定', '升温降低屈服阻力，给局部塑性变形与应力松弛留出时间。'),
+        step('缓冷', '控制温差后降至室温', '减小冷却阶段重新引入的热应力。'),
+      ],
+      process: process([[0, 25], [27, 620], [63, 620], [84, 300], [100, 25]], [marker(48, 620, '去应力保温')], true),
+      transform: { applicable: false, note: '该路线在临界温度以下释放焊接应力。理解工艺时关注升温、均温保温和缓冷三个阶段。' },
+      structure: {
+        name: '低残余应力组织', hardness: '案例热影响区硬度降幅比母材明显。',
+        toughness: '残余应力的降低应与接头强度和冲击韧性一起评价。', application: '焊接件及对尺寸稳定性有要求的工件。',
+      },
+      example: example('Q345R', '钢板焊后去应力试验', '目标是缓解焊缝和热影响区的残余应力。',
+        '所引研究中，620 ℃ 处理使残余应力大幅降低。抗拉强度有所下降，热影响区软化较明显。',
+        '较高温度促进应力松弛及局部组织回复，评价时把应力降低与力学性能一并判断。',
+        { title: '《理化检验—物理分册》：Q345R 焊后热处理研究', url: 'https://qikan.cmes.org/lhjywlfc/CN/10.11973/lhjy-wl202203003' }),
+    },
+    {
+      id: 'recrystallization-anneal', group: 'anneal', shortName: '再结晶退火', routeTitle: '冷加工后形成新的铁素体晶粒',
+      steps: [
+        step('加热', '重度冷轧 Ti 稳定 IF 钢，实验温度 780 ℃', '冷轧积累的变形储能为再结晶提供驱动力。'),
+        step('保温', '所引实验对照至 420 s', '先回复，再由低位错密度的新铁素体晶粒形核长大，逐步取代变形晶粒。'),
+        step('冷却', '保温后降至室温', '以再结晶分数、晶粒大小和拉伸性能判断处理效果。'),
+      ],
+      process: process([[0, 25], [24, 780], [73, 780], [100, 25]], [marker(48, 780, '再结晶保温')], true),
+      transform: { applicable: false, note: '该实验跟踪冷轧铁素体的回复和再结晶。用保温温度、时间和再结晶分数说明组织演变。' },
+      structure: {
+        name: '再结晶等轴铁素体', hardness: '相对冷轧态降低，加工硬化减弱。',
+        toughness: '塑性恢复，深冲成形还取决于织构和晶粒尺寸。', application: '冷轧薄钢板恢复成形性。',
+      },
+      example: example('Ti 稳定 IF 钢', '冷轧板再结晶试验', '新生等轴铁素体晶粒逐渐取代被拉长的变形晶粒。',
+        '同项研究中，0 s 与 420 s 试样抗拉强度分别为 613 和 294 MPa，伸长率由 3% 提高至 52%。',
+        '位错重新排列与湮灭，新生晶粒替代高位错密度区域，强度降低而延性恢复。',
+        { title: 'Reyes Barragan 等：冷变形 IF 钢等温处理，表 2', url: 'https://onlinelibrary.wiley.com/doi/10.1155/2019/8674323' }),
+    },
+  );
+
+  const annealing = {
+    columns: ['工艺', '加热与冷却', '目标组织或状态', '常见用途'],
+    rows: [
+      ['完全退火', '亚共析钢加热到 Ac₃ 以上，随炉缓冷', '铁素体与较粗珠光体', '软化、改善切削性'],
+      ['等温退火', '奥氏体化后降到指定转变温度，等温后冷却', '较均匀的铁素体和珠光体', '合金钢齿轮坯加工准备'],
+      ['球化退火', '临界区加热，缓冷或等温', '铁素体基体内的球状碳化物', '冷成形、切削或淬火前准备'],
+      ['去应力退火', '临界点以下加热保温，控制缓冷', '较低残余应力', '焊接件、尺寸稳定'],
+      ['再结晶退火', '冷变形材料加热保温至完成所需程度的再结晶', '低位错密度的等轴晶粒', '恢复冷轧板延性'],
+    ],
+  };
+
+  const study = { defaultId: 'temper-low', targets, annealing };
+  if (typeof module !== 'undefined' && module.exports) module.exports = study;
+  if (typeof window !== 'undefined') window.HeatStudy = study;
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  const state = {
+    catalog: [],
+    gradeIndex: 0,
+    routeIndex: 0,
+    query: '',
+    matchedIndices: [],
+    preSearchGradeIndex: null,
+    preSearchRouteIndex: null
+  };
+
+  const els = {
+    gradeSearch: document.getElementById('grade-search'),
+    gradeSearchClear: document.getElementById('grade-search-clear'),
+    gradeSearchStatus: document.getElementById('grade-search-status'),
+    gradeCountBadge: document.getElementById('grade-count-badge'),
+    gradeList: document.getElementById('grade-list'),
+    gradeOverview: document.getElementById('grade-overview'),
+    routeTabs: document.getElementById('route-tabs'),
+    routeDetail: document.getElementById('route-detail')
+  };
+
+  function normalizeText(str) {
+    return String(str == null ? '' : str)
+      .replace(/[\uFF01-\uFF5E]/g, function (ch) {
+        return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+      })
+      .replace(/[\s\u3000]+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
+  function matchesGrade(item, normQuery) {
+    if (!normQuery) return true;
+    const raw = [item.grade, item.id, item.family, item.uses].filter(Boolean).join(' ');
+    const norm = normalizeText(raw);
+    const compact = norm.replace(/\s+/g, '');
+    const compactQuery = normQuery.replace(/\s+/g, '');
+    if (compact.indexOf(compactQuery) !== -1) return true;
+    const tokens = normQuery.split(' ').filter(Boolean);
+    return tokens.every(function (tok) {
+      return norm.indexOf(tok) !== -1 || compact.indexOf(tok) !== -1;
+    });
+  }
+
+  let activeThermalCanvas = null;
+  let activeThermalPoints = null;
+
+  function clamp(v, min, max) {
+    return Math.min(max, Math.max(min, v));
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function isSafeHttpUrl(url) {
+    if (typeof url !== 'string') return false;
+    const trimmed = url.trim();
+    return /^https?:\/\//i.test(trimmed);
+  }
+
+  function setupCanvas(canvas) {
+    const rect = canvas.getBoundingClientRect();
+    const width = Math.max(160, Math.round(rect.width || canvas.clientWidth || 320));
+    const height = Math.max(120, Math.round(rect.height || canvas.clientHeight || 180));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const targetW = Math.round(width * dpr);
+    const targetH = Math.round(height * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, width: width, height: height };
+  }
+
+  function drawQualitativeThermal(canvas, thermalPoints) {
+    if (!canvas) return;
+    const { ctx, width: w, height: h } = setupCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = { left: 26, right: 16, top: 24, bottom: 28 };
+    const plotW = w - pad.left - pad.right;
+    const plotH = h - pad.top - pad.bottom;
+
+    const xOf = function (t) { return pad.left + clamp(t, 0, 1) * plotW; };
+    const yOf = function (v) { return pad.top + (1 - clamp(v, 0, 1)) * plotH; };
+
+    // Subtle qualitative horizontal reference bands (no numeric ticks)
+    ctx.save();
+    ctx.strokeStyle = '#e5eae3';
+    ctx.lineWidth = 1;
+    [0.25, 0.5, 0.75].forEach(function (lvl) {
+      const y = Math.round(yOf(lvl)) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, y);
+      ctx.lineTo(w - pad.right, y);
+      ctx.stroke();
+    });
+    ctx.restore();
+
+    // Qualitative axes with arrows
+    ctx.save();
+    ctx.strokeStyle = '#7b908a';
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(pad.left, pad.top);
+    ctx.lineTo(pad.left, h - pad.bottom);
+    ctx.lineTo(w - pad.right, h - pad.bottom);
+    ctx.stroke();
+
+    // Y-axis arrow
+    ctx.beginPath();
+    ctx.moveTo(pad.left - 3.5, pad.top + 5);
+    ctx.lineTo(pad.left, pad.top - 1);
+    ctx.lineTo(pad.left + 3.5, pad.top + 5);
+    ctx.stroke();
+
+    // X-axis arrow
+    ctx.beginPath();
+    ctx.moveTo(w - pad.right - 5, h - pad.bottom - 3.5);
+    ctx.lineTo(w - pad.right + 1, h - pad.bottom);
+    ctx.lineTo(w - pad.right - 5, h - pad.bottom + 3.5);
+    ctx.stroke();
+    ctx.restore();
+
+    const pts = (Array.isArray(thermalPoints) ? thermalPoints : [])
+      .filter(function (p) { return Array.isArray(p) && p.length >= 2; })
+      .map(function (p) {
+        return { t: clamp(Number(p[0]) || 0, 0, 1), v: clamp(Number(p[1]) || 0, 0, 1) };
+      });
+
+    if (pts.length >= 2) {
+      // Soft gradient under trajectory
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(xOf(pts[0].t), h - pad.bottom);
+      pts.forEach(function (p) { ctx.lineTo(xOf(p.t), yOf(p.v)); });
+      ctx.lineTo(xOf(pts[pts.length - 1].t), h - pad.bottom);
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(0, pad.top, 0, h - pad.bottom);
+      grad.addColorStop(0, 'rgba(23, 99, 88, 0.16)');
+      grad.addColorStop(1, 'rgba(23, 99, 88, 0.01)');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Main polyline
+      ctx.beginPath();
+      pts.forEach(function (p, idx) {
+        if (idx === 0) ctx.moveTo(xOf(p.t), yOf(p.v));
+        else ctx.lineTo(xOf(p.t), yOf(p.v));
+      });
+      ctx.strokeStyle = '#176358';
+      ctx.lineWidth = 2.4;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      // Highlight holding plateaus and vertices
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1];
+        const b = pts[i];
+        if (Math.abs(b.v - a.v) < 0.035 && b.t - a.t > 0.05 && a.v > 0.12) {
+          ctx.beginPath();
+          ctx.moveTo(xOf(a.t), yOf(a.v));
+          ctx.lineTo(xOf(b.t), yOf(b.v));
+          ctx.strokeStyle = '#a8521b';
+          ctx.lineWidth = 3.2;
+          ctx.stroke();
+        }
+      }
+
+      pts.forEach(function (p) {
+        ctx.beginPath();
+        ctx.arc(xOf(p.t), yOf(p.v), 3.1, 0, Math.PI * 2);
+        ctx.fillStyle = '#fffefa';
+        ctx.fill();
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = '#153934';
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    // Qualitative axis captions (strictly no units or numeric scale)
+    ctx.save();
+    ctx.fillStyle = '#516562';
+    ctx.font = '600 10.5px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('相对温度（定性）', pad.left + 4, pad.top - 5);
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('工序先后（定性）', w - pad.right, h - 5);
+    ctx.restore();
+  }
+
+  function renderGradeList() {
+    const container = els.gradeList;
+    if (!container) return;
+    container.innerHTML = '';
+
+    state.matchedIndices.forEach(function (idx) {
+      const item = state.catalog[idx];
+      if (!item) return;
+      const btn = el('button', 'grade-btn');
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', idx === state.gradeIndex ? 'true' : 'false');
+      btn.appendChild(el('strong', '', item.grade || ('钢种 ' + (idx + 1))));
+      if (item.family) {
+        btn.appendChild(el('small', '', item.family));
+      }
+      btn.addEventListener('click', function () {
+        state.preSearchGradeIndex = null;
+        state.preSearchRouteIndex = null;
+        if (idx === state.gradeIndex) return;
+        state.gradeIndex = idx;
+        state.routeIndex = 0; // Reset route on steel grade change
+        renderAll();
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  function renderGradeOverview(gradeItem) {
+    const box = els.gradeOverview;
+    if (!box) return;
+    box.innerHTML = '';
+    if (!gradeItem) return;
+
+    const head = el('div', 'overview-head');
+    head.appendChild(el('h2', '', gradeItem.grade || '典型钢种'));
+    if (gradeItem.family) {
+      head.appendChild(el('span', 'family-tag', gradeItem.family));
+    }
+    box.appendChild(head);
+
+    const grid = el('div', 'overview-grid');
+
+    const usesItem = el('div', 'overview-item');
+    usesItem.appendChild(el('h3', '', '典型用途'));
+    usesItem.appendChild(el('p', '', gradeItem.uses || '—'));
+    grid.appendChild(usesItem);
+
+    const goalItem = el('div', 'overview-item');
+    goalItem.appendChild(el('h3', '', '热处理目标'));
+    goalItem.appendChild(el('p', '', gradeItem.goal || '—'));
+    grid.appendChild(goalItem);
+
+    box.appendChild(grid);
+  }
+
+  function renderRouteTabs(routes) {
+    const container = els.routeTabs;
+    if (!container) return;
+    container.innerHTML = '';
+
+    routes.forEach(function (route, idx) {
+      const btn = el('button', 'route-tab', route.name || ('工艺路线 ' + (idx + 1)));
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', idx === state.routeIndex ? 'true' : 'false');
+      btn.addEventListener('click', function () {
+        state.preSearchGradeIndex = null;
+        state.preSearchRouteIndex = null;
+        if (idx === state.routeIndex) return;
+        state.routeIndex = idx;
+        renderRouteTabs(routes);
+        renderRouteDetail(routes[state.routeIndex]);
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  function renderRouteDetail(route) {
+    const box = els.routeDetail;
+    if (!box) return;
+    box.innerHTML = '';
+    activeThermalCanvas = null;
+    activeThermalPoints = null;
+
+    if (!route) {
+      box.appendChild(el('div', 'empty-error', '当前钢号暂无可展示的工艺路线。'));
+      return;
+    }
+
+    // Header
+    const header = el('div', 'route-header');
+    header.appendChild(el('h3', '', route.name || '热处理路线'));
+    if (route.summary) {
+      header.appendChild(el('p', 'route-summary', route.summary));
+    }
+    box.appendChild(header);
+
+    // Left column: qualitative thermal chart + final outcome + quality checks
+    const leftCol = el('div', 'route-left');
+
+    const chartWrap = el('div');
+    const chartHead = el('div', 'block-head');
+    chartHead.appendChild(el('h4', '', '定性热历程示意'));
+    chartHead.appendChild(el('span', '', '无实际温度与时间刻度'));
+    chartWrap.appendChild(chartHead);
+
+    const canvas = el('canvas', 'thermal-canvas');
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', (route.name || '当前路线') + '定性热历程先后关系示意图');
+    chartWrap.appendChild(canvas);
+    chartWrap.appendChild(el('p', 'thermal-caption', '橙色水平段示意保温阶段；具体温度、时间与冷却介质以工艺步骤参数为准。'));
+    leftCol.appendChild(chartWrap);
+
+    if (route.outcome) {
+      const outcomeBox = el('div', 'outcome-box');
+      outcomeBox.appendChild(el('h4', '', '最终组织与特征'));
+      outcomeBox.appendChild(el('p', '', route.outcome));
+      leftCol.appendChild(outcomeBox);
+    }
+
+    const checks = Array.isArray(route.checks) ? route.checks.filter(Boolean) : [];
+    if (checks.length) {
+      const checksBox = el('div', 'checks-box');
+      checksBox.appendChild(el('h4', '', '常用检查与验证方法'));
+      const ul = el('ul', 'checks-list');
+      checks.forEach(function (chk) {
+        ul.appendChild(el('li', '', String(chk)));
+      });
+      checksBox.appendChild(ul);
+      leftCol.appendChild(checksBox);
+    }
+
+    // Right column: process steps + literature note + source
+    const rightCol = el('div', 'route-right');
+
+    const stepsHead = el('div', 'block-head');
+    stepsHead.appendChild(el('h4', '', '工艺步骤与组织演变'));
+    stepsHead.appendChild(el('span', '', '参数摘自文献示例'));
+    rightCol.appendChild(stepsHead);
+
+    const ol = el('ol', 'steps-list');
+    const steps = Array.isArray(route.steps) ? route.steps : [];
+    steps.forEach(function (step, idx) {
+      if (!step) return;
+      const li = el('li', 'step-item');
+      li.appendChild(el('span', 'step-num', String(idx + 1).padStart(2, '0')));
+
+      const body = el('div', 'step-body');
+      body.appendChild(el('strong', 'step-name', step.name || ('步骤 ' + (idx + 1))));
+      if (step.parameters) {
+        body.appendChild(el('p', 'step-params', step.parameters));
+      }
+      if (step.change) {
+        body.appendChild(el('p', 'step-change', step.change));
+      }
+      li.appendChild(body);
+      ol.appendChild(li);
+    });
+    rightCol.appendChild(ol);
+
+    if (route.note) {
+      const note = el('p', 'route-note');
+      note.appendChild(el('strong', '', '文献示例限定：'));
+      note.appendChild(document.createTextNode(route.note));
+      rightCol.appendChild(note);
+    }
+
+    if (route.source && (route.source.title || route.source.url)) {
+      const src = el('div', 'route-source');
+      src.appendChild(el('strong', '', '文献出处：'));
+      const titleText = route.source.title || route.source.url;
+      if (isSafeHttpUrl(route.source.url)) {
+        const link = el('a', '', titleText);
+        link.href = route.source.url.trim();
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        src.appendChild(link);
+      } else {
+        src.appendChild(el('span', '', titleText));
+      }
+      rightCol.appendChild(src);
+    }
+
+    box.appendChild(leftCol);
+    box.appendChild(rightCol);
+
+    activeThermalCanvas = canvas;
+    activeThermalPoints = route.thermal;
+    drawQualitativeThermal(canvas, route.thermal);
+  }
+
+  function applyFilter(rawQuery) {
+    const norm = normalizeText(rawQuery);
+    const wasSearching = state.query !== '';
+    const isSearching = norm !== '';
+
+    if (!wasSearching && isSearching) {
+      state.preSearchGradeIndex = state.gradeIndex;
+      state.preSearchRouteIndex = state.routeIndex;
+    }
+
+    state.query = norm;
+    state.matchedIndices = [];
+    state.catalog.forEach(function (item, idx) {
+      if (matchesGrade(item, norm)) state.matchedIndices.push(idx);
+    });
+
+    if (!isSearching) {
+      if (state.preSearchGradeIndex !== null) {
+        state.gradeIndex = clamp(state.preSearchGradeIndex, 0, Math.max(0, state.catalog.length - 1));
+        state.routeIndex = Math.max(0, state.preSearchRouteIndex || 0);
+        state.preSearchGradeIndex = null;
+        state.preSearchRouteIndex = null;
+      }
+    } else if (state.matchedIndices.length && state.matchedIndices.indexOf(state.gradeIndex) === -1) {
+      state.gradeIndex = state.matchedIndices[0];
+      state.routeIndex = 0;
+    }
+
+    if (els.gradeSearchClear) {
+      els.gradeSearchClear.hidden = !String(rawQuery || '').length;
+    }
+    renderAll();
+  }
+
+  function renderAll() {
+    const empty = state.matchedIndices.length === 0;
+    if (els.gradeCountBadge) {
+      els.gradeCountBadge.textContent = state.query
+        ? ('匹配 ' + state.matchedIndices.length + ' / ' + state.catalog.length + ' 种')
+        : ('共 ' + state.catalog.length + ' 种钢号');
+    }
+    if (els.gradeSearchStatus) {
+      if (state.query && empty) {
+        els.gradeSearchStatus.textContent = '未找到匹配钢号（共 ' + state.catalog.length + ' 种），清空后恢复当前选择。';
+        els.gradeSearchStatus.hidden = false;
+      } else if (state.query) {
+        els.gradeSearchStatus.textContent = '匹配 ' + state.matchedIndices.length + ' / ' + state.catalog.length + ' 种钢号';
+        els.gradeSearchStatus.hidden = false;
+      } else {
+        els.gradeSearchStatus.textContent = '';
+        els.gradeSearchStatus.hidden = true;
+      }
+    }
+
+    if (els.gradeList) els.gradeList.hidden = empty;
+    if (els.gradeOverview) els.gradeOverview.hidden = empty;
+    if (els.routeTabs) els.routeTabs.hidden = empty;
+    if (els.routeDetail) els.routeDetail.hidden = empty;
+
+    if (empty) {
+      if (els.gradeList) els.gradeList.innerHTML = '';
+      return;
+    }
+
+    renderGradeList();
+    const gradeItem = state.catalog[state.gradeIndex];
+    renderGradeOverview(gradeItem);
+    const routes = gradeItem && Array.isArray(gradeItem.routes) ? gradeItem.routes : [];
+    state.routeIndex = clamp(state.routeIndex, 0, Math.max(0, routes.length - 1));
+    renderRouteTabs(routes);
+    renderRouteDetail(routes[state.routeIndex]);
+  }
+
+  function init() {
+    const raw = window.SteelHeatCatalog;
+    if (!Array.isArray(raw) || !raw.length) {
+      const msg = el('div', 'empty-error', '未检测到热处理工艺目录数据（window.SteelHeatCatalog），请确认热处理数据脚本已先加载。');
+      if (els.routeDetail) {
+        els.routeDetail.innerHTML = '';
+        els.routeDetail.appendChild(msg);
+      }
+      return;
+    }
+
+    state.catalog = raw;
+    state.gradeIndex = 0;
+    state.routeIndex = 0;
+    state.matchedIndices = raw.map(function (_, idx) { return idx; });
+
+    if (els.gradeSearch) {
+      els.gradeSearch.addEventListener('input', function () {
+        applyFilter(els.gradeSearch.value);
+      });
+    }
+    if (els.gradeSearchClear && els.gradeSearch) {
+      els.gradeSearchClear.addEventListener('click', function () {
+        els.gradeSearch.value = '';
+        applyFilter('');
+        els.gradeSearch.focus();
+      });
+    }
+
+    renderAll();
+
+    let resizeRaf = 0;
+    window.addEventListener('resize', function () {
+      if (!activeThermalCanvas || (els.routeDetail && els.routeDetail.hidden)) return;
+      const rect = activeThermalCanvas.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 20) return;
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(function () {
+        resizeRaf = 0;
+        drawQualitativeThermal(activeThermalCanvas, activeThermalPoints);
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  function esc(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function safeUrl(url) {
+    return typeof url === 'string' && /^https?:\/\//i.test(url.trim()) ? url.trim() : '';
+  }
+
+  function renderSourceHtml(src, prefix) {
+    if (!src || (!src.title && !src.url)) return '';
+    const title = esc(src.title || src.url);
+    const href = safeUrl(src.url);
+    const body = href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + title + '</a>' : title;
+    return (prefix || '出处：') + body;
+  }
+
+  function setupCanvas(canvas) {
+    const w = Math.round(canvas.clientWidth || 0);
+    const h = Math.round(canvas.clientHeight || 0);
+    if (w < 40 || h < 40) return null;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const tw = Math.round(w * dpr);
+    const th = Math.round(h * dpr);
+    if (canvas.width !== tw || canvas.height !== th) {
+      canvas.width = tw;
+      canvas.height = th;
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    return { ctx: ctx, w: w, h: h };
+  }
+
+  function drawProcessChart(canvas, target) {
+    const proc = target && target.process;
+    if (!canvas || !proc) return;
+    const box = setupCanvas(canvas);
+    if (!box) return;
+    const { ctx, w, h } = box;
+    const narrow = w < 420;
+    const pad = { l: narrow ? 38 : 44, r: 14, t: 26, b: 30 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+
+    const pts = (Array.isArray(proc.points) ? proc.points : [])
+      .filter(function (p) { return Array.isArray(p) && p.length >= 2; })
+      .map(function (p) { return [Number(p[0]) || 0, Number(p[1]) || 0]; });
+    const markers = Array.isArray(proc.markers) ? proc.markers : [];
+    let maxT = 900;
+    pts.forEach(function (p) { if (p[1] > maxT) maxT = p[1]; });
+    markers.forEach(function (m) { if (Number(m.temperature) > maxT) maxT = Number(m.temperature); });
+    const yMax = maxT > 900 ? Math.ceil((maxT + 40) / 100) * 100 : 950;
+
+    const mx = function (x) { return pad.l + (Math.max(0, Math.min(100, x)) / 100) * pw; };
+    const my = function (t) { return pad.t + ((yMax - Math.max(0, Math.min(yMax, t))) / yMax) * ph; };
+
+    ctx.font = (narrow ? '10px' : '11px') + ' system-ui, -apple-system, sans-serif';
+    ctx.strokeStyle = 'rgba(23, 44, 45, 0.09)';
+    ctx.lineWidth = 1;
+    const ticks = Array.from({ length: Math.floor(yMax / 200) + 1 }, function (_, index) { return index * 200; });
+    ticks.forEach(function (t) {
+      const y = Math.round(my(t)) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, y);
+      ctx.lineTo(w - pad.r, y);
+      ctx.stroke();
+      ctx.fillStyle = '#516562';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(t), pad.l - 6, y);
+    });
+
+    ctx.strokeStyle = 'rgba(23, 44, 45, 0.42)';
+    ctx.beginPath();
+    ctx.moveTo(pad.l, pad.t);
+    ctx.lineTo(pad.l, h - pad.b);
+    ctx.lineTo(w - pad.r, h - pad.b);
+    ctx.stroke();
+
+    ctx.fillStyle = '#516562';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('温度 / ℃', 6, pad.t - 8);
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'top';
+    ctx.fillText('工艺进程（相对时间示意，非真实秒数）', w - pad.r, h - pad.b + 8);
+
+    if (pts.length >= 2) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(mx(pts[0][0]), h - pad.b);
+      pts.forEach(function (p) { ctx.lineTo(mx(p[0]), my(p[1])); });
+      ctx.lineTo(mx(pts[pts.length - 1][0]), h - pad.b);
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(0, pad.t, 0, h - pad.b);
+      grad.addColorStop(0, 'rgba(23, 99, 88, 0.16)');
+      grad.addColorStop(1, 'rgba(23, 99, 88, 0.01)');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.beginPath();
+      pts.forEach(function (p, i) {
+        if (i === 0) ctx.moveTo(mx(p[0]), my(p[1]));
+        else ctx.lineTo(mx(p[0]), my(p[1]));
+      });
+      ctx.strokeStyle = '#176358';
+      ctx.lineWidth = 2.4;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i];
+        if (Math.abs(b[1] - a[1]) <= 15 && b[0] - a[0] >= 4 && a[1] >= 120) {
+          ctx.beginPath();
+          ctx.moveTo(mx(a[0]), my(a[1]));
+          ctx.lineTo(mx(b[0]), my(b[1]));
+          ctx.strokeStyle = '#a8521b';
+          ctx.lineWidth = 3.2;
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    // Markers with simple overlap avoidance for mobile widths
+    const placed = [];
+    const sorted = markers.slice().sort(function (a, b) { return (Number(a.x) || 0) - (Number(b.x) || 0); });
+    ctx.font = (narrow ? '600 10px' : '600 11px') + ' system-ui, -apple-system, sans-serif';
+    sorted.forEach(function (m) {
+      const px = mx(Number(m.x) || 0);
+      const hasTemp = m.temperature !== null && m.temperature !== undefined && m.temperature !== '' && !isNaN(Number(m.temperature));
+      const temp = hasTemp ? Number(m.temperature) : 0;
+      const py = my(temp);
+      ctx.beginPath();
+      ctx.arc(px, py, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = '#fffefa';
+      ctx.fill();
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = '#a8521b';
+      ctx.stroke();
+
+      const rawLabel = m.label ? String(m.label) : '';
+      const hasDeg = rawLabel.indexOf('℃') !== -1;
+      const text = !hasTemp || hasDeg ? rawLabel : (rawLabel ? rawLabel + ' ' + temp + '℃' : temp + '℃');
+      if (!text) return;
+      const tw = ctx.measureText(text).width + 6;
+      const th = 14;
+      const lx = Math.max(pad.l + 2, Math.min(w - pad.r - tw, px - tw / 2));
+      const candidates = [py - 18, py + 8, py - 33, py + 23];
+      let ly = candidates[0];
+      for (let c = 0; c < candidates.length; c++) {
+        const yTry = Math.max(pad.t + 2, Math.min(h - pad.b - th - 2, candidates[c]));
+        const hit = placed.some(function (b) {
+          return lx < b.x + b.w + 2 && lx + tw + 2 > b.x && yTry < b.y + b.h + 2 && yTry + th + 2 > b.y;
+        });
+        ly = yTry;
+        if (!hit) break;
+      }
+      placed.push({ x: lx, y: ly, w: tw, h: th });
+
+      if (Math.abs(ly + th / 2 - py) > 16) {
+        ctx.strokeStyle = 'rgba(168, 82, 27, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(lx + tw / 2, ly < py ? ly + th : ly);
+        ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(255, 254, 250, 0.88)';
+      ctx.fillRect(lx, ly, tw, th);
+      ctx.fillStyle = '#153934';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, lx + 3, ly + th / 2);
+    });
+
+    canvas.setAttribute('aria-label', (target.shortName || '') + ' 完整工艺温度—时间示意图，横轴为相对示意时间。');
+  }
+
+  function drawTransformChart(canvas, diagram, mode, modeData, activePath, band) {
+    if (!canvas || !modeData) return;
+    const box = setupCanvas(canvas);
+    if (!box) return;
+    const { ctx, w, h } = box;
+    const narrow = w < 420;
+    const pad = { l: narrow ? 38 : 46, r: 14, t: 22, b: 30 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+    const mx = function (x) { return pad.l + (Math.max(0, Math.min(100, x)) / 100) * pw; };
+    const my = function (t) { return pad.t + ((800 - Math.max(0, Math.min(800, t))) / 800) * ph; };
+
+    // Target temperature band
+    if (Array.isArray(band) && band.length === 2) {
+      const yTop = my(Math.max(band[0], band[1]));
+      const yBot = my(Math.min(band[0], band[1]));
+      ctx.save();
+      ctx.fillStyle = 'rgba(168, 82, 27, 0.14)';
+      ctx.fillRect(pad.l, yTop, pw, Math.max(4, yBot - yTop));
+      ctx.strokeStyle = 'rgba(168, 82, 27, 0.45)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(pad.l, yTop);
+      ctx.lineTo(w - pad.r, yTop);
+      ctx.moveTo(pad.l, yBot);
+      ctx.lineTo(w - pad.r, yBot);
+      ctx.stroke();
+      ctx.fillStyle = '#8c3b2b';
+      ctx.font = '600 10.5px system-ui, -apple-system, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(Math.min(band[0], band[1]) + '–' + Math.max(band[0], band[1]) + '℃（示意）', pad.l + 5, yTop + 3);
+      ctx.restore();
+    }
+
+    ctx.font = (narrow ? '10px' : '11px') + ' system-ui, -apple-system, sans-serif';
+    ctx.strokeStyle = 'rgba(30, 36, 43, 0.1)';
+    ctx.lineWidth = 1;
+    [0, 200, 400, 600, 800].forEach(function (t) {
+      const y = my(t);
+      ctx.beginPath();
+      ctx.moveTo(pad.l, y);
+      ctx.lineTo(w - pad.r, y);
+      ctx.stroke();
+      ctx.fillStyle = '#5c6670';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(t), pad.l - 6, y);
+    });
+    [25, 50, 75].forEach(function (x) {
+      ctx.beginPath();
+      ctx.moveTo(mx(x), pad.t);
+      ctx.lineTo(mx(x), h - pad.b);
+      ctx.stroke();
+    });
+
+    ctx.strokeStyle = 'rgba(30, 36, 43, 0.45)';
+    ctx.beginPath();
+    ctx.moveTo(pad.l, pad.t);
+    ctx.lineTo(pad.l, h - pad.b);
+    ctx.lineTo(w - pad.r, h - pad.b);
+    ctx.stroke();
+
+    ctx.fillStyle = '#47515c';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('温度 / ℃（示意）', 6, pad.t - 6);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText('相对时间（对数示意）', pad.l + pw / 2, h - pad.b + 8);
+
+    if (typeof modeData.ms === 'number') {
+      const yMs = my(modeData.ms);
+      const bandTopY = Array.isArray(band) && band.length === 2 ? my(Math.max(band[0], band[1])) : null;
+      const bandLabelCloseAbove = bandTopY !== null && bandTopY < yMs && yMs - bandTopY < 28;
+      ctx.save();
+      ctx.strokeStyle = '#8c3b2b';
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(pad.l, yMs);
+      ctx.lineTo(w - pad.r, yMs);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#8c3b2b';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = bandLabelCloseAbove ? 'top' : 'bottom';
+      ctx.strokeStyle = 'rgba(255, 254, 250, 0.88)';
+      ctx.lineWidth = 3;
+      const msY = bandLabelCloseAbove ? yMs + 4 : yMs - 4;
+      ctx.strokeText('Mₛ（示意）', pad.l + 8, msY);
+      ctx.fillText('Mₛ（示意）', pad.l + 8, msY);
+      ctx.restore();
+    }
+
+    (modeData.curves || []).slice(0, 6).forEach(function (c) {
+      if (!c.points || c.points.length < 2) return;
+      ctx.save();
+      ctx.strokeStyle = c.color || '#2c5f7c';
+      ctx.lineWidth = 2;
+      ctx.setLineDash(c.kind === 'finish' ? [6, 4] : []);
+      ctx.beginPath();
+      c.points.forEach(function (pt, idx) {
+        if (idx === 0) ctx.moveTo(mx(pt[0]), my(pt[1]));
+        else ctx.lineTo(mx(pt[0]), my(pt[1]));
+      });
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    function strokePath(p, active) {
+      if (!p || !p.points || p.points.length < 2) return;
+      ctx.save();
+      ctx.strokeStyle = active ? '#153934' : 'rgba(30, 36, 43, 0.22)';
+      ctx.lineWidth = active ? 2.8 : 1.3;
+      ctx.beginPath();
+      p.points.forEach(function (pt, idx) {
+        if (idx === 0) ctx.moveTo(mx(pt[0]), my(pt[1]));
+        else ctx.lineTo(mx(pt[0]), my(pt[1]));
+      });
+      ctx.stroke();
+      if (active) {
+        const last = p.points[p.points.length - 1];
+        ctx.fillStyle = '#153934';
+        ctx.beginPath();
+        ctx.arc(mx(last[0]), my(last[1]), 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    (modeData.paths || []).forEach(function (p) {
+      if (!activePath || p.id !== activePath.id) strokePath(p, false);
+    });
+    if (activePath) strokePath(activePath, true);
+
+    canvas.setAttribute(
+      'aria-label',
+      (diagram && diagram.name ? diagram.name + ' ' : '') +
+      (mode === 'ttt' ? '等温 TTT' : '连续冷却 CCT') + ' 转变曲线示意。' +
+      (activePath ? '高亮路径：' + activePath.name + '，预期组织：' + activePath.result + '。' : '')
+    );
+  }
+
+  function init() {
+    const study = window.HeatStudy;
+    const tf = window.SteelTransformations || {};
+    const targets = study && Array.isArray(study.targets) ? study.targets : [];
+    const structures = Array.isArray(tf.structures) ? tf.structures : [];
+    const diagrams = Array.isArray(tf.diagrams) ? tf.diagrams : [];
+
+    const els = {
+      groupDiff: document.getElementById('hs-group-diffusion'),
+      groupQuench: document.getElementById('hs-group-quench'),
+      groupAnneal: document.getElementById('hs-group-anneal'),
+      annealGroupDetails: document.getElementById('hs-anneal-group-details'),
+      annealGroupSummary: document.querySelector('#hs-anneal-group-details > summary'),
+      targetName: document.getElementById('hs-target-name'),
+      targetSummary: document.getElementById('hs-target-summary'),
+      routeTitle: document.getElementById('hs-process-heading'),
+      steps: document.getElementById('hs-steps'),
+      stepDetailsBody: document.getElementById('hs-step-details-body'),
+      procCanvas: document.getElementById('hs-process-canvas'),
+      procNote: document.getElementById('hs-process-note'),
+      tfNaNote: document.getElementById('hs-tf-na-note'),
+      tfDetails: document.getElementById('hs-transform-details'),
+      tfMode: document.getElementById('hs-tf-mode'),
+      tfTitle: document.getElementById('hs-tf-title'),
+      tfCanvas: document.getElementById('hs-tf-canvas'),
+      tfLegend: document.getElementById('hs-tf-legend'),
+      tfNote: document.getElementById('hs-tf-note'),
+      tfMeta: document.getElementById('hs-tf-path-meta'),
+      caseHead: document.getElementById('hs-case-head'),
+      caseSummary: document.getElementById('hs-case-summary'),
+      caseSource: document.getElementById('hs-case-source'),
+      caseMoreBody: document.getElementById('hs-case-more-body'),
+      compBody: document.getElementById('hs-comp-body'),
+      structBody: document.getElementById('hs-struct-body'),
+      annealDetails: document.getElementById('hs-anneal-details'),
+      annealBody: document.getElementById('hs-anneal-body'),
+      notes: document.getElementById('hs-notes'),
+      processSection: document.getElementById('hs-process'),
+      openGradesBtn: document.getElementById('hs-open-grades'),
+      openTablesBtn: document.getElementById('hs-open-tables'),
+      gradesDialog: document.getElementById('hs-grades-dialog'),
+      tablesDialog: document.getElementById('hs-tables')
+    };
+
+    const dialogs = [els.gradesDialog, els.tablesDialog].filter(Boolean);
+    let locateTimer = 0;
+
+    function syncBodyLock() {
+      const anyOpen = dialogs.some(function (d) { return d.open; });
+      document.documentElement.classList.toggle('hs-dialog-open', anyOpen);
+    }
+
+    function closeDialog(dialog, opts) {
+      if (!dialog || !dialog.open) return;
+      if (opts && opts.skipRestore) dialog._hsSkipRestore = true;
+      if (typeof dialog.close === 'function') dialog.close();
+      else {
+        dialog.removeAttribute('open');
+        dialog.dispatchEvent(new Event('close'));
+      }
+      syncBodyLock();
+    }
+
+    function openDialog(dialog, triggerBtn) {
+      if (!dialog) return;
+      dialogs.forEach(function (other) {
+        if (other !== dialog && other.open) {
+          closeDialog(other, { skipRestore: true });
+        }
+      });
+      if (dialog.open) return;
+      dialog._hsTrigger = triggerBtn || null;
+      dialog._hsSkipRestore = false;
+
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+      syncBodyLock();
+
+      if (dialog === els.gradesDialog) {
+        requestAnimationFrame(function () {
+          window.dispatchEvent(new Event('resize'));
+        });
+      }
+    }
+
+    dialogs.forEach(function (dialog) {
+      const closeBtn = dialog.querySelector('[data-dialog-close]');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          closeDialog(dialog);
+        });
+      }
+      dialog.addEventListener('click', function (e) {
+        if (e.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const inside = e.clientX >= rect.left && e.clientX <= rect.right &&
+          e.clientY >= rect.top && e.clientY <= rect.bottom;
+        if (!inside) closeDialog(dialog);
+      });
+      dialog.addEventListener('close', function () {
+        const shouldRestore = !dialog._hsSkipRestore;
+        const trigger = dialog._hsTrigger;
+        dialog._hsSkipRestore = false;
+        dialog._hsTrigger = null;
+        syncBodyLock();
+        const anyOpen = dialogs.some(function (d) { return d.open; });
+        if (shouldRestore && !anyOpen && trigger && typeof trigger.focus === 'function') {
+          try {
+            trigger.focus({ preventScroll: true });
+          } catch (_) {
+            trigger.focus();
+          }
+        }
+      });
+    });
+
+    if (els.openGradesBtn && els.gradesDialog) {
+      els.openGradesBtn.addEventListener('click', function () {
+        openDialog(els.gradesDialog, els.openGradesBtn);
+      });
+    }
+    if (els.openTablesBtn && els.tablesDialog) {
+      els.openTablesBtn.addEventListener('click', function () {
+        openDialog(els.tablesDialog, els.openTablesBtn);
+      });
+    }
+
+    function syncDialogWithHash() {
+      if (window.location.hash === '#hs-tables' && els.tablesDialog && !els.tablesDialog.open) {
+        openDialog(els.tablesDialog, els.openTablesBtn);
+      }
+    }
+    window.addEventListener('hashchange', syncDialogWithHash);
+
+    function locateProcessSection() {
+      if (!els.processSection) return;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      els.processSection.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      els.processSection.classList.remove('is-located');
+      void els.processSection.offsetWidth;
+      els.processSection.classList.add('is-located');
+      clearTimeout(locateTimer);
+      locateTimer = setTimeout(function () {
+        els.processSection.classList.remove('is-located');
+      }, 1400);
+      if (els.routeTitle && typeof els.routeTitle.focus === 'function') {
+        try {
+          els.routeTitle.focus({ preventScroll: true });
+        } catch (_) {
+          els.routeTitle.focus();
+        }
+      }
+    }
+
+    if (!targets.length || !els.groupDiff || !els.groupQuench) {
+      if (els.steps) {
+        els.steps.innerHTML = '<li class="empty-error">未检测到目标组织数据（window.HeatStudy）。</li>';
+      }
+      return;
+    }
+
+    const structById = {};
+    structures.forEach(function (s) { if (s && s.id) structById[s.id] = s; });
+
+    function getStructure(t) {
+      const base = (t && structById[t.id]) || {};
+      return t && t.structure ? Object.assign({}, base, t.structure) : base;
+    }
+
+    function isAnnealGroup(t) {
+      return t && t.group === 'anneal';
+    }
+
+    function isQuenchGroup(t) {
+      if (isAnnealGroup(t)) return false;
+      const s = structById[t.id];
+      return t.id === 'lath-martensite' || t.id === 'plate-martensite' || (s && s.group === 'temper');
+    }
+
+    let activeId = (targets.find(function (t) { return t.id === study.defaultId; }) ||
+      targets.find(function (t) { return /low|低温/.test(t.id + (t.shortName || '')); }) ||
+      targets[0]).id;
+    let activeMode = 'ttt';
+
+    // Build selector buttons once so keyboard focus is preserved on click
+    function appendButtons(container, list) {
+      if (!container) return;
+      container.innerHTML = list.map(function (t) {
+        const s = getStructure(t);
+        const label = t.shortName || s.name || t.id;
+        return '<button type="button" class="hs-chip" data-target="' + esc(t.id) + '" aria-pressed="false">' + esc(label) + '</button>';
+      }).join('');
+    }
+    const annealTargets = targets.filter(isAnnealGroup);
+    appendButtons(els.groupDiff, targets.filter(function (t) { return !isAnnealGroup(t) && !isQuenchGroup(t); }));
+    appendButtons(els.groupQuench, targets.filter(isQuenchGroup));
+    appendButtons(els.groupAnneal, annealTargets);
+    if (els.annealGroupDetails) els.annealGroupDetails.hidden = !annealTargets.length;
+
+    // Static tables (Section 5)
+    if (tf.comparison && Array.isArray(tf.comparison.columns) && Array.isArray(tf.comparison.rows) && els.compBody) {
+      const c = tf.comparison;
+      els.compBody.innerHTML =
+        (c.note ? '<p class="hs-note">' + esc(c.note) + '</p>' : '') +
+        '<div class="hs-table-wrap"><table class="hs-table"><thead><tr>' +
+        c.columns.map(function (col) { return '<th scope="col">' + esc(col) + '</th>'; }).join('') +
+        '</tr></thead><tbody>' +
+        c.rows.map(function (row) {
+          return '<tr>' + row.map(function (cell) { return '<td>' + esc(cell) + '</td>'; }).join('') + '</tr>';
+        }).join('') +
+        '</tbody></table></div>' +
+        (c.source ? '<p class="hs-source">' + renderSourceHtml(c.source) + '</p>' : '') +
+        (tf.hardenability ? '<p class="hs-note">' + esc(tf.hardenability.note) + (tf.hardenability.title ? ' ' + renderSourceHtml(tf.hardenability, '参考：') : '') + '</p>' : '');
+    }
+
+    if (structures.length && els.structBody) {
+      els.structBody.innerHTML =
+        '<p class="hs-note">点击任意行可切换主页面目标组织。</p>' +
+        '<div class="hs-table-wrap"><table class="hs-table"><thead><tr>' +
+        '<th scope="col">组织名称</th><th scope="col">分类</th><th scope="col">形貌要点</th><th scope="col">相对硬度</th><th scope="col">相对韧性</th><th scope="col">适用情形</th>' +
+        '</tr></thead><tbody>' +
+        structures.map(function (s) {
+          const selectable = targets.some(function (t) { return t.id === s.id; });
+          const gLabel = (s.group === 'temper' || s.id === 'lath-martensite' || s.id === 'plate-martensite') ? '淬火/回火' : '扩散转变';
+          return '<tr data-id="' + esc(s.id) + '"' + (selectable ? ' tabindex="0"' : '') + '>' +
+            '<td><strong>' + esc(s.name) + '</strong></td><td>' + gLabel + '</td>' +
+            '<td>' + esc(s.morphology) + '</td><td>' + esc(s.hardness) + '</td>' +
+            '<td>' + esc(s.toughness) + '</td><td>' + esc(s.application) + '</td></tr>';
+        }).join('') +
+        '</tbody></table></div>';
+
+      function pickStructureRow(tr) {
+        if (!tr) return;
+        const id = tr.getAttribute('data-id');
+        if (!selectTarget(id)) return;
+        if (els.tablesDialog && els.tablesDialog.open) {
+          closeDialog(els.tablesDialog, { skipRestore: true });
+          locateProcessSection();
+        }
+      }
+
+      els.structBody.addEventListener('click', function (e) {
+        pickStructureRow(e.target.closest('tbody tr[data-id]'));
+      });
+      els.structBody.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const tr = e.target.closest('tbody tr[data-id]');
+        if (!tr) return;
+        e.preventDefault();
+        pickStructureRow(tr);
+      });
+    }
+
+    if (study.annealing && Array.isArray(study.annealing.columns) && Array.isArray(study.annealing.rows) && els.annealBody) {
+      const a = study.annealing;
+      els.annealBody.innerHTML =
+        '<div class="hs-table-wrap"><table class="hs-table"><thead><tr>' +
+        a.columns.map(function (col) { return '<th scope="col">' + esc(col) + '</th>'; }).join('') +
+        '</tr></thead><tbody>' +
+        a.rows.map(function (row) {
+          return '<tr>' + row.map(function (cell) { return '<td>' + esc(cell) + '</td>'; }).join('') + '</tr>';
+        }).join('') +
+        '</tbody></table></div>';
+    } else if (els.annealDetails) {
+      els.annealDetails.hidden = true;
+    }
+
+    if (Array.isArray(tf.notes) && tf.notes.length && els.notes) {
+      els.notes.innerHTML = '<ul class="hs-notes">' + tf.notes.map(function (n) {
+        return '<li>' + esc(n) + '</li>';
+      }).join('') + '</ul>';
+    }
+
+    function currentTarget() {
+      return targets.find(function (t) { return t.id === activeId; }) || targets[0];
+    }
+
+    function renderTransform() {
+      const target = currentTarget();
+      const tr = target.transform || {};
+      const applicable = tr.applicable !== false;
+
+      if (els.tfDetails) els.tfDetails.hidden = !applicable;
+      if (els.tfNaNote) {
+        els.tfNaNote.hidden = applicable || !tr.note;
+        els.tfNaNote.textContent = applicable ? '' : (tr.note || '');
+      }
+      if (!applicable) {
+        const ctx = els.tfCanvas && els.tfCanvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, els.tfCanvas.width, els.tfCanvas.height);
+        els.tfLegend.innerHTML = '';
+        els.tfMeta.innerHTML = '';
+        els.tfNote.textContent = '';
+        return;
+      }
+
+      const diagram = diagrams.find(function (d) { return d.id === target.diagramId; }) || diagrams[0];
+      const modeData = diagram && diagram[activeMode];
+
+      els.tfMode.querySelectorAll('button[data-mode]').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-mode') === activeMode ? 'true' : 'false');
+      });
+      els.tfTitle.textContent = (diagram ? diagram.name + ' · ' : '') + (tr.title || (activeMode === 'ttt' ? '等温 TTT' : '连续冷却 CCT'));
+      els.tfNote.textContent = [modeData && modeData.description, tr.note].filter(Boolean).join(' ');
+
+      if (!modeData) {
+        els.tfLegend.innerHTML = '';
+        els.tfMeta.innerHTML = '<p class="hs-note">当前目标暂无可绘制的转变曲线。</p>';
+        return;
+      }
+
+      const pathId = activeMode === 'ttt' ? tr.tttPathId : tr.cctPathId;
+      const paths = modeData.paths || [];
+      const activePath = paths.find(function (p) { return p.id === pathId; }) || paths[0] || null;
+
+      if (els.tfDetails && els.tfDetails.open) {
+        drawTransformChart(els.tfCanvas, diagram, activeMode, modeData, activePath, tr.band);
+      }
+
+      const legend = [];
+      if (Array.isArray(tr.band) && tr.band.length === 2) {
+        legend.push('<span class="hs-legend-item"><span class="hs-swatch hs-swatch--band"></span>高亮温区</span>');
+      }
+      (modeData.curves || []).slice(0, 6).forEach(function (c) {
+        const cls = c.kind === 'finish' ? 'hs-swatch hs-swatch--dashed' : 'hs-swatch';
+        legend.push('<span class="hs-legend-item"><span class="' + cls + '" style="color:' + esc(c.color || '#2c5f7c') + '"></span>' + esc(c.label) + '</span>');
+      });
+      if (typeof modeData.ms === 'number') {
+        legend.push('<span class="hs-legend-item"><span class="hs-swatch hs-swatch--dotted" style="color:#8c3b2b"></span>Mₛ 线</span>');
+      }
+      legend.push('<span class="hs-legend-item"><span class="hs-swatch" style="color:#153934"></span>对应冷却路径</span>');
+      els.tfLegend.innerHTML = legend.join('');
+
+      const metaParts = [];
+      if (activePath) {
+        metaParts.push('<div><strong>路径：</strong>' + esc(activePath.name) + ' → ' + esc(activePath.result) + (activePath.reason ? '（' + esc(activePath.reason) + '）' : '') + '</div>');
+      }
+      if (diagram && diagram.source) {
+        metaParts.push('<p class="hs-source">' + renderSourceHtml(diagram.source, '曲线参考：') + '</p>');
+      }
+      els.tfMeta.innerHTML = metaParts.join('');
+    }
+
+    function renderTarget() {
+      const target = currentTarget();
+      const s = getStructure(target);
+
+      if (els.annealGroupSummary) {
+        els.annealGroupSummary.textContent = isAnnealGroup(target) ? '退火 · ' + target.shortName : '退火';
+      }
+      document.querySelectorAll('#hs-selector button[data-target]').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-target') === target.id ? 'true' : 'false');
+      });
+      if (els.structBody) {
+        els.structBody.querySelectorAll('tbody tr[data-id]').forEach(function (tr) {
+          const match = tr.getAttribute('data-id') === target.id;
+          tr.classList.toggle('is-active', match);
+          if (match) tr.setAttribute('aria-current', 'true');
+          else tr.removeAttribute('aria-current');
+        });
+      }
+
+      // Section 2: Process steps
+      els.targetName.textContent = s.name || target.shortName || target.id;
+      if (els.targetSummary) {
+        const groupText = isAnnealGroup(target) ? '退火' : (isQuenchGroup(target) ? '淬火和回火' : '扩散转变');
+        const summaryParts = ['<span class="hs-summary-group">分类：' + esc(groupText) + '</span>'];
+        if (s.hardness) summaryParts.push('<span class="hs-summary-metric"><strong>相对硬度：</strong>' + esc(s.hardness) + '</span>');
+        if (s.toughness) summaryParts.push('<span class="hs-summary-metric"><strong>相对韧性：</strong>' + esc(s.toughness) + '</span>');
+        els.targetSummary.innerHTML = summaryParts.join('');
+      }
+      els.routeTitle.textContent = target.routeTitle || '工艺流程';
+      const steps = Array.isArray(target.steps) ? target.steps : [];
+      els.steps.innerHTML = steps.map(function (st, idx) {
+        return '<li class="hs-step">' +
+          '<div class="hs-step-head"><span class="hs-step-num" aria-hidden="true">' + (idx + 1) + '</span>' +
+          '<strong class="hs-step-title">' + esc(st.title) + '</strong></div>' +
+          (st.conditions ? '<span class="hs-step-cond">' + esc(st.conditions) + '</span>' : '') + '</li>';
+      }).join('');
+      const detailsHtml = steps.filter(function (st) { return st.detail; }).map(function (st) {
+        return '<li><strong>' + esc(st.title) + '：</strong>' + esc(st.detail) + '</li>';
+      }).join('');
+      els.stepDetailsBody.innerHTML = detailsHtml ? '<ol class="hs-detail-list">' + detailsHtml + '</ol>' : '<p class="hs-note">暂无补充步骤说明。</p>';
+
+      // Section 3: Process chart + TTT/CCT
+      drawProcessChart(els.procCanvas, target);
+      els.procNote.textContent = (target.process && target.process.note) || '';
+      renderTransform();
+
+      // Section 4: Representative case
+      const ex = target.example || {};
+      els.caseHead.textContent = [ex.steel, ex.context].filter(Boolean).join(' · ');
+      const rows = [
+        ['组织形貌', ex.observation || s.morphology],
+        ['性能评价', ex.performance],
+        ['使用场景', s.application]
+      ].filter(function (r) { return r[1]; });
+      els.caseSummary.innerHTML = rows.map(function (r) {
+        return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+      }).join('');
+
+      const srcHtml = renderSourceHtml(ex.source || s.source);
+      els.caseSource.innerHTML = srcHtml;
+      els.caseSource.hidden = !srcHtml;
+
+      const moreRows = [
+        ['相对硬度', s.hardness],
+        ['相对韧性', s.toughness],
+        ['比较原因', ex.reason || s.reason],
+        ['形成条件', s.formation]
+      ].filter(function (r) { return r[1]; });
+      els.caseMoreBody.innerHTML = moreRows.length
+        ? '<dl class="hs-kv">' + moreRows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>'
+        : '<p class="hs-note">暂无更多评价说明。</p>';
+    }
+
+    function selectTarget(id) {
+      const next = targets.find(function (t) { return t.id === id; });
+      if (!next) return false;
+      activeId = next.id;
+      activeMode = (next.transform && next.transform.mode === 'cct') ? 'cct' : 'ttt';
+      renderTarget();
+      return true;
+    }
+
+    document.getElementById('hs-selector').addEventListener('click', function (e) {
+      const btn = e.target.closest('button[data-target]');
+      if (btn) selectTarget(btn.getAttribute('data-target'));
+    });
+
+    els.tfMode.addEventListener('click', function (e) {
+      const btn = e.target.closest('button[data-mode]');
+      if (!btn) return;
+      const nextMode = btn.getAttribute('data-mode');
+      if (nextMode === activeMode) return;
+      activeMode = nextMode;
+      renderTransform();
+    });
+
+    els.tfDetails.addEventListener('toggle', function () {
+      if (els.tfDetails.open && !els.tfDetails.hidden) renderTransform();
+    });
+
+    let raf = 0;
+    window.addEventListener('resize', function () {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        drawProcessChart(els.procCanvas, currentTarget());
+        if (els.tfDetails && !els.tfDetails.hidden && els.tfDetails.open) renderTransform();
+      });
+    });
+
+    selectTarget(activeId);
+    syncDialogWithHash();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

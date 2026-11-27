@@ -1,2 +1,39 @@
-# materials-chemistry-toolbox
-材料化学工具箱 · 五门材料与化学课程的离线交互教学工具，含网页版和 Android 源码。
+# 材料化学工具箱
+
+面向材料科学与化学课程的离线教学工具。可查找课程章节、观察晶体与相图、调整实验参数，以及导入 CSV 比较测量数据与模型。包含材料科学与基础、物理化学、材料分析与测试、高分子化学和普通无机化学五门课程。
+
+## 在浏览器里使用
+
+下载并解压仓库，双击 `web/index.html`。网页可以直接离线运行。请保留整个 `web/` 文件夹，其中的页面、脚本、样式和图片通过相对路径加载。
+
+## 源码目录
+
+| 路径 | 内容 |
+| --- | --- |
+| `web/` | 网页源码，同时用作 Android 安装包的离线资源 |
+| `android/` | Android 清单、应用图标、界面资源及 Java WebView 容器 |
+| `scripts/` | 构建、签名和验证 APK 的脚本 |
+| `tests/browser.cjs` | 桌面与窄屏布局、课程交互、离线访问及模拟 WebView 回归 |
+
+## 构建 Android 版
+
+当前版本为 1.15.1（versionCode 28），适用于 Android 8.0 及以上。Windows 构建环境需要 PowerShell 7.4 或更新版、Python 3、JDK 17、Android SDK Platform 35 和 Android SDK Build Tools 35。将 JDK 的 bin 目录加入 PATH 或设置 JAVA_HOME，并将 ANDROID_HOME 指向 SDK 目录。在仓库根目录运行：
+
+```powershell
+./scripts/build-apk.ps1 -SdkRoot $env:ANDROID_HOME
+```
+
+生成的安装包保存在 `outputs/`。首次本地构建会在 `.local-signing/` 生成测试用签名并在以后复用。要覆盖升级已发布的版本，请通过 `-SigningDirectory` 指定原签名目录，其中需包含 `toolbox-signing.p12` 和 `toolbox-signing-password.txt`。密钥和密码应保存在本地。
+
+## 运行浏览器回归
+
+安装 Node.js 22 或更新版及 Chrome 后，从仓库根目录运行以下命令。Chrome 安装在自定义位置时，用环境变量 `CHROME_PATH` 指定可执行文件。测试截图和浏览器配置写入 `work/`。
+
+```powershell
+node tests/browser.cjs
+node tests/browser.cjs --apk-assets
+```
+
+## 作者与素材
+
+项目作者为 ChatGPT（OpenAI，Codex）和 Gemini（Google）。完整署名见 [AUTHORS.md](AUTHORS.md)。第三方断口显微照片的作者、来源及许可见 [素材说明](THIRD_PARTY.md)。

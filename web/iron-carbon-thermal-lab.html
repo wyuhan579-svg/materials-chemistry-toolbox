@@ -1,0 +1,3361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f6">
+  <title>铁碳相图与冷却组织 — 材料化学工具箱</title>
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #f4f2ed;
+  --card: #fffefa;
+  --surface: #f7f8f4;
+  --ink: #172c2d;
+  --muted: #516562;
+  --subtle: #6b7d79;
+  --line: #d9dfd7;
+  --line-soft: #e6ebe4;
+  --mint: #e8f0ea;
+  --mint-deep: #d6e6dc;
+  --green: #176358;
+  --deep: #153934;
+  --amber: #a8521b;
+  --amber-bg: #faf0e6;
+  --amber-line: #e4c5ab;
+  --focus: #0a7b6c;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-serif: Georgia, "Noto Serif SC", "Songti SC", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--paper);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+[id] {
+  scroll-margin-top: 20px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: var(--deep);
+  color: #fffefa;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+.layout, .top-inner {
+  width: min(1184px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* Header */
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: rgba(244, 242, 237, 0.92);
+}
+
+.top-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 58px;
+}
+
+.top-inner nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.brand-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--deep);
+  color: #fffefa;
+  font: 700 15px/1 var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+.top-inner nav a {
+  padding-block: 10px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.top-inner nav a:hover {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.top-inner nav a[aria-current="page"] {
+  color: var(--deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* Intro */
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-block: 26px 18px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--green);
+  font: 700 15px/1.2 var(--font-serif);
+  letter-spacing: 0.04em;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(26px, 3.8vw, 40px);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+
+h2 {
+  font-size: 19px;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.subtitle,
+.section-heading p {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+.conditions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--green);
+  padding: 5px 10px;
+  background: var(--mint);
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.conditions span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #238373;
+  flex: none;
+}
+
+/* Card base */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+/* Composition controls */
+.controls {
+  padding: 15px 18px;
+  margin-bottom: 14px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: 22px;
+}
+
+.composition {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: max-content minmax(0, 1fr) 80px;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.composition label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.unit {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.composition output {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#carbon {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  min-width: 0;
+  width: 100%;
+  padding: 6px 8px;
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#carbon:focus {
+  background: var(--card);
+  border-color: var(--green);
+}
+
+#carbon-range {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  accent-color: var(--green);
+  width: 100%;
+  height: 22px;
+  cursor: pointer;
+}
+
+.range-ends {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--subtle);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.presets {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.presets button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 44px;
+  padding: 6px 4px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.presets button small {
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.presets button[aria-pressed="true"] {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: #fffefa;
+}
+
+.presets button[aria-pressed="true"] small {
+  color: #cbe0d8;
+}
+
+.presets button:hover:not([aria-pressed="true"]) {
+  background: var(--mint);
+  border-color: #aac3b8;
+}
+
+/* Charts grid */
+.charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.92fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.chart-card {
+  min-width: 0;
+  padding: 15px 16px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 3px;
+}
+
+.chart-head h2 {
+  margin-bottom: 0;
+  font-size: 17px;
+}
+
+.chart-badge {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chart-hint {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: 316px;
+  border-radius: 6px;
+  touch-action: pan-y;
+}
+
+#phase-chart {
+  cursor: crosshair;
+}
+
+/* Evolution / Microstructure stages */
+.evolution {
+  margin-top: 26px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.foot-label {
+  white-space: nowrap;
+  color: var(--subtle);
+  font-size: 11.5px;
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+  gap: 10px;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 6px;
+  min-width: 0;
+  padding: 9px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.stage[aria-pressed="true"] {
+  border-color: var(--green);
+  border-width: 1.5px;
+  box-shadow: inset 0 0 0 1px var(--green), 0 0 0 2px rgba(23, 99, 88, 0.14);
+  background: var(--mint, #e8f0ea);
+}
+
+.stage:hover:not([aria-pressed="true"]) {
+  border-color: #7ea69a;
+}
+
+.stage-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-index {
+  color: var(--subtle);
+  font-weight: 700;
+}
+
+.stage-temp-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.stage-temp {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface, #f7f8f4);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.stage[aria-pressed="true"] .stage-temp {
+  background: var(--amber-bg);
+  border-color: var(--amber-line, #e5c7ad);
+  color: var(--amber);
+}
+
+.stage-hold-tag {
+  font-size: 10px;
+  line-height: 1.25;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--amber-line, #e5c7ad);
+  background: var(--amber-bg);
+  color: var(--amber);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stage-canvas {
+  width: min(100%, 108px);
+  aspect-ratio: 1 / 1;
+  height: auto;
+  margin-inline: auto;
+  display: block;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.stage-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.stage-desc {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.48;
+}
+
+.stage-tags {
+  font-size: 11px;
+  color: var(--subtle);
+  line-height: 1.35;
+  margin-top: auto;
+}
+
+/* Selected stage detail panel */
+.stage-detail {
+  margin: 12px 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.stage-detail-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.stage-detail-canvas {
+  width: 152px;
+  height: 152px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  display: block;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.stage-detail-caption {
+  font-size: 11px;
+  color: var(--subtle);
+  text-align: center;
+}
+
+.stage-detail-body {
+  min-width: 0;
+}
+
+.stage-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.stage-detail-head h3 {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--deep);
+}
+
+.stage-detail-temp {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber);
+  background: var(--amber-bg);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-detail-hold {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--green);
+  background: var(--mint);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.stage-detail-desc {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.stage-transition {
+  margin: 0 0 10px;
+  padding: 8px 11px;
+  background: var(--surface);
+  border-left: 3px solid var(--green);
+  border-radius: 0 7px 7px 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.stage-transition-label {
+  display: inline-block;
+  margin-right: 6px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+/* Lever-rule / mass-balance tables */
+.balance-block {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+}
+
+.balance-title {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--deep);
+}
+
+.balance-note {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.balance-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.balance-table tr {
+  border-top: 1px solid var(--line-soft);
+}
+
+.balance-table tr:first-child {
+  border-top: none;
+}
+
+.balance-table th,
+.balance-table td {
+  padding: 5px 6px;
+  vertical-align: baseline;
+  text-align: left;
+}
+
+.balance-table th {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  padding-left: 0;
+  width: 1%;
+}
+
+.balance-expr {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+.balance-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--deep);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+  padding-right: 0;
+  width: 1%;
+}
+
+.room-balances {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.room-balances .balance-block {
+  margin-top: 0;
+}
+
+.constituent-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.constituent-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid rgba(23, 44, 45, 0.28);
+  flex: none;
+  display: inline-block;
+}
+
+/* Room temperature mass fractions */
+.room-result {
+  padding: 14px 18px;
+}
+
+.room-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.room-head h3 {
+  margin: 0;
+  font-size: 14.5px;
+}
+
+.room-alloy {
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.fraction-bar {
+  display: flex;
+  height: 12px;
+  overflow: hidden;
+  background: var(--mint);
+  border-radius: 6px;
+  border: 1px solid rgba(23, 44, 45, 0.12);
+}
+
+.fraction-seg {
+  height: 100%;
+  min-width: 3px;
+  border-right: 1px solid rgba(255, 254, 250, 0.75);
+}
+
+.fraction-seg:last-child {
+  border-right: none;
+}
+
+.fraction-legend {
+  display: flex;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 12.5px;
+}
+
+.fraction-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.fraction-pct {
+  color: var(--muted);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.room-note {
+  color: var(--subtle);
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.method {
+  margin: 12px 0 28px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sources {
+  border-top: 1px solid var(--line);
+  padding-block: 16px 22px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.sources .layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+}
+
+.sources a {
+  text-underline-offset: 3px;
+}
+
+.sources a:hover {
+  color: var(--green);
+}
+
+.empty-error {
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--amber-bg);
+  color: var(--amber);
+  font-size: 13px;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 960px) {
+  .controls {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .charts {
+    grid-template-columns: 1fr;
+  }
+
+  .chart {
+    height: 290px;
+  }
+}
+
+@media (max-width: 660px) {
+  .layout, .top-inner {
+    width: calc(100% - 24px);
+  }
+
+  .top-inner {
+    min-height: 52px;
+    gap: 12px;
+  }
+
+  .top-inner nav {
+    gap: 14px;
+  }
+
+  .brand {
+    font-size: 13.5px;
+    gap: 7px;
+  }
+
+  .brand-icon {
+    width: 26px;
+    height: 26px;
+    font-size: 13.5px;
+  }
+
+  .top-inner nav a {
+    font-size: 12px;
+  }
+
+  .intro {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-block: 20px 14px;
+    gap: 8px;
+  }
+
+  .controls,
+  .chart-card,
+  .room-result {
+    padding-inline: 12px;
+  }
+
+  .range-ends span:nth-child(2),
+  .range-ends span:nth-child(3),
+  .range-ends span:nth-child(4) {
+    display: none;
+  }
+
+  .presets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .chart {
+    height: 256px;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .foot-label {
+    white-space: normal;
+  }
+
+  .stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .stage {
+    padding: 7px;
+  }
+
+  .stage-canvas {
+    width: min(100%, 92px);
+  }
+
+  .stage-detail {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .stage-detail-canvas {
+    width: 136px;
+    height: 136px;
+  }
+
+  .balance-table,
+  .balance-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .balance-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 8px;
+    padding: 6px 0;
+  }
+
+  .balance-table th,
+  .balance-table td {
+    padding: 0;
+    width: auto;
+  }
+
+  .balance-table th {
+    grid-column: 1;
+    grid-row: 1;
+    white-space: normal;
+  }
+
+  .balance-val {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .balance-expr {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+  <link rel="stylesheet" href="shared-theme.css">
+  <script src="iron-carbon-equilibrium.js"></script>
+  <script>if(window.self!==window.top||/[?&]embed=1(?:&|$)/.test(location.search))document.documentElement.classList.add('is-embed');</script>
+</head>
+<body>
+  <a class="skip-link" href="#cooling">跳至主要内容</a>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="iron-carbon-thermal-lab.html" aria-label="铁碳相图与冷却组织首页">
+        <span class="brand-icon" aria-hidden="true">Fe</span>
+        <span>材料化学工具箱</span>
+      </a>
+      <nav aria-label="页面导航">
+        <a href="iron-carbon-thermal-lab.html" aria-current="page">铁碳相图</a>
+        <a href="steel-heat-treatment.html">钢的热处理</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="layout">
+    <section id="cooling" aria-labelledby="page-title">
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Fe–Fe₃C</p>
+          <h1 id="page-title">铁碳相图与冷却组织</h1>
+          <p class="subtitle">调节碳含量，在相图与冷却曲线上定位相变温度，观察近似平衡冷却下的组织形貌演变。</p>
+        </div>
+        <div class="conditions"><span aria-hidden="true"></span> 亚稳体系 · 近似平衡冷却</div>
+      </div>
+
+      <section class="controls card" aria-label="合金成分选择">
+        <div class="composition">
+          <label for="carbon">碳含量 <span class="unit">wt% C</span></label>
+          <output id="alloy-type" for="carbon carbon-range" aria-live="polite"></output>
+          <input id="carbon" type="number" inputmode="decimal" min="0" max="6.69" step="any" value="0.45" aria-label="碳含量数值，单位质量百分比">
+          <input id="carbon-range" aria-label="碳含量滑条，单位质量百分比" type="range" min="0" max="6.69" step="0.01" value="0.45">
+          <div class="range-ends" aria-hidden="true">
+            <span>0 · 纯铁 Fe</span>
+            <span>0.77 · 共析点</span>
+            <span>2.11 · 钢/铁界</span>
+            <span>4.30 · 共晶点</span>
+            <span>6.69 · Fe₃C</span>
+          </div>
+        </div>
+        <div class="presets" role="group" aria-label="典型合金成分">
+          <button type="button" data-carbon="0.45" title="亚共析钢（0.45 wt% C）"><span>0.45%</span><small>亚共析钢</small></button>
+          <button type="button" data-carbon="0.77" title="共析钢（0.77 wt% C）"><span>0.77%</span><small>共析钢</small></button>
+          <button type="button" data-carbon="1.20" title="过共析钢（1.20 wt% C）"><span>1.20%</span><small>过共析钢</small></button>
+          <button type="button" data-carbon="3.00" title="亚共晶白口铸铁（3.00 wt% C）"><span>3.00%</span><small>亚共晶铁</small></button>
+          <button type="button" data-carbon="4.30" title="共晶白口铸铁（4.30 wt% C）"><span>4.30%</span><small>共晶铁</small></button>
+          <button type="button" data-carbon="5.00" title="过共晶白口铸铁（5.00 wt% C）"><span>5.00%</span><small>过共晶铁</small></button>
+        </div>
+      </section>
+
+      <div class="charts">
+        <section class="card chart-card" aria-labelledby="phase-title">
+          <div class="chart-head">
+            <h2 id="phase-title">铁碳相图</h2>
+            <span id="phase-readout" class="chart-badge"></span>
+            <a href="index.html#diffusion" target="_top">看渗碳剖面 ↗</a>
+          </div>
+          <p class="chart-hint">点击或拖动图中任意位置切换成分；方向键可微调碳含量与阶段。</p>
+          <div class="canvas-wrap">
+            <canvas id="phase-chart" class="chart" tabindex="0" role="img" aria-label="铁碳相图及当前成分的垂直冷却路径"></canvas>
+          </div>
+          <p id="phase-tie-readout" class="chart-hint tie-readout" aria-live="polite" hidden></p>
+        </section>
+
+        <section class="card chart-card" aria-labelledby="curve-title">
+          <div class="chart-head">
+            <h2 id="curve-title">冷却曲线</h2>
+            <span id="curve-readout" class="chart-badge"></span>
+          </div>
+          <p class="chart-hint">点击曲线节点切换组织阶段；水平段表示恒温相变，横轴为示意时间。</p>
+          <div class="canvas-wrap">
+            <canvas id="cooling-chart" class="chart" tabindex="0" role="img" aria-label="当前成分的温度随示意时间变化冷却曲线"></canvas>
+          </div>
+        </section>
+      </div>
+
+      <section class="evolution" aria-labelledby="structure-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="structure-title">冷却组织演变</h2>
+            <p>选中任一阶段卡片，在相图与冷却曲线上同步定位相变温度。</p>
+          </div>
+          <span class="foot-label">形貌示意图 · 图形面积不表示实际质量分数</span>
+        </div>
+
+        <div id="stages" class="stages" role="group" aria-label="冷却组织阶段选择"></div>
+        <div id="stage-detail" class="stage-detail" aria-live="polite"></div>
+        <div id="room-result" class="card room-result" aria-live="polite"></div>
+        <p class="method">相界采用教材常见特征点的分段近似，质量分数按近似平衡态杠杆定律计算。</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="sources">
+    <div class="layout">
+      <span>资料参考</span>
+      <a href="https://wpfiles.mines.edu/wp-content/uploads/aspprc/ResearchMaterials/Publications/566-Speer.pdf" target="_blank" rel="noopener noreferrer">《Austenitizing in Steels》</a>
+      <a href="https://www.phase-trans.msm.cam.ac.uk/2002/MP10-6.pdf" target="_blank" rel="noopener noreferrer">剑桥大学《Ferrous Alloys》</a>
+      <a href="https://onlinecourses-archive.nptel.ac.in/noc18_mm07/preview" target="_blank" rel="noopener noreferrer">NPTEL 热处理课程</a>
+    </div>
+  </footer>
+  <script>
+(() => {
+  'use strict';
+
+  const maxCarbon = 6.69;
+  const maxTemperature = 1620;
+  const roomTemperature = 25;
+  const {eutectoid, gammaMax, alphaAtA1, eutecticT, eutectoidT, a3, acm, alphaGamma, carbonAt} = feCarbonEquilibrium;
+  const eutectic = 4.30;
+  const alphaAtRoom = 0.0008;
+  const deltaAtPeritectic = 0.09;
+  const gammaAtPeritectic = 0.17;
+  const liquidAtPeritectic = 0.53;
+  const peritecticT = 1493;
+  const cementiteLiquidus = 1252;
+
+  const liquidus = [[0, 1538], [liquidAtPeritectic, peritecticT], [eutectic, eutecticT], [maxCarbon, cementiteLiquidus]];
+  const solidusDelta = [[0, 1538], [deltaAtPeritectic, peritecticT]];
+  const solidusGamma = [[gammaAtPeritectic, peritecticT], [gammaMax, eutecticT]];
+  const deltaGammaStart = [[0, 1394], [deltaAtPeritectic, peritecticT]];
+  const deltaGammaFinish = [[0, 1394], [gammaAtPeritectic, peritecticT]];
+  const boundaries = [
+    ...[liquidus, solidusDelta, solidusGamma, deltaGammaStart, deltaGammaFinish, a3, acm, alphaGamma,
+      [[alphaAtRoom, roomTemperature], [alphaAtA1, eutectoidT]]].map(points => ({ kind: 'boundary', points })),
+    ...[
+      [[deltaAtPeritectic, peritecticT], [liquidAtPeritectic, peritecticT]],
+      [[gammaMax, eutecticT], [maxCarbon, eutecticT]],
+      [[alphaAtA1, eutectoidT], [maxCarbon, eutectoidT]],
+    ].map(points => ({ kind: 'invariant', points })),
+  ];
+  const regions = [
+    { label: 'L', carbon: 3.7, temperature: 1510 },
+    { label: 'L + γ', carbon: 2.42, temperature: 1251 },
+    { label: 'L + Fe₃C', carbon: 5.95, temperature: 1175 },
+    { label: 'γ', carbon: 0.65, temperature: 1050 },
+    { label: 'α + γ', carbon: 0.23, temperature: 810 },
+    { label: 'γ + Fe₃C', carbon: 3.62, temperature: 962 },
+    { label: 'α + Fe₃C', carbon: 3.8, temperature: 450 },
+  ];
+
+  const constituents = {
+    liquid: { label: '液相', color: '#cbe6df' },
+    delta: { label: 'δ 铁素体', color: '#c9a978' },
+    austenite: { label: '奥氏体 γ', color: '#a9c4c7' },
+    dendrite: { label: '初生奥氏体 γ', color: '#689f9b' },
+    ferrite: { label: '铁素体 α', color: '#e6d9b6' },
+    pearlite: { label: '珠光体', color: '#49466b' },
+    cementite: { label: '一次渗碳体', color: '#b16540' },
+    boundaryCarbide: { label: '二次渗碳体', color: '#ad643c' },
+    ledeburite: { label: '莱氏体', color: '#a888a1' },
+    transformedLedeburite: { label: '变态莱氏体', color: '#83617e' },
+    martensite: { label: '马氏体', color: '#426887' },
+    temperedMartensite: { label: '回火组织', color: '#486e71' },
+    spheroidite: { label: '球化组织', color: '#b29361' },
+  };
+
+  function toCarbon(value) {
+    const numeric = Number(value);
+    const usable = Number.isFinite(numeric) ? numeric : 0.45;
+    return Math.round(Math.max(0, Math.min(maxCarbon, usable)) * 10000) / 10000;
+  }
+
+  function temperatureAt(line, carbon) {
+    const endIndex = line.findIndex(([x]) => x >= carbon);
+    if (endIndex === 0) return line[0][1];
+    if (endIndex === -1) return line[line.length - 1][1];
+    const [x0, y0] = line[endIndex - 1];
+    const [x1, y1] = line[endIndex];
+    return y0 + (y1 - y0) * (carbon - x0) / (x1 - x0);
+  }
+
+  const carbonText = value => Number(value.toFixed(4)).toString();
+  const tempText = value => `${Number(value.toFixed(1))} ℃`;
+
+  function fractionRow(label, expression, share) {
+    return { label, expression, share };
+  }
+
+  function singlePhase(label, note) {
+    return { note, rows: [fractionRow(label, '1 × 100%', 1)] };
+  }
+
+  function lever(carbon, left, right, leftPhase, rightPhase, context) {
+    const width = right - left;
+    const leftShare = Math.max(0, Math.min(1, (right - carbon) / width));
+    const [c, l, r] = [carbon, left, right].map(carbonText);
+    return {
+      note: `${context}。C₀ = ${c} wt% C，系线两端 C_L = ${l}、C_R = ${r} wt% C。各相用对侧线段除以系线全长。`,
+      tieLine: [left, right],
+      rows: [
+        fractionRow(leftPhase, `(${r} − ${c}) / (${r} − ${l}) × 100%`, leftShare),
+        fractionRow(rightPhase, `(${c} − ${l}) / (${r} − ${l}) × 100%`, 1 - leftShare),
+      ],
+    };
+  }
+
+  function alloyName(carbon) {
+    if (carbon === 0) return '纯铁';
+    if (carbon <= alphaAtA1) return '低碳端合金';
+    if (carbon < eutectoid) return '亚共析钢';
+    if (carbon === eutectoid) return '共析钢';
+    if (carbon <= gammaMax) return '过共析钢';
+    if (carbon < eutectic) return '亚共晶白口铸铁';
+    if (carbon === eutectic) return '共晶白口铸铁';
+    if (carbon < maxCarbon) return '过共晶白口铸铁';
+    return '渗碳体端点';
+  }
+
+  function structure(...components) {
+    return components.filter(([, share]) => share > 0).map(([id, share, name]) => ({
+      id, share, label: name || constituents[id].label,
+    }));
+  }
+
+  function ledeburiteShare(carbon) {
+    return carbon <= eutectic
+      ? (carbon - gammaMax) / (eutectic - gammaMax)
+      : (maxCarbon - carbon) / (maxCarbon - eutectic);
+  }
+
+  function roomStructure(carbon) {
+    if (carbon === maxCarbon) return structure(['cementite', 1, '渗碳体']);
+    if (carbon <= alphaAtA1) {
+      const carbide = Math.max(0, (carbon - alphaAtRoom) / (maxCarbon - alphaAtRoom));
+      return structure(['ferrite', 1 - carbide], ['boundaryCarbide', carbide, '三次渗碳体']);
+    }
+    if (carbon <= eutectoid) {
+      const pearlite = (carbon - alphaAtA1) / (eutectoid - alphaAtA1);
+      return structure(['ferrite', 1 - pearlite, '先共析铁素体'], ['pearlite', pearlite]);
+    }
+    if (carbon <= gammaMax) {
+      const carbide = (carbon - eutectoid) / (maxCarbon - eutectoid);
+      return structure(['pearlite', 1 - carbide], ['boundaryCarbide', carbide]);
+    }
+    const ledeburite = ledeburiteShare(carbon);
+    if (carbon < eutectic) {
+      const carbideInPrimary = (gammaMax - eutectoid) / (maxCarbon - eutectoid);
+      return structure(['pearlite', (1 - ledeburite) * (1 - carbideInPrimary)],
+        ['boundaryCarbide', (1 - ledeburite) * carbideInPrimary], ['transformedLedeburite', ledeburite]);
+    }
+    return structure(['transformedLedeburite', ledeburite], ['cementite', 1 - ledeburite]);
+  }
+
+  function roomBalances(carbon, room) {
+    const phases = carbon <= alphaAtRoom
+      ? singlePhase('α 铁素体', '碳含量落在室温铁素体单相范围')
+      : carbon === maxCarbon
+        ? singlePhase('Fe₃C 渗碳体', '处于渗碳体成分端点')
+        : lever(carbon, alphaAtRoom, maxCarbon, 'α 铁素体', 'Fe₃C 渗碳体', '25 ℃：α + Fe₃C 的总相质量分数');
+
+    if (carbon <= alphaAtA1 || carbon === maxCarbon) {
+      return { phases, structures: {
+        note: '低碳端按 25 ℃ 系线估算铁素体和析出渗碳体。Fe₃C 端点为单一渗碳体。',
+        rows: phases.rows.map(row => carbon > alphaAtRoom && carbon <= alphaAtA1 && row.label.includes('Fe₃C')
+          ? { ...row, label: '三次渗碳体' } : row),
+      } };
+    }
+    if (carbon <= eutectoid) return { phases, structures: lever(carbon, alphaAtA1, eutectoid,
+      '先共析铁素体', '珠光体', '珠光体沿用共析反应前剩余奥氏体的质量分数，忽略后续微量析出') };
+    if (carbon <= gammaMax) return { phases, structures: lever(carbon, eutectoid, maxCarbon,
+      '珠光体', '二次渗碳体', '按共析反应前 γ + Fe₃C 的系线计算，剩余 γ 在共析后计为珠光体') };
+    if (carbon >= eutectic) return { phases, structures: lever(carbon, eutectic, maxCarbon,
+      '变态莱氏体', '一次渗碳体', '取共晶反应前 L + Fe₃C 的系线，剩余液相形成莱氏体并在继续冷却后成为变态莱氏体') };
+
+    const c = carbonText(carbon);
+    const primary = `(${eutectic} − ${c}) / (${eutectic} − ${gammaMax})`;
+    const expressions = {
+      pearlite: `[${primary}] × [(6.69 − 2.11) / (6.69 − 0.77)] × 100%`,
+      boundaryCarbide: `[${primary}] × [(2.11 − 0.77) / (6.69 − 0.77)] × 100%`,
+      transformedLedeburite: `(${c} − 2.11) / (4.3 − 2.11) × 100%`,
+    };
+    return { phases, structures: {
+      note: '先在 1148 ℃ 共晶前求初生奥氏体与剩余液相比例，再按 727 ℃ 共析前系线把初生奥氏体拆成珠光体和二次渗碳体。共晶部分作为变态莱氏体整体统计。',
+      rows: room.map(part => fractionRow(part.label, expressions[part.id], part.share)),
+    } };
+  }
+
+  function getCooling(value) {
+    const carbon = toCarbon(value);
+    const room = roomStructure(carbon);
+    const roomBalance = roomBalances(carbon, room);
+    const stages = [];
+    function add(temperature, title, description, microstructure, hold = false, balance) {
+      const previous = stages[stages.length - 1];
+      const transition = previous
+        ? `从 ${tempText(previous.temperature)} 冷却至 ${tempText(temperature)}。${hold ? '在该温度完成恒温相变后读取比例。' : '该节点对应温度连续变化时的组织截面。'}`
+        : `从 ${tempText(temperature)} 的均匀液相开始冷却。`;
+      stages.push({ temperature, title, description, transition, hold, structure: microstructure,
+        balance: balance || singlePhase(microstructure[0].label, '该节点按单相或相变完成状态读取') });
+    }
+
+    add(maxTemperature, '均匀液相', '起始温度取液相线以上，合金处于液态。', structure(['liquid', 1]));
+    addSolidificationStages(add, carbon);
+    addSolidStateStages(add, carbon, room);
+    add(roomTemperature, '室温组织', `近似平衡冷却后的组织为${room.map(part => part.label).join('、')}。`, room, false, roomBalance.phases);
+    return { carbon, alloy: alloyName(carbon), stages, room, roomBalance };
+  }
+
+  function addSolidificationStages(add, carbon) {
+    if (carbon === 0) {
+      add(1538, '纯铁凝固', '液态铁在熔点凝固为 δ 铁素体。', structure(['delta', 1]), true);
+      add(1394, 'δ → γ', '高温 δ 铁素体转变为奥氏体。', structure(['austenite', 1]), true);
+      return;
+    }
+    if (carbon === maxCarbon) {
+      add(cementiteLiquidus, '渗碳体端点', '示意相图的 Fe₃C 端点。端点附近的液相线按教材特征点近似。', structure(['cementite', 1, '渗碳体']));
+      return;
+    }
+
+    if (carbon !== eutectic) {
+      const primary = carbon < liquidAtPeritectic ? 'delta' : carbon < eutectic ? 'dendrite' : 'cementite';
+      const temperature = temperatureAt(liquidus, carbon);
+      const solidEnd = primary === 'delta' ? carbonAt(solidusDelta, temperature)
+        : primary === 'dendrite' ? carbonAt(solidusGamma, temperature) : maxCarbon;
+      const label = constituents[primary].label;
+      const balance = solidEnd < carbon
+        ? lever(carbon, solidEnd, carbon, label, '液相 L', '液相线起点的极限，初晶份额为 0；继续冷却后增加')
+        : lever(carbon, carbon, solidEnd, '液相 L', label, '液相线起点的极限，初晶份额为 0；继续冷却后增加');
+      add(temperature, '越过液相线', `开始从液相中析出${label}。截面图放大绘出最早形成的初晶形貌。`,
+        structure(['liquid', 0.78], [primary, 0.22]), false, balance);
+    }
+
+    if (carbon <= deltaAtPeritectic) {
+      const detail = carbon === deltaAtPeritectic ? '剩余液相消失，继续冷却时 γ 开始形成。' : '剩余液相消失。';
+      add(temperatureAt(solidusDelta, carbon), 'δ 凝固完成', detail, structure(['delta', 1]));
+      if (carbon < deltaAtPeritectic) {
+        const temperature = temperatureAt(deltaGammaStart, carbon);
+        add(temperature, 'γ 开始形成', '越过相界时，奥氏体优先出现在 δ 晶界并逐渐消耗 δ。',
+          structure(['delta', 0.7], ['austenite', 0.3]), false,
+          lever(carbon, carbon, carbonAt(deltaGammaFinish, temperature), 'δ 铁素体', 'γ 奥氏体', '两相区起点，γ 的极限质量分数为 0'));
+      }
+    } else if (carbon < liquidAtPeritectic) {
+      const phaseBefore = carbon < gammaAtPeritectic ? 'delta' : 'liquid';
+      const after = carbon === gammaAtPeritectic ? structure(['austenite', 1]) : structure(['austenite', 0.7], [phaseBefore, 0.3]);
+      const balance = carbon < gammaAtPeritectic
+        ? lever(carbon, deltaAtPeritectic, gammaAtPeritectic, 'δ 铁素体', 'γ 奥氏体', '包晶平台末端，液相耗尽')
+        : carbon === gammaAtPeritectic
+          ? singlePhase('γ 奥氏体', '包晶平台末端，L 与 δ 同时耗尽，全部转变为 γ 奥氏体')
+          : lever(carbon, gammaAtPeritectic, liquidAtPeritectic, 'γ 奥氏体', '液相 L', '包晶平台末端，δ 耗尽');
+      add(peritecticT, '包晶转变', 'L + δ → γ。生成的奥氏体长在液相与 δ 的界面上，反应持续到其中一方耗尽。', after, true, balance);
+    }
+
+    if (carbon < gammaAtPeritectic) {
+      add(temperatureAt(deltaGammaFinish, carbon), 'γ 转变完成', '残余 δ 铁素体转变完毕，进入单相奥氏体区。', structure(['austenite', 1]));
+    } else if (carbon > gammaAtPeritectic && carbon <= gammaMax) {
+      add(temperatureAt(solidusGamma, carbon), 'γ 凝固完成', '剩余液相消失，进入奥氏体区。', structure(['austenite', 1]));
+    } else if (carbon > gammaMax) {
+      const ledeburite = ledeburiteShare(carbon);
+      add(eutecticT, '共晶转变', 'L → γ + Fe₃C。剩余液相完全转成莱氏体。先前生成的初晶则保留在共晶团之间。',
+        structure(['ledeburite', ledeburite], [carbon <= eutectic ? 'dendrite' : 'cementite', 1 - ledeburite]), true,
+        lever(carbon, gammaMax, maxCarbon, 'γ 奥氏体', 'Fe₃C 渗碳体', '共晶平台末端，液相耗尽，包含初晶及共晶中的同名相'));
+    }
+  }
+
+  function addSolidStateStages(add, carbon, room) {
+    if (carbon === 0) {
+      add(912, 'γ → α', '奥氏体转变为 α 铁素体。', structure(['ferrite', 1]), true);
+      return;
+    }
+    if (carbon === maxCarbon) return;
+    if (carbon < eutectoid) {
+      const temperature = temperatureAt(a3, carbon);
+      add(temperature, '铁素体开始析出', '越过 A₃ 线后，铁素体优先在原奥氏体晶界形成，剩余奥氏体逐渐富碳。',
+        structure(['austenite', 0.74], ['ferrite', 0.26]), false,
+        lever(carbon, carbonAt(alphaGamma, temperature), carbon, 'α 铁素体', 'γ 奥氏体', 'A₃ 相界起点，α 的极限质量分数为 0'));
+    }
+    if (carbon <= alphaAtA1) {
+      add(temperatureAt(alphaGamma, carbon), '奥氏体转变结束', '在达到共析温度前，奥氏体已基本转变为铁素体。', structure(['ferrite', 1]));
+      if (carbon > alphaAtRoom) {
+        const solvus = temperatureAt([[alphaAtRoom, roomTemperature], [alphaAtA1, eutectoidT]], carbon);
+        add(solvus, '三次渗碳体开始析出', '铁素体中的碳溶解度进一步下降，过剩的碳形成少量三次渗碳体。', room, false,
+          lever(carbon, carbon, maxCarbon, 'α 铁素体', 'Fe₃C 渗碳体', '铁素体达到饱和的起点，析出量从 0 开始'));
+      }
+      return;
+    }
+    if (carbon > eutectoid && carbon <= gammaMax) {
+      const acmNote = carbon === gammaMax
+        ? '处于 A_cm 相界端点（2.11 wt% C），奥氏体达到最大溶碳极限，冷却时开始析出二次渗碳体。'
+        : '越过 A_cm 线后，奥氏体中析出先共析渗碳体。';
+      add(temperatureAt(acm, carbon), '二次渗碳体开始析出', acmNote,
+        structure(['austenite', 0.86], ['boundaryCarbide', 0.14]), false,
+        lever(carbon, carbon, maxCarbon, 'γ 奥氏体', 'Fe₃C 渗碳体', 'A_cm 相界起点，二次渗碳体的极限质量分数为 0'));
+    }
+    const last = carbon > gammaMax
+      ? '剩余奥氏体共析转变为珠光体，莱氏体演变为变态莱氏体。'
+      : '剩余奥氏体共析转变为铁素体与渗碳体相间的层片组织，即珠光体。';
+    add(eutectoidT, '共析转变', last, room, true,
+      lever(carbon, alphaAtA1, maxCarbon, 'α 铁素体', 'Fe₃C 渗碳体', '共析平台末端，剩余奥氏体耗尽；珠光体是两相组成的组织组元'));
+  }
+
+  const model = { maxCarbon, maxTemperature, boundaries, regions, constituents, getCooling };
+  if (typeof module !== 'undefined' && module.exports) module.exports = model;
+  if (typeof window !== 'undefined') window.ThermalModel = model;
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  const DEFAULT_CONSTITUENTS = {
+    liquid: { label: '液相 L', color: '#e6b88a' },
+    delta: { label: 'δ-铁素体', color: '#dfe7dc' },
+    austenite: { label: '奥氏体 γ', color: '#c8d9cf' },
+    dendrite: { label: '初生奥氏体树枝晶', color: '#9ab9aa' },
+    ferrite: { label: '铁素体 α', color: '#ece9df' },
+    pearlite: { label: '珠光体 P', color: '#5f7a74' },
+    cementite: { label: '渗碳体 Fe₃C', color: '#f7f5ef' },
+    boundaryCarbide: { label: '晶界二次渗碳体', color: '#fbf8f0' },
+    ledeburite: { label: '高温莱氏体 Ld', color: '#b4c2ba' },
+    transformedLedeburite: { label: '变态莱氏体 Ld′', color: '#7d8e87' },
+    martensite: { label: '马氏体 M', color: '#4c6566' },
+    temperedMartensite: { label: '回火马氏体', color: '#6b807d' },
+    spheroidite: { label: '球状珠光体', color: '#9aaea7' }
+  };
+
+  const state = {
+    carbon: 0.45,
+    stageIndex: 0,
+    preferredStage: 'last', // 'last' | 'first' | number (target temperature)
+    cooling: null,
+    phasePlot: null,
+    curvePlot: null,
+    curveNodes: [],
+    hoverCarbon: null,
+    hoverStageIndex: -1,
+    draggingPhase: false
+  };
+
+  let model = null;
+  let maxCarbon = 6.69;
+  let maxTemperature = 1620;
+
+  // DOM references
+  const els = {
+    carbonInput: document.getElementById('carbon'),
+    carbonRange: document.getElementById('carbon-range'),
+    alloyType: document.getElementById('alloy-type'),
+    presetButtons: Array.from(document.querySelectorAll('.presets button[data-carbon]')),
+    phaseCanvas: document.getElementById('phase-chart'),
+    coolingCanvas: document.getElementById('cooling-chart'),
+    phaseReadout: document.getElementById('phase-readout'),
+    phaseTieReadout: document.getElementById('phase-tie-readout'),
+    curveReadout: document.getElementById('curve-readout'),
+    stagesContainer: document.getElementById('stages'),
+    stageDetail: document.getElementById('stage-detail'),
+    roomResult: document.getElementById('room-result')
+  };
+
+  // --- Utilities ---
+
+  function clamp(v, min, max) {
+    return Math.min(max, Math.max(min, v));
+  }
+
+  function roundCarbon(v) {
+    return Math.round(clamp(v, 0, maxCarbon) * 10000) / 10000;
+  }
+
+  function fmtCarbon(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return '0.45';
+    if (n > 0 && n < 0.03) {
+      const s = n.toFixed(4).replace(/0+$/, '');
+      const dec = (s.split('.')[1] || '').length;
+      return dec < 2 ? n.toFixed(2) : s;
+    }
+    return n.toFixed(2);
+  }
+
+  function fmtTemp(t) {
+    return Math.round(Number(t)) + ' °C';
+  }
+
+  function fmtPercent(share) {
+    const pct = clamp(Number(share) || 0, 0, 1) * 100;
+    return pct.toFixed(3) + '%';
+  }
+
+  function getConstituentMeta(id, fallbackLabel) {
+    const fromModel = model && model.constituents && model.constituents[id];
+    const fallback = DEFAULT_CONSTITUENTS[id];
+    return {
+      id: id,
+      label: fallbackLabel || (fromModel && fromModel.label) || (fallback && fallback.label) || id,
+      color: (fromModel && fromModel.color) || (fallback && fallback.color) || '#9bb0a7'
+    };
+  }
+
+  function hashString(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function parseHexColor(hex) {
+    if (typeof hex !== 'string') return { r: 155, g: 176, b: 167 };
+    const clean = hex.trim().replace(/^#/, '');
+    if (clean.length === 3) {
+      return {
+        r: parseInt(clean[0] + clean[0], 16) || 155,
+        g: parseInt(clean[1] + clean[1], 16) || 176,
+        b: parseInt(clean[2] + clean[2], 16) || 167
+      };
+    }
+    if (clean.length >= 6) {
+      return {
+        r: parseInt(clean.slice(0, 2), 16) || 155,
+        g: parseInt(clean.slice(2, 4), 16) || 176,
+        b: parseInt(clean.slice(4, 6), 16) || 167
+      };
+    }
+    return { r: 155, g: 176, b: 167 };
+  }
+
+  function mixHex(hexA, hexB, t) {
+    const a = parseHexColor(hexA);
+    const b = parseHexColor(hexB);
+    const r = Math.round(a.r + (b.r - a.r) * t);
+    const g = Math.round(a.g + (b.g - a.g) * t);
+    const bl = Math.round(a.b + (b.b - a.b) * t);
+    return 'rgb(' + r + ',' + g + ',' + bl + ')';
+  }
+
+  function setupCanvas(canvas) {
+    const rect = canvas.getBoundingClientRect();
+    const width = Math.max(48, Math.round(rect.width || canvas.clientWidth || 120));
+    const height = Math.max(48, Math.round(rect.height || canvas.clientHeight || 120));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const targetW = Math.round(width * dpr);
+    const targetH = Math.round(height * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, width: width, height: height };
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function fillRoundRect(ctx, x, y, w, h, r) {
+    const rad = Math.min(r, w * 0.5, h * 0.5);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // --- Geometry helpers for Voronoi grains ---
+
+  function clipPolygonHalfPlane(poly, mx, my, nx, ny) {
+    if (!poly.length) return [];
+    const out = [];
+    let prev = poly[poly.length - 1];
+    let prevDot = (prev[0] - mx) * nx + (prev[1] - my) * ny;
+    for (let i = 0; i < poly.length; i++) {
+      const curr = poly[i];
+      const currDot = (curr[0] - mx) * nx + (curr[1] - my) * ny;
+      const currIn = currDot >= 0;
+      const prevIn = prevDot >= 0;
+      if (currIn !== prevIn) {
+        const denom = prevDot - currDot;
+        const t = Math.abs(denom) < 1e-9 ? 0.5 : prevDot / denom;
+        out.push([
+          prev[0] + (curr[0] - prev[0]) * t,
+          prev[1] + (curr[1] - prev[1]) * t
+        ]);
+      }
+      if (currIn) out.push(curr);
+      prev = curr;
+      prevDot = currDot;
+    }
+    return out;
+  }
+
+  function buildVoronoiCells(width, height, cols, rows, rand) {
+    const seeds = [];
+    const cw = width / cols;
+    const ch = height / rows;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        seeds.push([
+          (c + 0.5 + (rand() - 0.5) * 0.56) * cw,
+          (r + 0.5 + (rand() - 0.5) * 0.56) * ch
+        ]);
+      }
+    }
+    const cells = [];
+    for (let i = 0; i < seeds.length; i++) {
+      let poly = [
+        [0, 0],
+        [width, 0],
+        [width, height],
+        [0, height]
+      ];
+      const ax = seeds[i][0];
+      const ay = seeds[i][1];
+      for (let j = 0; j < seeds.length; j++) {
+        if (i === j) continue;
+        const bx = seeds[j][0];
+        const by = seeds[j][1];
+        poly = clipPolygonHalfPlane(poly, (ax + bx) * 0.5, (ay + by) * 0.5, ax - bx, ay - by);
+        if (poly.length < 3) break;
+      }
+      if (poly.length >= 3) {
+        let cx = 0;
+        let cy = 0;
+        for (let k = 0; k < poly.length; k++) {
+          cx += poly[k][0];
+          cy += poly[k][1];
+        }
+        cells.push({
+          poly: poly,
+          cx: cx / poly.length,
+          cy: cy / poly.length,
+          distCenter: Math.hypot(cx / poly.length - width * 0.5, cy / poly.length - height * 0.5)
+        });
+      }
+    }
+    return cells;
+  }
+
+  function tracePoly(ctx, poly) {
+    ctx.beginPath();
+    ctx.moveTo(poly[0][0], poly[0][1]);
+    for (let i = 1; i < poly.length; i++) {
+      ctx.lineTo(poly[i][0], poly[i][1]);
+    }
+    ctx.closePath();
+  }
+
+  // --- Microstructure Schematic Renderer ---
+
+  function drawLiquidMatrix(ctx, w, h, color, rand) {
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, mixHex(color, '#fff6ea', 0.25));
+    grad.addColorStop(1, mixHex(color, '#c97e42', 0.2));
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.save();
+    ctx.strokeStyle = mixHex(color, '#8c4c1c', 0.35);
+    ctx.globalAlpha = 0.28;
+    ctx.lineWidth = 1.2;
+    for (let i = 0; i < 6; i++) {
+      const y0 = ((i + 0.5) / 6) * h;
+      const amp = 4 + rand() * 5;
+      const phase = rand() * Math.PI * 2;
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 8) {
+        const y = y0 + Math.sin((x / w) * Math.PI * 2.4 + phase) * amp;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawLedeburiteMatrix(ctx, w, h, transformed, baseColor, rand) {
+    // Bright cementite background matrix with cellular/rod-like austenite or pearlite islands
+    ctx.fillStyle = '#f2efe7';
+    ctx.fillRect(0, 0, w, h);
+
+    const islandFill = transformed ? '#526561' : mixHex(baseColor, '#4e6f66', 0.45);
+    const islandStroke = transformed ? '#283836' : '#3a554e';
+    const stepX = 15;
+    const stepY = 12;
+
+    ctx.save();
+    for (let row = -1; row <= Math.ceil(h / stepY) + 1; row++) {
+      for (let col = -1; col <= Math.ceil(w / stepX) + 1; col++) {
+        const offsetX = (row % 2) * (stepX * 0.5);
+        const cx = col * stepX + offsetX + (rand() - 0.5) * 3.5;
+        const cy = row * stepY + (rand() - 0.5) * 3.0;
+        const colonyAngle = cx < w * 0.52 ? -0.35 : 0.45;
+        const rx = 3.2 + rand() * 1.9;
+        const ry = 2.0 + rand() * 1.1;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(colonyAngle + (rand() - 0.5) * 0.25);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fillStyle = islandFill;
+        ctx.fill();
+        ctx.lineWidth = 0.65;
+        ctx.strokeStyle = islandStroke;
+        ctx.stroke();
+
+        if (transformed) {
+          // Subtle internal striations showing transformed pearlite inside eutectic spots
+          ctx.clip();
+          ctx.strokeStyle = 'rgba(244, 241, 234, 0.58)';
+          ctx.lineWidth = 0.75;
+          for (let lx = -rx - 2; lx <= rx + 2; lx += 2.2) {
+            ctx.beginPath();
+            ctx.moveTo(lx, -ry - 1);
+            ctx.lineTo(lx, ry + 1);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawLamellaeInPoly(ctx, cell, baseColor, angle, spacing) {
+    ctx.save();
+    tracePoly(ctx, cell.poly);
+    ctx.fillStyle = mixHex(baseColor, '#f4f1ea', 0.76);
+    ctx.fill();
+    ctx.clip();
+
+    const diag = 220;
+    ctx.translate(cell.cx, cell.cy);
+    ctx.rotate(angle);
+    ctx.strokeStyle = mixHex(baseColor, '#1f3636', 0.66);
+    ctx.lineWidth = Math.max(1.1, spacing * 0.44);
+    for (let y = -diag; y <= diag; y += spacing) {
+      ctx.beginPath();
+      ctx.moveTo(-diag, y);
+      ctx.lineTo(diag, y);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawGrainContent(ctx, cell, id, color, rand, opts) {
+    const poly = cell.poly;
+    if (id === 'pearlite') {
+      const spacing = opts.treatmentMode === 'normalize' ? 3.3 : opts.treatmentMode === 'anneal' ? 4.8 : 4.1;
+      drawLamellaeInPoly(ctx, cell, color, rand() * Math.PI, spacing);
+      return;
+    }
+
+    if (id === 'martensite') {
+      ctx.save();
+      tracePoly(ctx, poly);
+      ctx.fillStyle = mixHex(color, '#e9ece9', 0.68);
+      ctx.fill();
+      ctx.clip();
+
+      const angles = [rand() * Math.PI, rand() * Math.PI, rand() * Math.PI];
+      for (let n = 0; n < 16; n++) {
+        const nx = cell.cx + (rand() - 0.5) * 68;
+        const ny = cell.cy + (rand() - 0.5) * 58;
+        const len = 14 + rand() * 24;
+        const wid = 1.4 + rand() * 1.8;
+        const ang = angles[n % angles.length] + (rand() - 0.5) * 0.22;
+        ctx.save();
+        ctx.translate(nx, ny);
+        ctx.rotate(ang);
+        ctx.beginPath();
+        ctx.moveTo(-len * 0.5, 0);
+        ctx.lineTo(0, -wid);
+        ctx.lineTo(len * 0.5, 0);
+        ctx.lineTo(0, wid);
+        ctx.closePath();
+        ctx.fillStyle = n % 2 === 0 ? mixHex(color, '#1c3234', 0.52) : mixHex(color, '#5c7877', 0.25);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+      return;
+    }
+
+    if (id === 'temperedMartensite') {
+      ctx.save();
+      tracePoly(ctx, poly);
+      ctx.fillStyle = mixHex(color, '#eef0ea', 0.72);
+      ctx.fill();
+      ctx.clip();
+
+      // Softened ghost laths
+      const baseAng = rand() * Math.PI;
+      ctx.strokeStyle = mixHex(color, '#475c5a', 0.35);
+      ctx.lineWidth = 1.1;
+      for (let i = 0; i < 8; i++) {
+        const lx = cell.cx + (rand() - 0.5) * 60;
+        const ly = cell.cy + (rand() - 0.5) * 52;
+        const ang = baseAng + (i % 2 === 0 ? 0 : 1.05) + (rand() - 0.5) * 0.25;
+        ctx.beginPath();
+        ctx.moveTo(lx - Math.cos(ang) * 14, ly - Math.sin(ang) * 14);
+        ctx.lineTo(lx + Math.cos(ang) * 14, ly + Math.sin(ang) * 14);
+        ctx.stroke();
+      }
+
+      // Fine dispersed carbide precipitates
+      ctx.fillStyle = '#2d403f';
+      for (let d = 0; d < 28; d++) {
+        const dx = cell.cx + (rand() - 0.5) * 74;
+        const dy = cell.cy + (rand() - 0.5) * 62;
+        ctx.beginPath();
+        ctx.arc(dx, dy, 0.9 + rand() * 0.75, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+      return;
+    }
+
+    if (id === 'spheroidite') {
+      ctx.save();
+      tracePoly(ctx, poly);
+      ctx.fillStyle = '#efece4';
+      ctx.fill();
+      ctx.clip();
+
+      for (let d = 0; d < 18; d++) {
+        const dx = cell.cx + (rand() - 0.5) * 70;
+        const dy = cell.cy + (rand() - 0.5) * 58;
+        const r = 1.6 + rand() * 1.4;
+        ctx.beginPath();
+        ctx.arc(dx, dy, r, 0, Math.PI * 2);
+        ctx.fillStyle = '#faf8f2';
+        ctx.fill();
+        ctx.lineWidth = 0.95;
+        ctx.strokeStyle = '#334847';
+        ctx.stroke();
+      }
+      ctx.restore();
+      return;
+    }
+
+    if (id === 'austenite') {
+      ctx.save();
+      tracePoly(ctx, poly);
+      ctx.fillStyle = mixHex(color, '#eef3ee', 0.32);
+      ctx.fill();
+      ctx.clip();
+
+      // Classic FCC annealing twin band in ~60% of grains
+      if (rand() < 0.65) {
+        const ang = rand() * Math.PI;
+        const off = (rand() - 0.5) * 14;
+        const bandW = 5 + rand() * 5;
+        ctx.translate(cell.cx, cell.cy);
+        ctx.rotate(ang);
+        ctx.fillStyle = mixHex(color, '#34544c', 0.16);
+        ctx.fillRect(-80, off - bandW * 0.5, 160, bandW);
+        ctx.strokeStyle = mixHex(color, '#25423c', 0.45);
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        ctx.moveTo(-80, off - bandW * 0.5);
+        ctx.lineTo(80, off - bandW * 0.5);
+        ctx.moveTo(-80, off + bandW * 0.5);
+        ctx.lineTo(80, off + bandW * 0.5);
+        ctx.stroke();
+      }
+      ctx.restore();
+      return;
+    }
+
+    if (id === 'delta') {
+      ctx.save();
+      tracePoly(ctx, poly);
+      ctx.fillStyle = mixHex(color, '#f4f5ee', 0.25);
+      ctx.fill();
+      ctx.clip();
+      ctx.fillStyle = 'rgba(42, 70, 62, 0.14)';
+      for (let i = 0; i < 8; i++) {
+        ctx.beginPath();
+        ctx.arc(cell.cx + (rand() - 0.5) * 44, cell.cy + (rand() - 0.5) * 38, 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+      return;
+    }
+
+    // Default equiaxed grain (ferrite and fallback)
+    ctx.save();
+    tracePoly(ctx, poly);
+    ctx.fillStyle = id === 'ferrite' ? mixHex(color, '#f7f5ee', 0.42) : mixHex(color, '#f4f4ef', 0.2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawDendriteShape(ctx, cx, cy, scale, angle, fillStyle, strokeStyle, lamellar) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle);
+
+    // Draw rounded dendrite skeleton (primary trunk + secondary arms)
+    const trunkLen = 30 * scale;
+    const armPositions = [-0.58, -0.2, 0.18, 0.56];
+    const armLengths = [12, 17, 16, 11];
+    const armWidth = Math.max(4.4, 7.2 * scale);
+
+    function traceSkeleton() {
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-trunkLen, 0);
+      ctx.lineTo(trunkLen, 0);
+      for (let i = 0; i < armPositions.length; i++) {
+        const ax = armPositions[i] * trunkLen;
+        const al = armLengths[i] * scale;
+        ctx.moveTo(ax, -al);
+        ctx.lineTo(ax, al);
+      }
+    }
+
+    // Outer boundary stroke
+    traceSkeleton();
+    ctx.strokeStyle = strokeStyle;
+    ctx.lineWidth = armWidth + 2.4;
+    ctx.stroke();
+
+    // Inner dendrite fill
+    traceSkeleton();
+    ctx.strokeStyle = fillStyle;
+    ctx.lineWidth = armWidth;
+    ctx.stroke();
+
+    if (lamellar) {
+      // Suggest pearlite lamellae inside transformed dendrite arms
+      ctx.strokeStyle = 'rgba(26, 46, 45, 0.52)';
+      ctx.lineWidth = 1.05;
+      for (let x = -trunkLen + 3; x <= trunkLen - 3; x += 4.2) {
+        ctx.beginPath();
+        ctx.moveTo(x, -armWidth * 0.42);
+        ctx.lineTo(x, armWidth * 0.42);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawPrimaryCementitePlates(ctx, w, h, share, rand) {
+    const count = Math.max(2, Math.min(7, Math.round(2 + share * 6)));
+    const thickness = clamp(4.2 + share * 4.5, 4.2, 8.5);
+    ctx.save();
+    for (let i = 0; i < count; i++) {
+      const cx = (0.16 + ((i + 0.5) / count) * 0.68 + (rand() - 0.5) * 0.14) * w;
+      const cy = (0.2 + rand() * 0.6) * h;
+      const len = (0.55 + rand() * 0.55) * Math.max(w, h);
+      const ang = -0.95 + rand() * 1.9;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(ang);
+      ctx.beginPath();
+      ctx.moveTo(-len * 0.5, 0);
+      ctx.lineTo(-len * 0.42, -thickness * 0.5);
+      ctx.lineTo(len * 0.42, -thickness * 0.5);
+      ctx.lineTo(len * 0.5, 0);
+      ctx.lineTo(len * 0.42, thickness * 0.5);
+      ctx.lineTo(-len * 0.42, thickness * 0.5);
+      ctx.closePath();
+      ctx.fillStyle = '#fcfaf4';
+      ctx.fill();
+      ctx.lineWidth = 1.3;
+      ctx.strokeStyle = '#253c3b';
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawGlobulesInLiquid(ctx, w, h, id, color, share, rand) {
+    const count = Math.max(3, Math.min(11, Math.round(3 + share * 9)));
+    const baseR = clamp(8 + share * 11, 8, 17);
+    ctx.save();
+    for (let i = 0; i < count; i++) {
+      const cols = Math.ceil(Math.sqrt(count * (w / h)));
+      const rows = Math.ceil(count / cols);
+      const c = i % cols;
+      const r = Math.floor(i / cols);
+      const gx = ((c + 0.5 + (rand() - 0.5) * 0.45) / cols) * w;
+      const gy = ((r + 0.5 + (rand() - 0.5) * 0.45) / rows) * h;
+      const rad = baseR * (0.78 + rand() * 0.4);
+
+      ctx.beginPath();
+      const sides = 7;
+      for (let s = 0; s < sides; s++) {
+        const a = (s / sides) * Math.PI * 2 + rand() * 0.15;
+        const rr = rad * (0.85 + rand() * 0.25);
+        const px = gx + Math.cos(a) * rr;
+        const py = gy + Math.sin(a) * rr;
+        if (s === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = mixHex(color, '#f4f6f1', 0.28);
+      ctx.fill();
+      ctx.lineWidth = 1.15;
+      ctx.strokeStyle = '#2c4642';
+      ctx.stroke();
+
+      if (id === 'austenite' && rand() < 0.6) {
+        ctx.save();
+        ctx.clip();
+        ctx.strokeStyle = 'rgba(34, 62, 56, 0.45)';
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        ctx.moveTo(gx - rad, gy - 2);
+        ctx.lineTo(gx + rad, gy + 3);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+
+  function renderMicrostructure(canvas, structureList, seedKey, options) {
+    if (!canvas) return;
+    const opts = options || {};
+    const { ctx, width: rawW, height: rawH } = setupCanvas(canvas);
+    ctx.clearRect(0, 0, rawW, rawH);
+
+    const size = Math.min(rawW, rawH);
+    const ox = (rawW - size) * 0.5;
+    const oy = (rawH - size) * 0.5;
+    const cx = rawW * 0.5;
+    const cy = rawH * 0.5;
+    const radius = Math.max(8, size * 0.5 - 1.5);
+    const w = size;
+    const h = size;
+
+    const items = (Array.isArray(structureList) ? structureList : [])
+      .filter(function (s) { return s && s.id && (Number(s.share) > 0 || structureList.length === 1); })
+      .map(function (s) {
+        const meta = getConstituentMeta(s.id, s.label);
+        return {
+          id: s.id,
+          label: meta.label,
+          color: meta.color,
+          share: Math.max(0, Number(s.share) || 0)
+        };
+      });
+
+    function drawInsideCircle() {
+      if (!items.length) {
+        ctx.fillStyle = '#f1efe8';
+        ctx.fillRect(0, 0, w, h);
+        return;
+      }
+
+      const rand = mulberry32(hashString(seedKey || items.map(function (i) { return i.id; }).join('|')));
+      const byId = {};
+      items.forEach(function (it) { byId[it.id] = it; });
+
+      const hasLiquid = Boolean(byId.liquid);
+      const hasLedeburite = Boolean(byId.ledeburite);
+      const hasTransLedeburite = Boolean(byId.transformedLedeburite);
+
+      // Case 1: Continuous matrix (Liquid or Eutectic Ledeburite / Transformed Ledeburite)
+      if (hasLiquid || hasLedeburite || hasTransLedeburite) {
+        if (hasLiquid) {
+          drawLiquidMatrix(ctx, w, h, byId.liquid.color, rand);
+        } else if (hasTransLedeburite) {
+          drawLedeburiteMatrix(ctx, w, h, true, byId.transformedLedeburite.color, rand);
+        } else {
+          drawLedeburiteMatrix(ctx, w, h, false, byId.ledeburite.color, rand);
+        }
+
+        // Primary dendrites (or dendritic pearlite colonies in white cast iron)
+        const dendriteItem = byId.dendrite || (!hasLiquid && byId.pearlite ? byId.pearlite : null);
+        if (dendriteItem) {
+          const share = clamp(dendriteItem.share, 0.08, 0.85);
+          const count = Math.max(2, Math.min(5, Math.round(1.6 + share * 4.5)));
+          const scale = clamp(0.68 + share * 0.55, 0.68, 1.15);
+          const isPearlitic = dendriteItem.id === 'pearlite' || hasTransLedeburite;
+          const fill = isPearlitic
+            ? mixHex(dendriteItem.color, '#7a938d', 0.25)
+            : mixHex(dendriteItem.color, '#b7cdc2', 0.25);
+          const stroke = byId.boundaryCarbide ? '#fcfaf2' : '#243c3a';
+          for (let i = 0; i < count; i++) {
+            const dx = ((i + 0.5) / count) * w + (rand() - 0.5) * (w * 0.14);
+            const dy = (0.26 + ((i % 2) * 0.44) + (rand() - 0.5) * 0.16) * h;
+            const ang = -0.6 + rand() * 1.2;
+            drawDendriteShape(ctx, dx, dy, scale, ang, fill, stroke, isPearlitic);
+          }
+        }
+
+        // Nucleating solid grains inside liquid (delta, austenite, ferrite)
+        if (hasLiquid) {
+          ['delta', 'austenite', 'ferrite'].forEach(function (solidId) {
+            if (byId[solidId]) {
+              drawGlobulesInLiquid(ctx, w, h, solidId, byId[solidId].color, byId[solidId].share, rand);
+            }
+          });
+        }
+
+        // Primary cementite plates (hypereutectic)
+        if (byId.cementite) {
+          drawPrimaryCementitePlates(ctx, w, h, byId.cementite.share, rand);
+        }
+        return;
+      }
+
+      // Case 2: Polygonal grain tessellation (steels & solid phases)
+      const boundaryItem = byId.boundaryCarbide || null;
+      const plateItem = byId.cementite && items.length > 1 ? byId.cementite : null;
+      const grainItems = items.filter(function (it) {
+        if (it === boundaryItem) return false;
+        if (it === plateItem) return false;
+        return true;
+      });
+
+      const gridN = size >= 136 ? 5 : 4;
+      const cells = buildVoronoiCells(w, h, gridN, gridN, rand);
+
+      if (!grainItems.length && plateItem) {
+        ctx.fillStyle = '#f2efe7';
+        ctx.fillRect(0, 0, w, h);
+        drawPrimaryCementitePlates(ctx, w, h, 0.7, rand);
+        return;
+      }
+
+      // Assign each Voronoi cell to a grain constituent proportional to share, guaranteeing visibility
+      const totalShare = grainItems.reduce(function (acc, it) { return acc + (it.share || 0.01); }, 0) || 1;
+      const counts = grainItems.map(function (it) {
+        return Math.max(1, Math.round((it.share / totalShare) * cells.length));
+      });
+      let sum = counts.reduce(function (a, b) { return a + b; }, 0);
+      while (sum > cells.length) {
+        let maxIdx = 0;
+        for (let i = 1; i < counts.length; i++) {
+          if (counts[i] > counts[maxIdx]) maxIdx = i;
+        }
+        if (counts[maxIdx] <= 1) break;
+        counts[maxIdx]--;
+        sum--;
+      }
+      while (sum < cells.length) {
+        let maxShareIdx = 0;
+        for (let i = 1; i < grainItems.length; i++) {
+          if (grainItems[i].share > grainItems[maxShareIdx].share) maxShareIdx = i;
+        }
+        counts[maxShareIdx]++;
+        sum++;
+      }
+
+      // Sort cells by deterministic pseudo-random order, placing minority phases near center so they are clearly visible
+      const orderedIndices = cells.map(function (_, idx) { return idx; });
+      orderedIndices.sort(function (a, b) {
+        return (cells[a].distCenter + (rand() - 0.5) * 28) - (cells[b].distCenter + (rand() - 0.5) * 28);
+      });
+
+      // Assign smaller-share phases first (nearer center) so small fractions remain unmistakable
+      const sortedGrainItems = grainItems
+        .map(function (it, i) { return { item: it, count: counts[i] }; })
+        .sort(function (a, b) { return a.count - b.count; });
+
+      const cellAssignment = new Array(cells.length);
+      let cursor = 0;
+      sortedGrainItems.forEach(function (entry) {
+        for (let k = 0; k < entry.count && cursor < orderedIndices.length; k++) {
+          cellAssignment[orderedIndices[cursor++]] = entry.item;
+        }
+      });
+
+      // Draw grain interiors
+      for (let i = 0; i < cells.length; i++) {
+        const assigned = cellAssignment[i] || grainItems[0];
+        drawGrainContent(ctx, cells[i], assigned.id, assigned.color, rand, opts);
+      }
+
+      // Draw grain boundaries (either crisp standard boundaries or bright boundaryCarbide network)
+      if (boundaryItem) {
+        const netW = clamp(2.3 + boundaryItem.share * 8, 2.3, 4.4);
+        ctx.save();
+        ctx.lineJoin = 'round';
+        // Dark outer casing for crisp separation
+        ctx.strokeStyle = '#243a39';
+        ctx.lineWidth = netW + 1.5;
+        for (let i = 0; i < cells.length; i++) {
+          tracePoly(ctx, cells[i].poly);
+          ctx.stroke();
+        }
+        // Bright continuous grain-boundary cementite network
+        ctx.strokeStyle = '#fcfaf2';
+        ctx.lineWidth = netW;
+        for (let i = 0; i < cells.length; i++) {
+          tracePoly(ctx, cells[i].poly);
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(28, 49, 48, 0.58)';
+        ctx.lineWidth = 1.05;
+        ctx.lineJoin = 'round';
+        for (let i = 0; i < cells.length; i++) {
+          tracePoly(ctx, cells[i].poly);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      if (plateItem) {
+        drawPrimaryCementitePlates(ctx, w, h, plateItem.share, rand);
+      }
+    }
+
+    // Clip all microstructure drawing strictly inside a centered circular polished section
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.translate(ox, oy);
+    drawInsideCircle();
+    ctx.restore();
+
+    // Thin circular rim around the polished cross-section
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(23, 44, 45, 0.34)';
+    ctx.lineWidth = 1.25;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // --- Shared Chart Coordinate Metrics ---
+
+  function getSharedPlotPadding(width) {
+    const narrow = width < 360;
+    return {
+      left: narrow ? 42 : 48,
+      right: narrow ? 14 : 20,
+      top: 20,
+      bottom: 36
+    };
+  }
+
+  // --- Phase Diagram Chart ---
+
+  function drawPhaseChart() {
+    const canvas = els.phaseCanvas;
+    if (!canvas || !model || !state.cooling) return;
+
+    const { ctx, width: w, height: h } = setupCanvas(canvas);
+    const pad = getSharedPlotPadding(w);
+    const plotW = w - pad.left - pad.right;
+    const plotH = h - pad.top - pad.bottom;
+
+    state.phasePlot = {
+      left: pad.left,
+      top: pad.top,
+      width: plotW,
+      height: plotH,
+      right: w - pad.right,
+      bottom: h - pad.bottom
+    };
+
+    const xOf = function (c) { return pad.left + (clamp(c, 0, maxCarbon) / maxCarbon) * plotW; };
+    const yOf = function (t) { return pad.top + (1 - clamp(t, 0, maxTemperature) / maxTemperature) * plotH; };
+
+    // Background
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#fcfbf7';
+    ctx.fillRect(pad.left, pad.top, plotW, plotH);
+
+    // Subtle temperature & carbon gridlines
+    ctx.save();
+    ctx.strokeStyle = '#eceee8';
+    ctx.lineWidth = 1;
+    const tempTicks = [0, 200, 400, 600, 800, 1000, 1200, 1400, 1600];
+    tempTicks.forEach(function (t) {
+      if (t > maxTemperature) return;
+      const y = Math.round(yOf(t)) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, y);
+      ctx.lineTo(w - pad.right, y);
+      ctx.stroke();
+    });
+    const carbonTicks = [0, 1, 2, 3, 4, 5, 6];
+    carbonTicks.forEach(function (c) {
+      if (c > maxCarbon) return;
+      const x = Math.round(xOf(c)) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(x, pad.top);
+      ctx.lineTo(x, h - pad.bottom);
+      ctx.stroke();
+    });
+    ctx.restore();
+
+    // Phase boundaries & invariant horizontal lines
+    const boundaries = Array.isArray(model.boundaries) ? model.boundaries : [];
+    const invariantTemps = [];
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    boundaries.forEach(function (b) {
+      if (!b || !Array.isArray(b.points) || b.points.length < 2) return;
+      ctx.beginPath();
+      b.points.forEach(function (pt, idx) {
+        const px = xOf(pt[0]);
+        const py = yOf(pt[1]);
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      if (b.kind === 'invariant') {
+        ctx.strokeStyle = '#6f8780';
+        ctx.lineWidth = 1.25;
+        ctx.setLineDash([4, 3]);
+        const tVal = Math.round(b.points[0][1]);
+        if (invariantTemps.indexOf(tVal) === -1) invariantTemps.push(tVal);
+      } else {
+        ctx.strokeStyle = '#1b3d3a';
+        ctx.lineWidth = 1.65;
+        ctx.setLineDash([]);
+      }
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // Region labels with collision avoidance
+    const regions = Array.isArray(model.regions) ? model.regions : [];
+    const placedBoxes = [];
+    const activeLineX = xOf(state.carbon);
+    const labelFontSize = w < 360 ? 9.5 : 11;
+    ctx.save();
+    ctx.font = '600 ' + labelFontSize + 'px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    regions.forEach(function (reg) {
+      if (!reg || !reg.label) return;
+      let rx = xOf(reg.carbon);
+      const ry = yOf(reg.temperature);
+      const textW = ctx.measureText(reg.label).width;
+      const textH = labelFontSize + 3;
+      const halfW = textW * 0.5 + 3;
+      const halfH = textH * 0.5 + 2;
+
+      const minX = pad.left + 2 + halfW;
+      const maxX = w - pad.right - 2 - halfW;
+      if (minX > maxX) return;
+      if (rx < minX || rx > maxX) rx = clamp(rx, minX, maxX);
+      if (reg.carbon > 5.0 && Math.abs(rx - activeLineX) < halfW + 4) {
+        const rightShift = Math.min(maxX, activeLineX + halfW + 5);
+        if (Math.abs(rightShift - activeLineX) >= halfW + 3) rx = rightShift;
+      }
+      if (ry - halfH < pad.top + 2 || ry + halfH > h - pad.bottom - 2) return;
+
+      const collides = function (cx, cy) {
+        for (let i = 0; i < placedBoxes.length; i++) {
+          const b = placedBoxes[i];
+          if (Math.abs(cx - b.x) < halfW + b.hw && Math.abs(cy - b.y) < halfH + b.hh) {
+            return true;
+          }
+        }
+        return false;
+      };
+
+      let finalY = ry;
+      if (collides(rx, finalY)) {
+        if (!collides(rx, ry - 9) && ry - 9 - halfH >= pad.top + 2) finalY = ry - 9;
+        else if (!collides(rx, ry + 9) && ry + 9 + halfH <= h - pad.bottom - 2) finalY = ry + 9;
+        else return;
+      }
+
+      placedBoxes.push({ x: rx, y: finalY, hw: halfW, hh: halfH });
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(252, 251, 247, 0.9)';
+      ctx.strokeText(reg.label, rx, finalY);
+      ctx.fillStyle = '#47615d';
+      ctx.fillText(reg.label, rx, finalY);
+    });
+    ctx.restore();
+
+    // Hover hairline preview
+    if (state.hoverCarbon !== null && !state.draggingPhase) {
+      const hx = xOf(state.hoverCarbon);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(23, 99, 88, 0.32)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(hx, pad.top);
+      ctx.lineTo(hx, h - pad.bottom);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Active composition vertical cooling trajectory
+    const cx = xOf(state.carbon);
+    const stages = state.cooling.stages || [];
+    const activeStage = stages[state.stageIndex] || stages[0];
+    const tieLine = activeStage && activeStage.balance && activeStage.balance.tieLine;
+    if (els.phaseTieReadout) {
+      els.phaseTieReadout.hidden = !tieLine;
+      const tieText = tieLine && tieLine.map(value => Number(value.toFixed(4)));
+      const caption = tieText ? `橙线为 ${fmtTemp(activeStage.temperature)} 的系线。两端 ${tieText.join(' 和 ')} wt% C。` : '';
+      if (els.phaseTieReadout.textContent !== caption) els.phaseTieReadout.textContent = caption;
+    }
+
+    // Horizontal dashed guide at active stage temperature
+    if (activeStage) {
+      const ay = yOf(activeStage.temperature);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(168, 82, 27, 0.34)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(pad.left, ay);
+      ctx.lineTo(w - pad.right, ay);
+      ctx.stroke();
+      ctx.restore();
+
+      if (tieLine) {
+        const left = xOf(tieLine[0]);
+        const right = xOf(tieLine[1]);
+        ctx.save();
+        ctx.strokeStyle = '#a8521b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(left, ay);
+        ctx.lineTo(right, ay);
+        ctx.stroke();
+        ctx.fillStyle = '#fcfbf7';
+        [left, right].forEach(function (x) {
+          ctx.beginPath();
+          ctx.arc(x, ay, 3.1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+    }
+
+    // Vertical composition line
+    ctx.save();
+    ctx.strokeStyle = '#176358';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 3]);
+    ctx.beginPath();
+    ctx.moveTo(cx, pad.top);
+    ctx.lineTo(cx, h - pad.bottom);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // Stage markers along vertical cooling line
+    stages.forEach(function (st, idx) {
+      const sy = yOf(st.temperature);
+      const isActive = idx === state.stageIndex;
+      ctx.beginPath();
+      ctx.arc(cx, sy, isActive ? 5.8 : 3.4, 0, Math.PI * 2);
+      ctx.fillStyle = isActive ? '#a8521b' : '#fffefa';
+      ctx.fill();
+      ctx.lineWidth = isActive ? 2.2 : 1.6;
+      ctx.strokeStyle = isActive ? '#fffefa' : '#176358';
+      ctx.stroke();
+
+      if (isActive) {
+        ctx.beginPath();
+        ctx.arc(cx, sy, 8.8, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(168, 82, 27, 0.35)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // Crisp temperature tag next to active point
+        const tagText = fmtTemp(st.temperature);
+        ctx.save();
+        ctx.font = '700 11px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
+        const tw = ctx.measureText(tagText).width + 10;
+        const th = 19;
+        const placeLeft = cx + 12 + tw > w - pad.right;
+        const tx = placeLeft ? cx - 10 - tw : cx + 10;
+        const ty = clamp(sy - th * 0.5, pad.top + 3, h - pad.bottom - th - 3);
+        ctx.fillStyle = '#153934';
+        fillRoundRect(ctx, tx, ty, tw, th, 4);
+        ctx.fillStyle = '#fffefa';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tagText, tx + tw * 0.5, ty + th * 0.5 + 0.5);
+        ctx.restore();
+      }
+    });
+
+    // Plot frame & axes
+    ctx.save();
+    ctx.strokeStyle = '#9aa8a2';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(pad.left + 0.5, pad.top + 0.5, plotW - 1, plotH - 1);
+
+    // Axis ticks & labels
+    ctx.fillStyle = '#516562';
+    ctx.font = '500 10.5px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
+
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    tempTicks.forEach(function (t) {
+      if (t > maxTemperature || (w < 360 && t % 400 !== 0)) return;
+      ctx.fillText(String(t), pad.left - 6, yOf(t));
+    });
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    carbonTicks.forEach(function (c) {
+      if (c > maxCarbon) return;
+      ctx.fillText(String(c), xOf(c), h - pad.bottom + 5);
+    });
+    if (plotW > 240) {
+      ctx.textAlign = 'right';
+      ctx.fillText(maxCarbon.toFixed(2), w - pad.right, h - pad.bottom + 5);
+    }
+
+    // Axis titles
+    ctx.fillStyle = '#172c2d';
+    ctx.font = '600 11px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('温度 / °C', pad.left, pad.top - 5);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('碳含量 / wt% C', pad.left + plotW * 0.5, h - 2);
+    ctx.restore();
+
+    if (els.phaseReadout && activeStage) {
+      els.phaseReadout.textContent = fmtCarbon(state.carbon) + '% C · ' + fmtTemp(activeStage.temperature);
+    }
+    canvas.setAttribute(
+      'aria-label',
+      '铁碳相图，当前碳含量 ' + fmtCarbon(state.carbon) + ' wt% C（' + (state.cooling.alloy || '') + '），当前定位阶段温度 ' +
+      (activeStage ? fmtTemp(activeStage.temperature) : '')
+    );
+  }
+
+  // --- Cooling Curve Chart ---
+
+  function buildCoolingGeometry(stages, plotLeft, plotRight, yOf) {
+    const innerPad = 18;
+    const usableLeft = plotLeft + innerPad;
+    const usableRight = Math.max(usableLeft + 40, plotRight - innerPad);
+    const curvePts = [];
+    const nodes = [];
+
+    if (!stages || !stages.length) return { curvePts: curvePts, nodes: nodes };
+
+    let t = 0;
+    const rawCurve = [];
+    const rawNodes = [];
+
+    stages.forEach(function (st, idx) {
+      const temp = Number(st.temperature) || 0;
+      if (idx > 0) {
+        const prevTemp = Number(stages[idx - 1].temperature) || 0;
+        const dT = Math.max(0, prevTemp - temp);
+        t += 0.62 + (dT / maxTemperature) * 1.35;
+      }
+
+      if (st.hold) {
+        const tStart = t;
+        const tEnd = t + 1.1;
+        rawCurve.push({ t: tStart, temp: temp });
+        rawCurve.push({ t: tEnd, temp: temp });
+        rawNodes.push({
+          index: idx,
+          t: (tStart + tEnd) * 0.5,
+          tStart: tStart,
+          tEnd: tEnd,
+          temp: temp,
+          hold: true,
+          stage: st
+        });
+        t = tEnd;
+      } else {
+        rawCurve.push({ t: t, temp: temp });
+        rawNodes.push({
+          index: idx,
+          t: t,
+          tStart: t,
+          tEnd: t,
+          temp: temp,
+          hold: false,
+          stage: st
+        });
+      }
+    });
+
+    const maxT = Math.max(t, 1);
+    const mapX = function (tv) {
+      return usableLeft + (tv / maxT) * (usableRight - usableLeft);
+    };
+
+    rawCurve.forEach(function (p) {
+      curvePts.push({ x: mapX(p.t), y: yOf(p.temp), temp: p.temp });
+    });
+
+    rawNodes.forEach(function (n) {
+      nodes.push({
+        index: n.index,
+        x: mapX(n.t),
+        xStart: mapX(n.tStart),
+        xEnd: mapX(n.tEnd),
+        y: yOf(n.temp),
+        temp: n.temp,
+        hold: n.hold,
+        stage: n.stage
+      });
+    });
+
+    return { curvePts: curvePts, nodes: nodes };
+  }
+
+  function drawCoolingChart() {
+    const canvas = els.coolingCanvas;
+    if (!canvas || !state.cooling) return;
+
+    const { ctx, width: w, height: h } = setupCanvas(canvas);
+    const pad = getSharedPlotPadding(w);
+    const plotW = w - pad.left - pad.right;
+    const plotH = h - pad.top - pad.bottom;
+
+    state.curvePlot = {
+      left: pad.left,
+      top: pad.top,
+      width: plotW,
+      height: plotH,
+      right: w - pad.right,
+      bottom: h - pad.bottom
+    };
+
+    const yOf = function (t) { return pad.top + (1 - clamp(t, 0, maxTemperature) / maxTemperature) * plotH; };
+    const stages = state.cooling.stages || [];
+    const geom = buildCoolingGeometry(stages, pad.left, w - pad.right, yOf);
+    state.curveNodes = geom.nodes;
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#fcfbf7';
+    ctx.fillRect(pad.left, pad.top, plotW, plotH);
+
+    // Subtle horizontal temperature gridlines aligned with phase diagram
+    const tempTicks = [0, 200, 400, 600, 800, 1000, 1200, 1400, 1600];
+    ctx.save();
+    ctx.strokeStyle = '#eceee8';
+    ctx.lineWidth = 1;
+    tempTicks.forEach(function (t) {
+      if (t > maxTemperature) return;
+      const y = Math.round(yOf(t)) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, y);
+      ctx.lineTo(w - pad.right, y);
+      ctx.stroke();
+    });
+    ctx.restore();
+
+    // Active stage horizontal guide line
+    const activeNode = geom.nodes[state.stageIndex] || geom.nodes[0];
+    if (activeNode) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(168, 82, 27, 0.34)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(pad.left, activeNode.y);
+      ctx.lineTo(w - pad.right, activeNode.y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Cooling curve polyline
+    if (geom.curvePts.length >= 2) {
+      ctx.save();
+      ctx.beginPath();
+      geom.curvePts.forEach(function (pt, idx) {
+        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.strokeStyle = '#176358';
+      ctx.lineWidth = 2.4;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Highlight hold horizontal segments distinctly
+    geom.nodes.forEach(function (node) {
+      if (!node.hold) return;
+      const isActive = node.index === state.stageIndex;
+      ctx.save();
+      ctx.strokeStyle = isActive ? '#a8521b' : '#153934';
+      ctx.lineWidth = isActive ? 4 : 3.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(node.xStart, node.y);
+      ctx.lineTo(node.xEnd, node.y);
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // Clickable stage nodes & non-overlapping temperature labels
+    const labelBoxes = [];
+    geom.nodes.forEach(function (node) {
+      const isActive = node.index === state.stageIndex;
+      const isHover = node.index === state.hoverStageIndex;
+
+      if (isActive || isHover) {
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, isActive ? 9.5 : 8, 0, Math.PI * 2);
+        ctx.fillStyle = isActive ? 'rgba(168, 82, 27, 0.16)' : 'rgba(23, 99, 88, 0.14)';
+        ctx.fill();
+      }
+
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, isActive ? 5.6 : 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = isActive ? '#a8521b' : '#fffefa';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = isActive ? '#fffefa' : '#176358';
+      ctx.stroke();
+
+      // Temperature readout label for active node & hold nodes (avoiding collisions)
+      const shouldLabel = isActive || node.hold || geom.nodes.length <= 5;
+      if (shouldLabel) {
+        const text = fmtTemp(node.temp) + (node.hold && isActive ? ' 恒温' : '');
+        ctx.save();
+        ctx.font = (isActive ? '700 ' : '600 ') + '10.5px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
+        const tw = ctx.measureText(text).width + 8;
+        const th = 16;
+        let lx = node.x + 8;
+        let ly = node.y - th - 4;
+        if (lx + tw > w - pad.right - 2) lx = node.x - tw - 8;
+        if (lx < pad.left + 2) lx = pad.left + 2;
+        if (ly < pad.top + 2) ly = node.y + 8;
+        if (ly + th > h - pad.bottom - 2) ly = h - pad.bottom - th - 2;
+
+        let overlaps = false;
+        for (let i = 0; i < labelBoxes.length; i++) {
+          const b = labelBoxes[i];
+          if (!(lx + tw < b.x || lx > b.x + b.w || ly + th < b.y || ly > b.y + b.h)) {
+            overlaps = true;
+            break;
+          }
+        }
+
+        if (!overlaps || isActive) {
+          labelBoxes.push({ x: lx, y: ly, w: tw, h: th });
+          if (isActive) {
+            ctx.fillStyle = '#153934';
+            fillRoundRect(ctx, lx, ly, tw, th + 2, 4);
+            ctx.fillStyle = '#fffefa';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, lx + tw * 0.5, ly + (th + 2) * 0.5 + 0.5);
+          } else {
+            ctx.fillStyle = 'rgba(252, 251, 247, 0.88)';
+            ctx.fillRect(lx, ly, tw, th);
+            ctx.fillStyle = '#47615d';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, lx + tw * 0.5, ly + th * 0.5);
+          }
+        }
+        ctx.restore();
+      }
+    });
+
+    // Frame & axes
+    ctx.save();
+    ctx.strokeStyle = '#9aa8a2';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(pad.left + 0.5, pad.top + 0.5, plotW - 1, plotH - 1);
+
+    // Y ticks
+    ctx.fillStyle = '#516562';
+    ctx.font = '500 10.5px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    tempTicks.forEach(function (t) {
+      if (t > maxTemperature || (w < 360 && t % 400 !== 0)) return;
+      ctx.fillText(String(t), pad.left - 6, yOf(t));
+    });
+
+    // Axis titles (no numeric ticks on horizontal time axis)
+    ctx.fillStyle = '#172c2d';
+    ctx.font = '600 11px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('温度 / °C', pad.left, pad.top - 5);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('示意时间 →', pad.left + plotW * 0.5, h - 4);
+    ctx.restore();
+
+    if (els.curveReadout && activeNode) {
+      els.curveReadout.textContent = '阶段 ' + (activeNode.index + 1) + '/' + geom.nodes.length + ' · ' + fmtTemp(activeNode.temp);
+    }
+    canvas.setAttribute(
+      'aria-label',
+      '冷却曲线，共 ' + geom.nodes.length + ' 个组织阶段，当前选中第 ' + (state.stageIndex + 1) + ' 阶段：' +
+      (activeNode && activeNode.stage ? activeNode.stage.title + '，' + fmtTemp(activeNode.temp) : '')
+    );
+  }
+
+  // --- Cooling Stage Cards, Detail & Room Fractions ---
+
+  function buildBalanceBlock(balance, titleText) {
+    if (!balance || typeof balance !== 'object') return null;
+    const rows = Array.isArray(balance.rows) ? balance.rows : [];
+    const note = typeof balance.note === 'string' ? balance.note.trim() : '';
+    if (!rows.length && !note) return null;
+
+    const block = el('div', 'balance-block');
+    if (titleText) {
+      block.appendChild(el('h4', 'balance-title', titleText));
+    }
+    if (note) {
+      block.appendChild(el('p', 'balance-note', note));
+    }
+
+    if (rows.length) {
+      const table = el('table', 'balance-table');
+      const tbody = el('tbody');
+      rows.forEach(function (row) {
+        if (!row) return;
+        const tr = el('tr');
+        const th = el('th', '', row.label || '');
+        th.setAttribute('scope', 'row');
+        const exprText = typeof row.expression === 'string' ? row.expression.trim() : '';
+        const exprTd = el('td', 'balance-expr', exprText);
+        const valText = (exprText ? '= ' : '') + fmtPercent(row.share);
+        const valTd = el('td', 'balance-val', valText);
+        tr.appendChild(th);
+        tr.appendChild(exprTd);
+        tr.appendChild(valTd);
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      block.appendChild(table);
+    }
+
+    return block;
+  }
+
+  function renderStages() {
+    const container = els.stagesContainer;
+    if (!container || !state.cooling) return;
+
+    const stages = state.cooling.stages || [];
+    container.innerHTML = '';
+
+    const pendingCanvases = [];
+
+    stages.forEach(function (st, idx) {
+      const btn = el('button', 'stage');
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', idx === state.stageIndex ? 'true' : 'false');
+
+      const meta = el('div', 'stage-meta');
+      meta.appendChild(el('span', 'stage-index', String(idx + 1).padStart(2, '0')));
+
+      const tempGroup = el('span', 'stage-temp-group');
+      if (st.hold) {
+        tempGroup.appendChild(el('span', 'stage-hold-tag', '恒温相变'));
+      }
+      tempGroup.appendChild(el('span', 'stage-temp', fmtTemp(st.temperature)));
+      meta.appendChild(tempGroup);
+
+      const canvas = el('canvas', 'stage-canvas');
+      canvas.setAttribute('aria-hidden', 'true');
+
+      const title = el('strong', 'stage-title', st.title || ('阶段 ' + (idx + 1)));
+
+      const labels = (st.structure || [])
+        .map(function (item) { return getConstituentMeta(item.id, item.label).label; })
+        .join(' + ');
+      const tags = el('span', 'stage-tags', labels);
+
+      btn.appendChild(meta);
+      btn.appendChild(canvas);
+      btn.appendChild(title);
+      if (st.description) {
+        btn.appendChild(el('p', 'stage-desc', st.description));
+      }
+      btn.appendChild(tags);
+
+      btn.addEventListener('click', function () {
+        selectStage(idx);
+      });
+
+      container.appendChild(btn);
+      pendingCanvases.push({
+        canvas: canvas,
+        structure: st.structure,
+        seed: fmtCarbon(state.carbon) + ':stage:' + idx + ':' + (st.title || '')
+      });
+    });
+
+    // Draw stage schematic canvases after insertion so layout sizes are known
+    pendingCanvases.forEach(function (job) {
+      renderMicrostructure(job.canvas, job.structure, job.seed);
+    });
+  }
+
+  function renderStageDetail() {
+    const box = els.stageDetail;
+    if (!box || !state.cooling) return;
+    const stages = state.cooling.stages || [];
+    const st = stages[state.stageIndex];
+    box.innerHTML = '';
+    if (!st) return;
+
+    const visual = el('div', 'stage-detail-visual');
+    const canvas = el('canvas', 'stage-detail-canvas');
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', (st.title || '当前阶段') + ' 圆形抛光截面组织形貌示意图');
+    visual.appendChild(canvas);
+    visual.appendChild(el('span', 'stage-detail-caption', '圆形组织截面示意'));
+
+    const body = el('div', 'stage-detail-body');
+    const head = el('div', 'stage-detail-head');
+    head.appendChild(el('h3', '', '第 ' + (state.stageIndex + 1) + ' 阶段 · ' + (st.title || '')));
+    head.appendChild(el('span', 'stage-detail-temp', fmtTemp(st.temperature)));
+    if (st.hold) {
+      head.appendChild(el('span', 'stage-detail-hold', '恒温相变平台'));
+    }
+
+    body.appendChild(head);
+
+    if (st.transition) {
+      const trans = el('p', 'stage-transition');
+      trans.appendChild(el('span', 'stage-transition-label', '相变历程'));
+      trans.appendChild(document.createTextNode(st.transition));
+      body.appendChild(trans);
+    }
+
+    if (st.description) {
+      body.appendChild(el('p', 'stage-detail-desc', st.description));
+    }
+
+    const chips = el('div', 'constituent-chips');
+    (st.structure || []).forEach(function (item) {
+      const meta = getConstituentMeta(item.id, item.label);
+      const chip = el('span', 'constituent-chip');
+      const sw = el('i', 'swatch');
+      sw.style.background = meta.color;
+      chip.appendChild(sw);
+      chip.appendChild(document.createTextNode(meta.label));
+      chips.appendChild(chip);
+    });
+    body.appendChild(chips);
+
+    const balanceBlock = buildBalanceBlock(st.balance, '当前阶段相质量分数');
+    if (balanceBlock) {
+      body.appendChild(balanceBlock);
+    }
+
+    box.appendChild(visual);
+    box.appendChild(body);
+
+    renderMicrostructure(
+      canvas,
+      st.structure,
+      fmtCarbon(state.carbon) + ':detail:' + state.stageIndex + ':' + (st.title || '')
+    );
+  }
+
+  function renderRoomResult() {
+    const box = els.roomResult;
+    if (!box || !state.cooling) return;
+    const roomAll = Array.isArray(state.cooling.room) ? state.cooling.room : [];
+    const room = roomAll.filter(function (r) { return Number(r.share) > 0; });
+    box.innerHTML = '';
+
+    const head = el('div', 'room-head');
+    head.appendChild(el('h3', '', '室温平衡组织质量分数'));
+    head.appendChild(el('span', 'room-alloy', fmtCarbon(state.carbon) + ' wt% C · ' + (state.cooling.alloy || '')));
+    box.appendChild(head);
+
+    const total = room.reduce(function (acc, item) { return acc + (Number(item.share) || 0); }, 0) || 1;
+    const bar = el('div', 'fraction-bar');
+    bar.setAttribute('aria-hidden', 'true');
+
+    const legend = el('div', 'fraction-legend');
+
+    room.forEach(function (item) {
+      const meta = getConstituentMeta(item.id, item.label);
+      const normShare = (Number(item.share) || 0) / total;
+
+      const seg = el('div', 'fraction-seg');
+      seg.style.width = (normShare * 100).toFixed(3) + '%';
+      seg.style.background = meta.color;
+      bar.appendChild(seg);
+
+      const entry = el('span', 'fraction-item');
+      const sw = el('i', 'swatch');
+      sw.style.background = meta.color;
+      entry.appendChild(sw);
+      entry.appendChild(document.createTextNode(meta.label + ' '));
+      entry.appendChild(el('span', 'fraction-pct', fmtPercent(Number(item.share) || 0)));
+      legend.appendChild(entry);
+    });
+
+    box.appendChild(bar);
+    box.appendChild(legend);
+
+    const rb = state.cooling.roomBalance;
+    if (rb && (rb.phases || rb.structures)) {
+      const balancesWrap = el('div', 'room-balances');
+      const phasesBlock = buildBalanceBlock(rb.phases, '室温相组成质量分数');
+      const structuresBlock = buildBalanceBlock(rb.structures, '室温组织组成质量分数');
+      if (phasesBlock) balancesWrap.appendChild(phasesBlock);
+      if (structuresBlock) balancesWrap.appendChild(structuresBlock);
+      if (balancesWrap.childNodes.length) {
+        box.appendChild(balancesWrap);
+      }
+    }
+
+    box.appendChild(el('p', 'room-note', '室温质量分数按铁碳相图平衡态估算；上方各阶段组织图仅作形貌示意，图形面积不直接对应质量分数。'));
+  }
+
+  // --- State Updates & Synchronization ---
+
+  function resolveStageIndex(stages) {
+    if (!stages || !stages.length) return 0;
+    if (state.preferredStage === 'last') return stages.length - 1;
+    if (state.preferredStage === 'first') return 0;
+    if (typeof state.preferredStage === 'number') {
+      let bestIdx = 0;
+      let bestDiff = Infinity;
+      stages.forEach(function (st, idx) {
+        const diff = Math.abs((Number(st.temperature) || 0) - state.preferredStage);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          bestIdx = idx;
+        }
+      });
+      return bestIdx;
+    }
+    return clamp(state.stageIndex, 0, stages.length - 1);
+  }
+
+  function syncCompositionControls(fromNumberInput) {
+    const formatted = fmtCarbon(state.carbon);
+    if (!fromNumberInput && els.carbonInput) {
+      els.carbonInput.value = formatted;
+    }
+    if (els.carbonRange) {
+      els.carbonRange.value = formatted;
+    }
+    if (els.alloyType && state.cooling) {
+      els.alloyType.textContent = state.cooling.alloy || '';
+    }
+    els.presetButtons.forEach(function (btn) {
+      const target = Number(btn.dataset.carbon);
+      const isMatch = Math.abs(target - state.carbon) < 0.005;
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+  }
+
+  function updateAll(options) {
+    if (!model) return;
+    const opts = options || {};
+    state.cooling = model.getCooling(state.carbon);
+    const stages = (state.cooling && state.cooling.stages) || [];
+    state.stageIndex = resolveStageIndex(stages);
+
+    syncCompositionControls(Boolean(opts.fromNumberInput));
+    drawPhaseChart();
+    drawCoolingChart();
+    renderStages();
+    renderStageDetail();
+    renderRoomResult();
+  }
+
+  function setCarbon(nextCarbon, options) {
+    const rounded = roundCarbon(nextCarbon);
+    if (Math.abs(rounded - state.carbon) < 1e-6 && state.cooling) {
+      if (!(options && options.fromNumberInput)) {
+        syncCompositionControls(false);
+      }
+      return;
+    }
+    state.carbon = rounded;
+    updateAll(options);
+  }
+
+  function selectStage(idx) {
+    if (!state.cooling || !state.cooling.stages || !state.cooling.stages.length) return;
+    const stages = state.cooling.stages;
+    const clamped = clamp(idx, 0, stages.length - 1);
+    state.stageIndex = clamped;
+    if (clamped === stages.length - 1) state.preferredStage = 'last';
+    else if (clamped === 0) state.preferredStage = 'first';
+    else state.preferredStage = Number(stages[clamped].temperature) || 0;
+
+    // Update pressed state on existing stage cards without rebuilding DOM unnecessarily
+    const cards = els.stagesContainer ? els.stagesContainer.querySelectorAll('.stage') : [];
+    cards.forEach(function (card, i) {
+      card.setAttribute('aria-pressed', i === clamped ? 'true' : 'false');
+    });
+
+    drawPhaseChart();
+    drawCoolingChart();
+    renderStageDetail();
+  }
+
+  // --- Pointer & Keyboard Interactions ---
+
+  function carbonFromPhaseEvent(ev) {
+    if (!state.phasePlot || !els.phaseCanvas) return null;
+    const rect = els.phaseCanvas.getBoundingClientRect();
+    const x = ev.clientX - rect.left;
+    const y = ev.clientY - rect.top;
+    const p = state.phasePlot;
+    if (x < p.left - 8 || x > p.right + 8 || y < p.top - 8 || y > p.bottom + 8) return null;
+    const ratio = clamp((x - p.left) / p.width, 0, 1);
+    return roundCarbon(ratio * maxCarbon);
+  }
+
+  function stageFromCoolingEvent(ev) {
+    if (!state.curveNodes.length || !els.coolingCanvas) return -1;
+    const rect = els.coolingCanvas.getBoundingClientRect();
+    const x = ev.clientX - rect.left;
+    const y = ev.clientY - rect.top;
+    const maxDist = ev.pointerType === 'touch' ? 40 : 32;
+    let bestIdx = -1;
+    let bestDist = maxDist;
+
+    state.curveNodes.forEach(function (node) {
+      let dist;
+      if (node.hold && x >= node.xStart - 6 && x <= node.xEnd + 6) {
+        dist = Math.abs(y - node.y);
+      } else {
+        dist = Math.hypot(x - node.x, y - node.y);
+      }
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = node.index;
+      }
+    });
+    return bestIdx;
+  }
+
+  function bindEvents() {
+    if (els.carbonRange) {
+      els.carbonRange.addEventListener('input', function () {
+        setCarbon(parseFloat(els.carbonRange.value));
+      });
+    }
+
+    if (els.carbonInput) {
+      els.carbonInput.addEventListener('input', function () {
+        const raw = els.carbonInput.value.trim();
+        if (raw === '') return;
+        const val = parseFloat(raw);
+        if (!Number.isNaN(val)) {
+          setCarbon(val, { fromNumberInput: true });
+        }
+      });
+      els.carbonInput.addEventListener('change', function () {
+        const val = parseFloat(els.carbonInput.value);
+        setCarbon(Number.isNaN(val) ? state.carbon : val, { fromNumberInput: false });
+      });
+      els.carbonInput.addEventListener('blur', function () {
+        els.carbonInput.value = fmtCarbon(state.carbon);
+      });
+    }
+
+    els.presetButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const c = parseFloat(btn.dataset.carbon);
+        if (!Number.isNaN(c)) setCarbon(c);
+      });
+    });
+
+    // Phase diagram pointer + keyboard interaction
+    if (els.phaseCanvas) {
+      els.phaseCanvas.addEventListener('pointerdown', function (ev) {
+        const c = carbonFromPhaseEvent(ev);
+        if (c === null) return;
+        state.draggingPhase = true;
+        if (els.phaseCanvas.setPointerCapture) {
+          try { els.phaseCanvas.setPointerCapture(ev.pointerId); } catch (_) {}
+        }
+        setCarbon(c);
+      });
+
+      els.phaseCanvas.addEventListener('pointermove', function (ev) {
+        const c = carbonFromPhaseEvent(ev);
+        if (state.draggingPhase) {
+          if (c !== null) setCarbon(c);
+          return;
+        }
+        if (c !== state.hoverCarbon) {
+          state.hoverCarbon = c;
+          drawPhaseChart();
+        }
+      });
+
+      const endDrag = function () {
+        if (state.draggingPhase) {
+          state.draggingPhase = false;
+          drawPhaseChart();
+        }
+      };
+      els.phaseCanvas.addEventListener('pointerup', endDrag);
+      els.phaseCanvas.addEventListener('pointercancel', endDrag);
+      els.phaseCanvas.addEventListener('pointerleave', function () {
+        state.hoverCarbon = null;
+        if (!state.draggingPhase) drawPhaseChart();
+      });
+
+      els.phaseCanvas.addEventListener('keydown', function (ev) {
+        const step = ev.shiftKey ? 0.25 : 0.05;
+        if (ev.key === 'ArrowRight') {
+          ev.preventDefault();
+          setCarbon(state.carbon + step);
+        } else if (ev.key === 'ArrowLeft') {
+          ev.preventDefault();
+          setCarbon(state.carbon - step);
+        } else if (ev.key === 'ArrowDown') {
+          ev.preventDefault();
+          selectStage(state.stageIndex + 1);
+        } else if (ev.key === 'ArrowUp') {
+          ev.preventDefault();
+          selectStage(state.stageIndex - 1);
+        }
+      });
+    }
+
+    // Cooling curve pointer + keyboard interaction
+    if (els.coolingCanvas) {
+      els.coolingCanvas.addEventListener('pointermove', function (ev) {
+        const idx = stageFromCoolingEvent(ev);
+        els.coolingCanvas.style.cursor = idx >= 0 ? 'pointer' : 'default';
+        if (idx !== state.hoverStageIndex) {
+          state.hoverStageIndex = idx;
+          drawCoolingChart();
+        }
+      });
+
+      els.coolingCanvas.addEventListener('pointerleave', function () {
+        if (state.hoverStageIndex !== -1) {
+          state.hoverStageIndex = -1;
+          els.coolingCanvas.style.cursor = 'default';
+          drawCoolingChart();
+        }
+      });
+
+      els.coolingCanvas.addEventListener('click', function (ev) {
+        const idx = stageFromCoolingEvent(ev);
+        if (idx >= 0) selectStage(idx);
+      });
+
+      els.coolingCanvas.addEventListener('keydown', function (ev) {
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') {
+          ev.preventDefault();
+          selectStage(state.stageIndex + 1);
+        } else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') {
+          ev.preventDefault();
+          selectStage(state.stageIndex - 1);
+        }
+      });
+    }
+
+    // Responsive redraw on resize
+    let resizeRaf = 0;
+    const scheduleRedraw = function () {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(function () {
+        resizeRaf = 0;
+        drawPhaseChart();
+        drawCoolingChart();
+        renderStages();
+        renderStageDetail();
+      });
+    };
+
+    window.addEventListener('resize', scheduleRedraw);
+    if (typeof ResizeObserver === 'function' && els.phaseCanvas && els.phaseCanvas.parentElement) {
+      const ro = new ResizeObserver(scheduleRedraw);
+      ro.observe(els.phaseCanvas.parentElement);
+    }
+  }
+
+  // --- Bootstrap ---
+
+  function init() {
+    model = window.ThermalModel;
+    if (!model || typeof model.getCooling !== 'function') {
+      const msg = el('div', 'empty-error', '未检测到铁碳相图数据模型（window.ThermalModel），请确认 thermal-model.js 已先加载。');
+      if (els.stageDetail) {
+        els.stageDetail.innerHTML = '';
+        els.stageDetail.appendChild(msg);
+      }
+      return;
+    }
+
+    maxCarbon = Number(model.maxCarbon) || 6.69;
+    maxTemperature = Number(model.maxTemperature) || 1620;
+
+    if (els.carbonInput) {
+      els.carbonInput.max = String(maxCarbon);
+      const initialVal = parseFloat(els.carbonInput.value);
+      if (!Number.isNaN(initialVal)) state.carbon = roundCarbon(initialVal);
+    }
+    if (els.carbonRange) {
+      els.carbonRange.max = String(maxCarbon);
+    }
+
+    bindEvents();
+    updateAll();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

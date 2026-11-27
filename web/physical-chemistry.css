@@ -1,0 +1,113 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--ui-bg);color:var(--ui-ink);line-height:1.57;font-family:var(--ui-font-sans)}
+main{width:min(100%,1240px);padding:20px 20px 36px;margin-inline:auto}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.5rem,3vw,2rem)}
+h2{font-size:1.08rem}
+h3{font-size:.97rem}
+a{color:var(--ui-accent);text-underline-offset:.18em}
+.pc-page-heading{margin-bottom:18px}
+.pc-page-heading p,.pc-intro,.pc-calc-note,.pc-steps p,.pc-condition{color:var(--ui-ink-2)}
+.is-embed .pc-page-heading{display:none}
+.is-embed main{padding-top:12px}
+button,input,select{font:inherit;color:inherit}
+button{min-height:42px;border:1px solid var(--ui-line-strong);border-radius:8px;padding:6px 11px;background:var(--ui-surface);cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+button:hover{border-color:var(--ui-accent);background:var(--ui-surface-hover)}
+button:disabled{cursor:default;opacity:.5}
+.pc-tabs{position:sticky;z-index:2;top:0;display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--ui-bg);border:1px solid var(--ui-line);border-radius:10px}
+.pc-tabs button{flex:1 1 auto;min-width:0;white-space:nowrap;font-weight:700}
+.pc-tabs button[aria-selected=true]{background:var(--ui-accent);color:white;border-color:var(--ui-accent)}
+.pc-topic-chapter{margin-top:12px}
+.pc-intro{margin:13px 0;font-size:.91rem}
+.pc-intro-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;margin-block:10px}
+.pc-intro-row .pc-intro{margin:0;margin-right:auto}
+.pc-topic-link{min-height:42px;display:inline-flex;align-items:center;font-size:.86rem}
+.pc-jump-tools,.pc-return-lessons{display:none;white-space:nowrap;color:var(--ui-accent-deep);font-weight:700;font-size:.85rem}
+.pc-topic-head{margin:0 0 9px}
+.pc-topic-head .pc-topic-intro{margin:0;flex:1 1 250px}
+.pc-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(325px,1fr);align-items:start;gap:14px}
+.pc-lessons{display:grid;gap:9px;min-width:0}
+.pc-lesson,.pc-tools,.pc-sources,.pc-quiz{min-width:0;background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:10px}
+.pc-lesson>summary,.pc-quiz>summary{padding:13px 14px;font-weight:700;color:var(--ui-accent-deep);cursor:pointer}
+.pc-lesson[open]>summary,.pc-quiz[open]>summary{background:var(--ui-surface-alt);border-radius:9px 9px 0 0;border-bottom:1px solid var(--ui-line)}
+.pc-lesson-body{padding:13px 14px}
+.pc-condition,.pc-example,.pc-steps p{font-size:.9rem}
+.pc-condition strong,.pc-example strong{display:block;margin-bottom:3px;color:var(--ui-ink)}
+.pc-steps{display:grid;gap:12px;padding-left:1.6em;margin:13px 0 10px}
+.pc-steps li::marker{font-weight:700;color:var(--ui-accent)}
+.pc-steps p{margin-top:5px}
+.pc-equation{display:block;margin-top:5px;padding:8px 10px;background:#eef5f3;border-left:3px solid var(--ui-accent-line);border-radius:4px;color:#153e37;font-size:1.02rem;font-family:"Cambria Math","STIX Two Text","Times New Roman",serif;overflow-wrap:anywhere}
+.pc-step-nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0 13px}
+.pc-step-nav button,.pc-calculator button{font-size:.85rem}
+.pc-step-count{color:var(--ui-muted);font-size:.83rem;margin-right:auto}
+.pc-example{padding:9px 11px;background:#f7f8fa;border:1px solid #e3e7ea;border-radius:7px}
+.pc-lesson-tools{margin-top:8px;font-size:.85rem;color:var(--ui-accent-deep);font-weight:700}
+.pc-tools{padding:13px 14px}
+.pc-calc-picker{display:grid;gap:5px;font-weight:700}
+.pc-calc-picker select{min-width:0;width:100%;min-height:42px;padding:6px 8px;border:1px solid var(--ui-line-strong);border-radius:7px;background:white;font-size:.9rem}
+.pc-calc-note{font-size:.84rem;margin:5px 0 10px}
+.pc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pc-fields label{display:grid;align-content:end;gap:4px;font-size:.84rem}
+.pc-fields small{color:var(--ui-muted);font-size:.77rem}
+.pc-fields input,.pc-fields select{width:100%;height:42px;min-width:0;padding:6px 8px;border:1px solid var(--ui-line-strong);border-radius:7px;background:white}
+.chem-course .pc-grid{margin-top:10px}
+.chem-directory{margin-bottom:12px;background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:9px}
+.chem-directory summary{padding:9px 11px;cursor:pointer;color:var(--ui-accent-deep);min-height:42px}
+.chem-directory summary strong{margin-left:7px;color:var(--ui-ink);font-size:.88rem;overflow-wrap:anywhere}
+.chem-directory[open] summary{background:var(--ui-surface-alt);border-radius:8px 8px 0 0;border-bottom:1px solid var(--ui-line)}
+.chem-course-nav{display:grid;gap:8px;padding:8px 10px}
+.chem-course-nav h2{margin-bottom:4px;font-size:.87rem;color:var(--ui-ink-2)}
+.chem-course-nav .pc-subnav button{min-height:42px}
+.chem-section-heading{margin:0 0 5px;font-size:1.08rem}
+.pc-calc-actions{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+.pc-error{margin-bottom:8px;color:var(--ui-danger);font-size:.85rem}
+.pc-values{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:9px 0;padding:9px 11px;background:var(--ui-accent-soft);border-radius:7px;font-size:.86rem}
+.pc-values dt{color:var(--ui-ink-2)}
+.pc-values dd{margin:0;text-align:right;color:var(--ui-accent-deep);font-variant-numeric:tabular-nums;font-weight:700;overflow-wrap:anywhere}
+.pc-chart{display:block;width:100%;height:217px;background:white}
+.pc-chart-legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin:9px 0 2px;padding:0;list-style:none;color:var(--ui-ink-2);font-size:.82rem}
+.pc-chart-legend li{display:inline-flex;align-items:center;gap:5px}
+.pc-chart-legend li::before{content:"";width:18px;border-top:2px solid var(--curve-color)}
+.pc-chart-legend .dashed::before{border-top-style:dashed}
+.pc-chart-legend .region-key::before{height:10px;border:1px solid #6a7b85;border-radius:2px;background:var(--curve-color)}
+.pc-chart-pick{cursor:crosshair}
+.pc-chart-secondary{margin-top:5px}
+.pc-chart-note{font-size:.81rem;color:var(--ui-muted)}
+.pc-subnav{display:flex;flex-wrap:wrap;gap:6px}
+.pc-subtopics{margin:0 0 12px}
+.pc-subnav button{background:var(--ui-surface-alt);font-size:.86rem;text-align:left}
+.pc-subnav button[aria-expanded=true],.pc-subnav button[aria-pressed=true]{border-color:var(--ui-accent);color:var(--ui-accent-deep);background:var(--ui-accent-soft);font-weight:700}
+.pc-topic-panel{margin-top:7px;padding:10px;border:1px solid var(--ui-line);border-radius:10px;background:var(--ui-bg)}
+.pc-topic-intro{margin-bottom:9px;color:var(--ui-ink-2);font-size:.89rem}
+.pc-topic-panel .pc-values,.pc-standalone-topic .pc-values{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pc-values dd,.pc-values dt{overflow-wrap:anywhere}
+.pc-standalone-topic .pc-page-heading{margin-bottom:5px}
+.is-embed .pc-standalone-topic > .pc-topic-link{display:none}
+.pc-quiz{margin-top:9px}
+.pc-quiz form{padding:11px 14px;font-size:.9rem}
+.pc-quiz fieldset{min-width:0;border:0;padding:0;margin:0 0 8px}
+.pc-quiz legend{padding:0;margin-bottom:5px;font-weight:700}
+.pc-quiz label{display:flex;align-items:center;gap:8px;min-height:42px;cursor:pointer}
+.pc-quiz input{accent-color:var(--ui-accent)}
+.pc-quiz-feedback:not(:empty){margin-top:8px;padding:8px 10px;background:var(--ui-accent-soft);border-radius:7px}
+.pc-sources{padding:7px 12px;margin-top:14px;font-size:.84rem}
+.pc-sources summary{cursor:pointer}
+.pc-sources ul{padding-left:1.3em;margin:7px 0}
+@media(max-width:775px){
+  html{scroll-padding-top:122px}
+  main{padding:12px 10px 23px}
+  .pc-grid{grid-template-columns:minmax(0,1fr)}
+  .pc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px}
+  .pc-tabs button{padding:6px 4px;font-size:.82rem;white-space:normal;line-height:1.2}
+  .pc-lesson-body,.pc-tools{padding:11px}
+  .pc-lesson>summary{padding:12px 11px}
+  .pc-jump-tools,.pc-return-lessons{display:block}
+  .pc-return-lessons{margin-top:8px}
+  .chem-directory{position:sticky;top:0;z-index:2}
+  .chem-course-nav{max-height:48vh;overflow-y:auto}
+  .pc-topic-panel{padding:8px}
+}
+@media(max-width:365px){.pc-step-count{width:100%}}

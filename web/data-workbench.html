@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>实验数据与模型 · 材料化学工具箱</title>
+  <link rel="stylesheet" href="shared-theme.css">
+  <link rel="stylesheet" href="practice.css">
+  <link rel="stylesheet" href="applied.css">
+  <script>if(window.self!==window.top||new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("is-embed");</script>
+  <script defer src="diffusion-math.js"></script>
+  <script defer src="diffusion-plot.js"></script>
+  <script defer src="practice-plot.js"></script>
+  <script defer src="data-workbench.js"></script>
+</head>
+<body>
+<main>
+  <header class="practice-page"><h1 id="data-title">实验数据与模型</h1></header>
+  <nav class="practice-nav" aria-label="返回目录"><a id="data-back" href="index.html#materials" target="_top">‹ 材料科学与基础</a></nav>
+  <section class="practice-card">
+    <h2>测点与模型对照</h2>
+    <p class="practice-note" id="data-source"></p>
+    <form id="data-params" class="practice-controls" novalidate></form>
+    <div class="practice-actions">
+      <button type="button" id="data-fit" class="primary">拟合模型</button>
+      <button type="button" id="data-save">保存当前工况</button>
+      <button type="button" id="data-reset">恢复论文测点</button>
+    </div>
+    <p class="practice-status" id="data-feedback" role="status"></p>
+    <p class="practice-note">蓝点为实验读数，绿线为模型，橙点为当前选中的测点。</p>
+    <div class="practice-grid">
+      <figure><figcaption>测点与模型曲线</figcaption><canvas id="data-chart" class="practice-chart practice-pick" role="img" aria-label="测点和模型曲线"></canvas></figure>
+      <figure><figcaption>残差分布</figcaption><canvas id="data-residuals" class="practice-chart practice-pick" role="img" aria-label="实验值减模型值的残差"></canvas></figure>
+    </div>
+    <p class="practice-status" id="data-readout" aria-live="polite"></p>
+    <details class="practice-details">
+      <summary>模型假设与数据出处</summary>
+      <div id="data-notes"></div>
+    </details>
+  </section>
+  <section class="practice-card">
+    <h2>测点表与 CSV</h2>
+    <p id="data-csv-format" class="practice-note"></p>
+    <div class="practice-actions">
+      <button type="button" id="data-import">导入 CSV</button>
+      <button type="button" id="data-export">导出测点和残差</button>
+      <input type="file" id="data-file" accept=".csv,text/csv,text/plain" hidden>
+    </div>
+    <div class="practice-table-wrap data-table-wrap">
+      <table class="practice-table" id="data-table"><thead></thead><tbody></tbody></table>
+    </div>
+  </section>
+</main>
+</body>
+</html>

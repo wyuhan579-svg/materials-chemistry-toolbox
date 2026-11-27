@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fick 定律与解析解 · 材料化学工具箱</title>
+  <link rel="stylesheet" href="shared-theme.css">
+  <link rel="stylesheet" href="diffusion.css">
+  <script>if(window.self!==window.top||new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("is-embed");</script>
+  <script defer src="diffusion-math.js"></script>
+  <script defer src="diffusion-plot.js"></script>
+  <script defer src="fick-laws.js"></script>
+</head>
+<body>
+<main>
+  <header class="diff-page-heading"><h1>Fick 定律与解析解</h1></header>
+  <nav class="diff-view" aria-label="扩散工具"><a href="index.html#diffusion" target="_top">‹ 返回扩散与相图库</a></nav>
+  <section class="diff-card" aria-labelledby="fick-lab">
+    <h2 id="fick-lab">同一个方程，四组条件</h2>
+    <div class="bank-fields fick-fields">
+      <label>扩散问题<select id="fick-case">
+        <option value="couple">误差函数解 · 两个半无限体</option>
+        <option value="carburize">渗碳解 · 恒表面浓度</option>
+        <option value="gaussian">高斯解 · 瞬时薄层源</option>
+        <option value="sine">正弦解 · 有限平板</option>
+      </select></label>
+      <label id="fick-mode-label" hidden>正弦阶数 n<select id="fick-mode"><option>1</option><option>2</option><option>3</option></select></label>
+      <label>扩散系数 D / mm²·h⁻¹<input id="fick-d" type="number" min="0.001" max="1" step="any" value="0.06" required></label>
+    </div>
+    <label for="fick-time" class="diff-depth">扩散时间 <output id="fick-time-value"></output>
+      <input type="range" id="fick-time" min="0.25" max="16" step="0.25" value="4">
+    </label>
+    <p id="fick-error" class="diff-error" role="status" hidden>请输入 0.001–1 mm²/h 的扩散系数。</p>
+    <p id="fick-condition" class="diff-note" aria-live="polite"></p>
+    <canvas id="fick-plot" role="img" aria-describedby="fick-condition fick-readout"></canvas>
+    <p id="fick-readout" class="fick-readout"></p>
+  </section>
+  <section class="diff-card diff-theory" aria-labelledby="fick-derivations">
+    <h2 id="fick-derivations">定律与推导</h2>
+    <details class="diff-detail">
+      <summary>第一定律 · 从梯度求瞬时通量</summary>
+      <ol>
+        <li>约定 x 向材料内部为正。c 是物质的量浓度（mol/m³），J 是沿 x 方向的通量（mol/(m²·s)）。</li>
+        <li><div class="diff-equation">J = −D ∂c/∂x</div>在适用 Fick 模型的单相里，负号使通量指向浓度降低的一侧。扩散系数 D 的 SI 单位为 m²/s。</li>
+        <li>稳态平板厚 1 mm，两侧浓度分别为 100、40 mol/m³，取 D = 10⁻¹¹ m²/s。梯度为 −6 × 10⁴ mol/m⁴，J = +6 × 10⁻⁷ mol/(m²·s)。</li>
+      </ol>
+    </details>
+    <details class="diff-detail" open>
+      <summary>第二定律 · 由物料守恒求浓度变化</summary>
+      <ol>
+        <li>对面积 A、厚 dx 的薄片作收支。无内部源项时，左面流入减右面流出等于积累。<div class="diff-equation">A dx · ∂c/∂t = A[J(x) − J(x + dx)]</div></li>
+        <li>除以体积取薄片极限，再代入第一定律。<div class="diff-equation">∂c/∂t = −∂J/∂x = ∂/∂x (D ∂c/∂x)</div></li>
+        <li>当 D 处处相同时，得到 <span class="diff-inline-formula">∂c/∂t = D ∂²c/∂x²</span>。同一方程在不同的初始和边界条件下产生下列解。</li>
+      </ol>
+    </details>
+    <details class="diff-detail" id="fick-couple">
+      <summary>误差函数解 · 两块半无限体接触</summary>
+      <ol>
+        <li>初态在 x = 0 阶跃。x &lt; 0 时 c = c<sub>L</sub>，x &gt; 0 时 c = c<sub>R</sub>。两块材料取相同且恒定的 D，远处各自保持初始值。</li>
+        <li>取 η = x/(2√Dt)，令 c = f(η)。代入第二定律得到 f″ + 2ηf′ = 0，故 f′ ∝ exp(−η²)。积分得到 f = A + B erf(η)。</li>
+        <li>代入 erf(−∞) = −1、erf(+∞) = 1，得到
+          <div class="diff-equation">c(x,t) = (c<sub>L</sub> + c<sub>R</sub>)/2 + [(c<sub>R</sub> − c<sub>L</sub>)/2] erf[x/(2√Dt)]</div>
+          接合面浓度一直为两侧初值的平均值，过渡区随 √t 展宽。</li>
+      </ol>
+    </details>
+    <details class="diff-detail" id="fick-carburize">
+      <summary>渗碳解 · 半无限体表面浓度恒定</summary>
+      <ol>
+        <li>试样初始时 c(x,0) = c₀（x &gt; 0）。从 t &gt; 0 起表面恒为 c(0,t) = cₛ，远端 c(∞,t) = c₀。</li>
+        <li>同样从 f = A + B erf(η) 出发。由 f(0) = cₛ 得 A = cₛ，由 f(∞) = c₀ 得 B = c₀ − cₛ。</li>
+        <li>用 erfc(η) = 1 − erf(η) 写成
+          <div class="diff-equation">c(x,t) = c₀ + (cₛ − c₀) erfc[x/(2√Dt)]<br>x* = 2√Dt · erfc⁻¹[(c* − c₀)/(cₛ − c₀)]</div>
+          x* 是介于表面和心部浓度之间的目标值 c* 对应的深度。恒温且边界浓度固定时，保温时间增至四倍，x* 加倍。</li>
+      </ol>
+    </details>
+    <details class="diff-detail" id="fick-gaussian">
+      <summary>高斯解 · 无限体中的瞬时薄层源</summary>
+      <ol>
+        <li>在 x = 0 瞬时放入面剂量 q（mol/m²），考虑相对背景的增量 u = c − c₀。初态为 u(x,0) = q δ(x)。全空间积分 ∫u dx = q，远端增量为零。</li>
+        <li>由固定的面剂量和展宽尺度 √Dt，设 u = t⁻¹ᐟ² f(η)，η = x/(2√Dt)。代入得 f″ + 2ηf′ + 2f = 0。由对称条件 f′(0) = 0 积分得到 f′ = −2ηf。</li>
+        <li>令 ∫u dx = q，求出振幅。<div class="diff-equation">u(x,t) = q/√(4πDt) · exp[−x²/(4Dt)]</div>
+          峰值按 t⁻¹ᐟ² 下降，标准差为 √(2Dt)。曲线下面积恒为 q。</li>
+      </ol>
+    </details>
+    <details class="diff-detail" id="fick-sine">
+      <summary>正弦解 · 有限平板的扩散模态</summary>
+      <ol>
+        <li>平板 0 ≤ x ≤ L，两端恒为 c<sub>b</sub>，令 u = c − c<sub>b</sub>，于是 u(0,t) = u(L,t) = 0。</li>
+        <li>令 u = X(x)G(t)，分离得 X″ + k²X = 0、G′ + Dk²G = 0。零端点条件允许 k = nπ/L，空间函数为 sin(nπx/L)。</li>
+        <li>若初始偏差是 A sin(nπx/L)，则
+          <div class="diff-equation">c(x,t) = c<sub>b</sub> + A sin(nπx/L) exp[−D(nπ/L)²t]</div>
+          一般初始分布可拆为多阶正弦项，各项独立衰减。初始偏差 u(x,0) 的第 n 阶系数是 (2/L)∫₀ᴸu(x,0)sin(nπx/L) dx。n 越大，衰减越快。</li>
+      </ol>
+    </details>
+    <details class="diff-detail">
+      <summary>移动相界 · 各相解第二定律，在界面守恒</summary>
+      <ol>
+        <li>在 Fe–Fe₃C 图上用等温连线得到 C<sub>α</sub> 与 C<sub>γ</sub>。取 γ 为表层，α 为心部，各相分别用自己的 D。</li>
+        <li>令 s(t) = 2λ√(D<sub>γ</sub>t)，μ = λ√(D<sub>γ</sub>/D<sub>α</sub>)。满足两侧边界条件的解为
+          <div class="diff-equation">C<sub>左</sub> = Cₛ + (C<sub>γ</sub> − Cₛ) erf[x/(2√(D<sub>γ</sub>t))]/erf(λ)<br>
+          C<sub>右</sub> = C₀ + (C<sub>α</sub> − C₀) erfc[x/(2√(D<sub>α</sub>t))]/erfc(μ)</div></li>
+        <li>按相同密度近似，用第一定律求两侧通量并联立下式求 λ。
+          <div class="diff-equation">J<sub>γ</sub> − J<sub>α</sub> = (C<sub>γ</sub> − C<sub>α</sub>) ds/dt</div>
+          跨过多道相界时，在每道界面都列一条同型的物料平衡。</li>
+      </ol>
+      <p><a href="index.html#diffusion" target="_top">打开等温截面与多相渗层练习</a></p>
+    </details>
+    <details class="diff-detail">
+      <summary>资料来源</summary>
+      <ul>
+        <li><a href="https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/reactions-and-kinetics/24-diffusion/" target="_blank" rel="noopener noreferrer">MIT · Fick 定律、扩散偶与渗碳</a></li>
+        <li><a href="https://ocw.mit.edu/courses/1-061-transport-processes-in-the-environment-fall-2008/resources/lec_03/" target="_blank" rel="noopener noreferrer">MIT · 瞬时源的扩散解</a></li>
+        <li><a href="https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/resources/heateqni/" target="_blank" rel="noopener noreferrer">MIT · 有限区间分离变量解</a></li>
+        <li><a href="https://ocw.mit.edu/courses/3-21-kinetic-processes-in-materials-spring-2006/5e27b9d9670a95c1992449d601e85233_ls26.pdf" target="_blank" rel="noopener noreferrer">MIT · 多相扩散与移动界面</a></li>
+      </ul>
+    </details>
+  </section>
+</main>
+</body>
+</html>

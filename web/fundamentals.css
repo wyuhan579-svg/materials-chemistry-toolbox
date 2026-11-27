@@ -1,0 +1,26 @@
+.fundamentals-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.fundamentals-tabs button{justify-content:center;font-size:.88rem}
+.fundamentals-tabs button[aria-selected=true]{background:var(--ui-accent);color:white;border-color:var(--ui-accent)}
+.fundamentals-charts{margin-top:8px}
+.fundamentals-charts figure{min-width:0}
+.fundamentals-charts figcaption{margin:0 0 4px;color:var(--ui-ink-2);font-weight:650}
+.fundamentals-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(176px,100%),1fr));gap:7px 13px;margin:8px 0}
+.fundamentals-fields label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 5px;min-width:0;font-size:.87rem}
+.fundamentals-fields output{color:var(--ui-accent-deep);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.fundamentals-fields input,.fundamentals-fields select{grid-column:1/-1}
+.fundamentals-fields select{width:100%;min-width:0;min-height:36px;padding:4px 6px;border:1px solid var(--ui-line-strong);border-radius:6px;background:white;font:inherit}
+.fundamentals-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(192px,100%),1fr));gap:6px;margin:8px 0}
+.fundamentals-results>div{padding:7px 9px;background:var(--ui-accent-soft);border-radius:6px;min-width:0}
+.fundamentals-results dt{font-size:.79rem;color:var(--ui-ink-2)}
+.fundamentals-results dd{margin:2px 0 0;color:var(--ui-accent-deep);font-size:.89rem;overflow-wrap:anywhere}
+.fundamentals-details .fundamentals-formula{padding:6px 8px;background:var(--ui-accent-soft);border-radius:5px;font-family:"Cambria Math","Times New Roman",serif;overflow-wrap:anywhere}
+.fundamentals-details ol{margin:5px 0;padding-inline-start:1.45em}
+.fundamentals-details li+li{margin-top:4px}
+@media(max-width:580px){
+  .fundamentals-tabs button{flex:1 1 96px;padding-inline:5px;font-size:.81rem}
+  .fundamentals-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px}
+  .fundamentals-fields label{font-size:.8rem;grid-template-columns:1fr}
+  .fundamentals-fields output{text-align:left}
+  .fundamentals-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fundamentals-results dd{font-size:.84rem}
+}

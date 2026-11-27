@@ -1,0 +1,340 @@
+/* Shared light engineering-reference theme for 材料化学工具箱 */
+:root {
+  color-scheme: light;
+
+  /* Core unified tokens */
+  --ui-bg: #f5f7f6;
+  --ui-surface: #ffffff;
+  --ui-surface-alt: #f0f4f3;
+  --ui-surface-hover: #e7f0ee;
+  --ui-ink: #162629;
+  --ui-ink-2: #3d5156;
+  --ui-muted: #5c6f74;
+  --ui-line: #d4dedb;
+  --ui-line-soft: #e5ecea;
+  --ui-line-strong: #b4c6c1;
+  --ui-accent: #0f665c;
+  --ui-accent-hover: #0b4f47;
+  --ui-accent-deep: #113b36;
+  --ui-accent-soft: #e4f1ef;
+  --ui-accent-line: #8abbb4;
+  --ui-focus: #0f665c;
+  --ui-danger: #a63226;
+  --ui-warn: #9e4f1a;
+  --ui-warn-bg: #fbf2ea;
+  --ui-warn-line: #e5c7ad;
+
+  --ui-radius-sm: 6px;
+  --ui-radius-md: 8px;
+  --ui-radius-lg: 12px;
+  --ui-shadow-sm: 0 1px 2px rgba(22, 38, 41, 0.05);
+  --ui-shadow-card: 0 2px 8px rgba(22, 38, 41, 0.05);
+  --ui-shadow-dialog: 0 16px 40px rgba(17, 59, 54, 0.16), 0 2px 8px rgba(17, 59, 54, 0.08);
+
+  --ui-font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ui-font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, Menlo, monospace;
+
+  /* Map tokens to iron-carbon-thermal-lab.html & steel-heat-treatment.html */
+  --paper: var(--ui-bg);
+  --card: var(--ui-surface);
+  --surface: var(--ui-surface-alt);
+  --ink: var(--ui-ink);
+  --muted: var(--ui-ink-2);
+  --subtle: var(--ui-muted);
+  --line: var(--ui-line);
+  --line-soft: var(--ui-line-soft);
+  --mint: var(--ui-accent-soft);
+  --mint-deep: #cde3df;
+  --green: var(--ui-accent);
+  --deep: var(--ui-accent-deep);
+  --amber: var(--ui-warn);
+  --amber-bg: var(--ui-warn-bg);
+  --amber-line: var(--ui-warn-line);
+  --focus: var(--ui-focus);
+
+  /* Map tokens to materials-analysis-testing.html */
+  --bg-page: var(--ui-bg);
+  --bg-surface: var(--ui-surface);
+  --bg-subtle: var(--ui-surface-alt);
+  --bg-hover: var(--ui-surface-hover);
+  --bg-accent-soft: var(--ui-accent-soft);
+  --bg-highlight: #d9eeeb;
+  --text-primary: var(--ui-ink);
+  --text-secondary: var(--ui-ink-2);
+  --text-muted: var(--ui-muted);
+  --text-accent: var(--ui-accent);
+  --text-accent-hover: var(--ui-accent-hover);
+  --border-subtle: var(--ui-line-soft);
+  --border-default: var(--ui-line);
+  --border-accent: var(--ui-accent-line);
+  --accent: var(--ui-accent);
+  --accent-strong: var(--ui-accent-hover);
+  --radius-sm: var(--ui-radius-sm);
+  --radius-md: var(--ui-radius-md);
+  --radius-lg: var(--ui-radius-lg);
+
+  --font-sans: var(--ui-font-sans);
+  --font-mono: var(--ui-font-mono);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+
+/* Unified standalone subpage headers */
+.topbar {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--ui-line);
+}
+
+.brand-icon {
+  background: var(--ui-accent-deep);
+  color: #ffffff;
+  border-radius: var(--ui-radius-sm);
+}
+
+.top-inner nav a:hover {
+  color: var(--ui-accent);
+}
+
+.top-inner nav a[aria-current="page"] {
+  color: var(--ui-accent);
+  text-decoration-color: var(--ui-accent);
+}
+
+/* Unified prominent search controls (testing catalog & heat-treatment steel search) */
+.site-header {
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid var(--ui-line);
+}
+
+.search-input,
+.grade-search-input {
+  background: var(--ui-surface);
+  border: 1.5px solid var(--ui-line-strong);
+  border-radius: var(--ui-radius-md);
+  color: var(--ui-ink);
+  box-shadow: var(--ui-shadow-sm);
+  transition: border-color 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.search-input:hover,
+.grade-search-input:hover {
+  border-color: var(--ui-accent-line);
+}
+
+.search-input:focus,
+.grade-search-input:focus {
+  background: var(--ui-surface);
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 0 3px rgba(15, 102, 92, 0.14);
+  outline: none;
+}
+
+.search-icon {
+  color: var(--ui-accent);
+}
+
+.search-clear {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--ui-radius-sm);
+}
+
+.search-clear:hover,
+.grade-search-clear:hover {
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent-hover);
+  border-color: var(--ui-accent-line);
+}
+
+/* Unified buttons, chips, tabs and cards */
+.hs-action-btn,
+.hs-dialog-close,
+.status-reset-btn {
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-surface);
+  color: var(--ui-ink);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+.hs-action-btn:hover,
+.hs-dialog-close:hover,
+.status-reset-btn:hover {
+  background: var(--ui-accent-soft);
+  border-color: var(--ui-accent);
+  color: var(--ui-accent-hover);
+}
+
+.hs-chip {
+  border-radius: var(--ui-radius-sm);
+  border-color: var(--ui-line);
+  background: var(--ui-surface-alt);
+}
+
+.hs-chip[aria-pressed="true"] {
+  background: var(--ui-accent);
+  border-color: var(--ui-accent);
+  color: #ffffff;
+}
+
+.hs-dialog {
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-dialog);
+}
+
+.hs-dialog::backdrop {
+  background: rgba(22, 38, 41, 0.34);
+  backdrop-filter: blur(2px);
+}
+
+.hs-dialog-head {
+  background: var(--ui-surface-alt);
+  border-bottom: 1px solid var(--ui-line);
+}
+
+/* Testing catalog cards & section tabs refinement */
+.section-tab {
+  color: var(--ui-ink-2);
+  border-bottom-width: 2.5px;
+}
+
+.section-tab[aria-selected="true"] {
+  color: var(--ui-accent);
+  border-bottom-color: var(--ui-accent);
+}
+
+.method-list {
+  border-color: var(--ui-line);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+.method-trigger[aria-expanded="true"] {
+  background: var(--ui-accent-soft);
+  border-bottom-color: var(--ui-line);
+}
+
+.method-trigger[aria-expanded="true"] .method-name {
+  color: var(--ui-accent-deep);
+}
+
+.group-more-row {
+  background: var(--ui-surface-alt);
+}
+
+.group-more-btn:hover {
+  background: var(--ui-accent-soft);
+}
+
+/* =========================================================================
+   Embedded iframe variant (html.is-embed)
+   Removes redundant topbars & tall duplicate titles while preserving all
+   controls, search bars, floating panels, and accessibility labels.
+   ========================================================================= */
+html.is-embed .topbar {
+  display: none;
+}
+
+html.is-embed .is-page-switch {
+  display: none;
+}
+
+html.is-embed .layout {
+  width: min(1240px, calc(100% - 28px));
+}
+
+/* Iron-carbon embedded intro compaction */
+html.is-embed #cooling > .intro {
+  margin-block: 10px 10px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+html.is-embed #cooling > .intro > div:first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Steel heat-treatment embedded intro compaction (preserves 钢号库 / 对比表 buttons) */
+html.is-embed .hs-intro {
+  margin-block: 10px 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+html.is-embed .hs-intro > div:first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+html.is-embed .hs-main {
+  gap: 14px;
+}
+
+/* Materials analysis & testing embedded header compaction */
+html.is-embed .site-header .brand-row {
+  display: none;
+}
+
+html.is-embed .site-header .header-inner {
+  padding-top: 10px;
+}
+
+html.is-embed .site-header .search-bar {
+  margin-bottom: 6px;
+}
+
+html.is-embed .container {
+  max-width: 1040px;
+}
+
+html.is-embed .main-content {
+  padding-top: 14px;
+  padding-bottom: 28px;
+}
+
+html.is-embed .sources {
+  padding-block: 12px 16px;
+}
+
+@media (max-width: 660px) {
+  html.is-embed .layout {
+    width: calc(100% - 16px);
+  }
+
+  html.is-embed .container {
+    padding: 0 12px;
+  }
+
+  html.is-embed #cooling > .intro {
+    margin-block: 8px 8px;
+  }
+
+  html.is-embed .hs-intro {
+    margin-block: 8px 0;
+  }
+
+  html.is-embed .site-header .header-inner {
+    padding-top: 8px;
+  }
+}
