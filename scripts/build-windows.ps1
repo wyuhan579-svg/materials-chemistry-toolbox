@@ -20,6 +20,12 @@ $zip = Join-Path $temp.FullName 'web.zip'
 $candidate = Join-Path $temp.FullName 'launcher.exe'
 try {
     [IO.Compression.ZipFile]::CreateFromDirectory($web, $zip)
+    $archive = [IO.Compression.ZipFile]::Open($zip, [IO.Compression.ZipArchiveMode]::Update)
+    try {
+        foreach ($name in 'LICENSE', 'THIRD_PARTY.md', 'AUTHORS.md') {
+            [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, (Join-Path $root $name), $name) | Out-Null
+        }
+    } finally { $archive.Dispose() }
     & $compiler /nologo /target:winexe /platform:anycpu /optimize+ /r:System.IO.Compression.dll /r:System.Windows.Forms.dll "/resource:$zip,web.zip" "/out:$candidate" $source
     if ($LASTEXITCODE -ne 0) { throw 'C# compilation failed.' }
     if ((Get-Item $candidate).VersionInfo.FileVersion -ne "$version.0") { throw 'Update the launcher version to match the manifest.' }

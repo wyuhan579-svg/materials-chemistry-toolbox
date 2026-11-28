@@ -13,7 +13,8 @@ $root = Split-Path -Parent $PSScriptRoot
 
 $project = Join-Path $root 'android'
 $sdk = $SdkRoot
-$apk = Join-Path (Split-Path -Parent $PSScriptRoot) 'outputs/材料化学工具箱-v1.15.1.apk'
+$version = ([xml](Get-Content -Raw (Join-Path $project 'AndroidManifest.xml'))).manifest.versionName
+$apk = Join-Path $root "outputs/materials-chemistry-toolbox-v$version.apk"
 $candidate = $apk
 if (-not $VerifyOnly) { New-Item -ItemType Directory -Force (Split-Path -Parent $apk) | Out-Null }
 

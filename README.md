@@ -2,7 +2,7 @@
 
 面向材料科学与化学课程的离线教学工具。可查找课程章节、观察晶体与相图、调整实验参数，以及导入 CSV 比较测量数据与模型。包含材料科学与基础、物理化学、材料分析与测试、高分子化学和普通无机化学五门课程。
 
-[下载 Android APK](https://github.com/wyuhan579-svg/materials-chemistry-toolbox/releases/download/v1.15.1/materials-chemistry-toolbox-v1.15.1.apk) · [下载 Windows EXE](https://github.com/wyuhan579-svg/materials-chemistry-toolbox/releases/download/v1.15.1/materials-chemistry-toolbox-v1.15.1.exe)
+[下载 Android APK](https://github.com/wyuhan579-svg/materials-chemistry-toolbox/releases/download/v1.15.2/materials-chemistry-toolbox-v1.15.2.apk) · [下载 Windows EXE](https://github.com/wyuhan579-svg/materials-chemistry-toolbox/releases/download/v1.15.2/materials-chemistry-toolbox-v1.15.2.exe)
 
 ## 功能预览
 
@@ -52,11 +52,11 @@
 ./scripts/build-windows.ps1
 ```
 
-生成的单文件 EXE 位于 `outputs/`。首次使用时，启动器将内置课程资源解压到当前用户的 `%LOCALAPPDATA%\MaterialsChemistryToolbox` 目录，随后优先使用 Edge 独立窗口打开首页。未安装 Edge 时使用默认浏览器。v1.15.1 的 Windows 下载包未经代码签名，系统可能显示“未知发布者”。
+生成的单文件 EXE 位于 `outputs/`。首次使用时，启动器将内置课程资源解压到当前用户的 `%LOCALAPPDATA%\MaterialsChemistryToolbox` 目录，随后优先使用 Edge 独立窗口打开首页。未安装 Edge 时使用默认浏览器。v1.15.2 的 Windows 下载包未经代码签名，系统可能显示“未知发布者”。
 
 ## 构建 Android 版
 
-当前版本为 1.15.1（versionCode 28），适用于 Android 8.0 及以上。Windows 构建环境需要 PowerShell 7.4 或更新版、Python 3、JDK 17、Android SDK Platform 35 和 Android SDK Build Tools 35。将 JDK 的 bin 目录加入 PATH 或设置 JAVA_HOME，并将 ANDROID_HOME 指向 SDK 目录。在仓库根目录运行：
+当前版本为 1.15.2（versionCode 29），适用于 Android 8.0 及以上。Windows 构建环境需要 PowerShell 7.4 或更新版、Python 3、JDK 17、Android SDK Platform 35 和 Android SDK Build Tools 35。将 JDK 的 bin 目录加入 PATH 或设置 JAVA_HOME，并将 ANDROID_HOME 指向 SDK 目录。在仓库根目录运行：
 
 ```powershell
 ./scripts/build-apk.ps1 -SdkRoot $env:ANDROID_HOME

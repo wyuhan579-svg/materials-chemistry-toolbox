@@ -7,8 +7,8 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("材料化学工具箱")]
 [assembly: AssemblyProduct("材料化学工具箱")]
-[assembly: AssemblyVersion("1.15.1.0")]
-[assembly: AssemblyFileVersion("1.15.1.0")]
+[assembly: AssemblyVersion("1.15.2.0")]
+[assembly: AssemblyFileVersion("1.15.2.0")]
 
 internal static class Launcher
 {
@@ -18,7 +18,7 @@ internal static class Launcher
         try
         {
             string root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MaterialsChemistryToolbox");
-            string site = Path.Combine(root, "web-1.15.1");
+            string site = Path.Combine(root, "web-1.15.2");
             Directory.CreateDirectory(root);
             if (!Directory.Exists(site))
             {

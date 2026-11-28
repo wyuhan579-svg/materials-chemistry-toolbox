@@ -10,6 +10,8 @@ parser.add_argument("--dex", type=Path, required=True)
 args = parser.parse_args()
 with ZipFile(args.apk, "a", ZIP_DEFLATED, compresslevel=8) as apk:
     apk.write(args.dex, "classes.dex")
+    for name in ("LICENSE", "THIRD_PARTY.md", "AUTHORS.md"):
+        apk.write(web.parent / name, "assets/notices/" + name)
     for path in sorted(web.rglob("*")):
         if path.is_file():
             apk.write(path, "assets/toolbox/" + path.relative_to(web).as_posix())

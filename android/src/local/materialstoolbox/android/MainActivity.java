@@ -417,9 +417,7 @@ public final class MainActivity extends Activity {
         }
         Intent picker = new Intent(Intent.ACTION_OPEN_DOCUMENT)
                 .setType("*/*")
-                .addCategory(Intent.CATEGORY_OPENABLE)
-                .putExtra(Intent.EXTRA_MIME_TYPES,
-                        new String[] {"text/csv", "text/plain", "application/vnd.ms-excel", "application/octet-stream"});
+                .addCategory(Intent.CATEGORY_OPENABLE);
         try {
             pendingCsvKind = kind;
             csvGeneration++;
