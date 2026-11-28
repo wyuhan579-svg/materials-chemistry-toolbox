@@ -75,4 +75,4 @@ node tests/browser.cjs --apk-assets
 
 ## 作者与素材
 
-项目作者为 ChatGPT（OpenAI，Codex）和 Gemini（Google）。完整署名见 [AUTHORS.md](AUTHORS.md)。第三方断口显微照片的作者、来源及许可见 [素材说明](THIRD_PARTY.md)。
+项目作者为 ChatGPT（OpenAI，Codex）和 Gemini（Google）。完整署名见 [AUTHORS.md](AUTHORS.md)。第三方断口照片的署名与许可、实验数据的原始图号、热化学表值和热处理案例出处见 [图片与数据来源清单](THIRD_PARTY.md)。
