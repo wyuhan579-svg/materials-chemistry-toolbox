@@ -4,6 +4,32 @@
 
 [下载 Android APK](https://github.com/wyuhan579-svg/materials-chemistry-toolbox/releases/download/v1.15.1/materials-chemistry-toolbox-v1.15.1.apk) · [下载 Windows EXE](https://github.com/wyuhan579-svg/materials-chemistry-toolbox/releases/download/v1.15.1/materials-chemistry-toolbox-v1.15.1.exe)
 
+## 功能预览
+
+### 三元相图
+
+选定两个成分点 P₁ 和 P₂，在三维相图中切出垂直截面。右图沿横轴从 P₁ 走向 P₂，沿纵轴升高温度，可以直接读出沿途经过的相区。
+
+![三元相图的三维相区和对应的二维截面](docs/screenshots/ternary.webp)
+
+### 晶面与衍射
+
+选择晶面指数，调整入射角，观察倒易点与 Ewald 球的位置关系，判断这组晶面何时满足衍射条件。
+
+![左侧晶胞中的晶面和右侧 Ewald 球上的衍射几何](docs/screenshots/ewald.webp)
+
+### 理想溶液的混合自由能
+
+沿着公式推导阅读，再改变摩尔分数，观察所选组成在混合自由能曲线上的位置。
+
+![理想溶液的混合自由能推导与组成曲线并排显示](docs/screenshots/mixing.webp)
+
+### 渗碳剖面与实验数据
+
+导入深度和碳含量两列 CSV 数据，将测点与扩散模型叠加。再看右侧残差图，找出模型在哪段深度高估或低估了碳含量。
+
+![碳含量随深度变化的测点、模型曲线和逐点残差](docs/screenshots/carburizing.webp)
+
 ## 在浏览器里使用
 
 下载并解压仓库，双击 `web/index.html`。网页可以直接离线运行。请保留整个 `web/` 文件夹，其中的页面、脚本、样式和图片通过相对路径加载。
