@@ -2,6 +2,8 @@
 
 面向材料科学与化学课程的离线教学工具。可查找课程章节、观察晶体与相图、调整实验参数，以及导入 CSV 比较测量数据与模型。包含材料科学与基础、物理化学、材料分析与测试、高分子化学和普通无机化学五门课程。
 
+[下载 Android APK](https://github.com/wyuhan579-svg/materials-chemistry-toolbox/releases/download/v1.15.1/materials-chemistry-toolbox-v1.15.1.apk) · [下载 Windows EXE](https://github.com/wyuhan579-svg/materials-chemistry-toolbox/releases/download/v1.15.1/materials-chemistry-toolbox-v1.15.1.exe)
+
 ## 在浏览器里使用
 
 下载并解压仓库，双击 `web/index.html`。网页可以直接离线运行。请保留整个 `web/` 文件夹，其中的页面、脚本、样式和图片通过相对路径加载。
@@ -12,8 +14,19 @@
 | --- | --- |
 | `web/` | 网页源码，同时用作 Android 安装包的离线资源 |
 | `android/` | Android 清单、应用图标、界面资源及 Java WebView 容器 |
-| `scripts/` | 构建、签名和验证 APK 的脚本 |
+| `windows/` | Windows 离线启动器源码 |
+| `scripts/` | Windows EXE 和 Android APK 构建脚本 |
 | `tests/browser.cjs` | 桌面与窄屏布局、课程交互、离线访问及模拟 WebView 回归 |
+
+## 构建 Windows 版
+
+在装有 .NET Framework 4.8 和 PowerShell 7.4 或更新版的 Windows 电脑上，从仓库根目录运行：
+
+```powershell
+./scripts/build-windows.ps1
+```
+
+生成的单文件 EXE 位于 `outputs/`。首次使用时，启动器将内置课程资源解压到当前用户的 `%LOCALAPPDATA%\MaterialsChemistryToolbox` 目录，随后优先使用 Edge 独立窗口打开首页。未安装 Edge 时使用默认浏览器。v1.15.1 的 Windows 下载包未经代码签名，系统可能显示“未知发布者”。
 
 ## 构建 Android 版
 
